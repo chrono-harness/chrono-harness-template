@@ -203,27 +203,27 @@ while read -r command repository default_selector; do
     set -- "$@" "http:$command@$version"
     printf '%s %s\n' "$command" "$expected" >> "$work/checksums"
 done <<'TOOLS'
-chrono-cache chrono-harness/chrono-harness-cache preview
-chrono-ci chrono-harness/chrono-harness-ci preview
-chrono-diagnostics chrono-harness/chrono-harness-diagnostics preview
-chrono-distribution chrono-harness/chrono-harness-distribution preview
-chrono-harness chrono-harness/chrono-harness-runner preview
-chrono-host-bootstrap chrono-harness/chrono-harness-host-bootstrap preview
-chrono-host-release chrono-harness/chrono-harness-host-release preview
-chrono-inputs chrono-harness/chrono-harness-inputs preview
-chrono-instructions chrono-harness/chrono-harness-instructions preview
-chrono-judge-ci chrono-harness/chrono-harness-judge-ci preview
-chrono-judge-cost chrono-harness/chrono-harness-judge-cost preview
-chrono-judge-filemap chrono-harness/chrono-harness-judge-filemap preview
-chrono-judge-mixed chrono-harness/chrono-harness-judge-mixed preview
-chrono-judge-projects chrono-harness/chrono-harness-judge-projects preview
-chrono-judge-registration chrono-harness/chrono-harness-judge-registration preview
-chrono-judge-routes chrono-harness/chrono-harness-judge-routes preview
-chrono-judge-workflow chrono-harness/chrono-harness-judge-workflow preview
-chrono-pr chrono-harness/chrono-harness-pr preview
-chrono-test-git chrono-harness/chrono-harness-test-git preview
-chrono-test-git-profile chrono-harness/chrono-harness-test-git preview
-chrono-worktree chrono-harness/chrono-harness-worktree preview
+chrono-cache chrono-harness/chrono-harness-cache v0.1.9
+chrono-ci chrono-harness/chrono-harness-ci v0.1.8
+chrono-diagnostics chrono-harness/chrono-harness-diagnostics v0.1.7
+chrono-distribution chrono-harness/chrono-harness-distribution v0.1.8
+chrono-harness chrono-harness/chrono-harness-runner v0.1.28
+chrono-host-bootstrap chrono-harness/chrono-harness-host-bootstrap v0.1.13
+chrono-host-release chrono-harness/chrono-harness-host-release v0.1.13
+chrono-inputs chrono-harness/chrono-harness-inputs v0.1.9
+chrono-instructions chrono-harness/chrono-harness-instructions v0.1.11
+chrono-judge-ci chrono-harness/chrono-harness-judge-ci v0.1.15
+chrono-judge-cost chrono-harness/chrono-harness-judge-cost v0.1.7
+chrono-judge-filemap chrono-harness/chrono-harness-judge-filemap v0.1.12
+chrono-judge-mixed chrono-harness/chrono-harness-judge-mixed v0.1.10
+chrono-judge-projects chrono-harness/chrono-harness-judge-projects v0.1.14
+chrono-judge-registration chrono-harness/chrono-harness-judge-registration v0.1.18
+chrono-judge-routes chrono-harness/chrono-harness-judge-routes v0.1.10
+chrono-judge-workflow chrono-harness/chrono-harness-judge-workflow v0.1.10
+chrono-pr chrono-harness/chrono-harness-pr v0.1.22
+chrono-test-git chrono-harness/chrono-harness-test-git v0.1.6
+chrono-test-git-profile chrono-harness/chrono-harness-test-git v0.1.6
+chrono-worktree chrono-harness/chrono-harness-worktree v0.1.21
 TOOLS
 # An explicit mise argument installs the requested release even when a matching prerelease is cached.
 if [ "$#" -gt 0 ]; then mise -C "$work" install "$@"; fi
