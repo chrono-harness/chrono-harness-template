@@ -39,7 +39,7 @@ tool_versions:
   chrono-ci: v0.1.8
   chrono-diagnostics: v0.1.7
   chrono-distribution: v0.1.8
-  chrono-harness: v0.1.28
+  chrono-harness: v0.1.29
   chrono-host-bootstrap: v0.1.13
   chrono-host-release: v0.1.13
   chrono-inputs: v0.1.9
