@@ -34,7 +34,28 @@ release_plan: {}
 repository: ''
 required_check: check
 tool_install_channels: preview
-tool_versions: {}
+tool_versions:
+  chrono-cache: v0.1.10
+  chrono-ci: v0.1.9
+  chrono-diagnostics: v0.1.8
+  chrono-distribution: v0.1.9
+  chrono-harness: v0.1.30
+  chrono-host-bootstrap: v0.1.14
+  chrono-host-release: v0.1.15
+  chrono-inputs: v0.1.10
+  chrono-instructions: v0.1.14
+  chrono-judge-ci: v0.1.16
+  chrono-judge-cost: v0.1.8
+  chrono-judge-filemap: v0.1.13
+  chrono-judge-mixed: v0.1.11
+  chrono-judge-projects: v0.1.15
+  chrono-judge-registration: v0.1.19
+  chrono-judge-routes: v0.1.11
+  chrono-judge-workflow: v0.1.11
+  chrono-pr: v0.1.24
+  chrono-test-git: v0.1.7
+  chrono-test-git-profile: v0.1.7
+  chrono-worktree: v0.1.22
 host_release_artifact: {"version": "0.1.12", "linux_sha256": "06f52284ad8b12a71d2402f9b844863af1a10f123b6373f6373b064487da7ab4", "macos_sha256": "148ca8ee0ba4bfb688799aae65b73a9bdd36ac3c0e03d47cade37fc1da48089e"}
 install_resolver_artifact: {"version": "0.1.4", "linux_sha256": "e955b761c6d1819c3710faef74746ecac84d9ee5e9a051c09a67aafe82cde595", "macos_sha256": "01b08b48bf432e21c8f53be131f9320b008a125344bc8b56a4b30a3fd9c3ae0b"}
 dependabot_auto_merge: true
