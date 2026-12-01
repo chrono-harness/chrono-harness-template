@@ -39,7 +39,7 @@ tool_versions:
   chrono-ci: v0.1.9
   chrono-diagnostics: v0.1.8
   chrono-distribution: v0.1.9
-  chrono-harness: v0.1.30
+  chrono-harness: v0.1.31
   chrono-host-bootstrap: v0.1.14
   chrono-host-release: v0.1.15
   chrono-inputs: v0.1.10
@@ -48,9 +48,9 @@ tool_versions:
   chrono-judge-cost: v0.1.8
   chrono-judge-filemap: v0.1.13
   chrono-judge-mixed: v0.1.11
-  chrono-judge-projects: v0.1.15
-  chrono-judge-registration: v0.1.19
-  chrono-judge-routes: v0.1.11
+  chrono-judge-projects: v0.1.16
+  chrono-judge-registration: v0.1.20
+  chrono-judge-routes: v0.1.12
   chrono-judge-workflow: v0.1.11
   chrono-pr: v0.1.24
   chrono-test-git: v0.1.7
