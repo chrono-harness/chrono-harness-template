@@ -209,7 +209,7 @@ chrono-diagnostics chrono-harness/chrono-harness-diagnostics v0.1.8
 chrono-distribution chrono-harness/chrono-harness-distribution v0.1.10
 chrono-harness chrono-harness/chrono-harness-runner v0.1.31
 chrono-host-bootstrap chrono-harness/chrono-harness-host-bootstrap v0.1.14
-chrono-host-release chrono-harness/chrono-harness-host-release v0.1.16
+chrono-host-release chrono-harness/chrono-harness-host-release v0.1.15
 chrono-inputs chrono-harness/chrono-harness-inputs v0.1.10
 chrono-instructions chrono-harness/chrono-harness-instructions v0.1.14
 chrono-judge-ci chrono-harness/chrono-harness-judge-ci v0.1.16

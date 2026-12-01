@@ -41,7 +41,7 @@ tool_versions:
   chrono-distribution: v0.1.10
   chrono-harness: v0.1.31
   chrono-host-bootstrap: v0.1.14
-  chrono-host-release: v0.1.16
+  chrono-host-release: v0.1.15
   chrono-inputs: v0.1.10
   chrono-instructions: v0.1.14
   chrono-judge-ci: v0.1.16
