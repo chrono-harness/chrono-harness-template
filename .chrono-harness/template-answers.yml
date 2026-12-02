@@ -1,5 +1,6 @@
-_commit: 48b285dad8bd8e091db8484088e636cdae978fcb
+_commit: 66c24f125877f43ece4719d68c780cf6028a003d
 language: en
+portable_guides: true
 _src_path: gh:chrono-harness/chrono-harness-copier
 dev_branch: "main"
 features:
@@ -36,8 +37,6 @@ repository: "chrono-harness/chrono-harness-template"
 required_check: check
 tool_install_channels: preview
 tool_versions: {}
-host_release_artifact: {"version": "0.1.16-alpha.5", "linux_sha256": "2b32a729835f7818d836343e029c9e7830031655796c4280b7cf1d1b869fc46a", "macos_sha256": "aa7457098c87345b5f66a5b44c09a2cf2ae55755f8d5b8087ac935c8f9e508a6"}
-install_resolver_artifact: {"version": "0.1.16-alpha.5", "linux_sha256": "2b32a729835f7818d836343e029c9e7830031655796c4280b7cf1d1b869fc46a", "macos_sha256": "aa7457098c87345b5f66a5b44c09a2cf2ae55755f8d5b8087ac935c8f9e508a6"}
 dependabot_auto_merge: true
 dependabot_updates:
 - {"package-ecosystem": "github-actions", "directory": "/", "schedule": {"interval": "daily"}, "groups": {"chrono-host-bootstrap": {"patterns": ["chrono-harness/chrono-harness-host-bootstrap"]}, "chrono-pr": {"patterns": ["chrono-harness/chrono-harness-pr"]}, "chrono-host-release": {"patterns": ["chrono-harness/chrono-harness-host-release"]}, "github-actions": {"patterns": ["*"]}}}

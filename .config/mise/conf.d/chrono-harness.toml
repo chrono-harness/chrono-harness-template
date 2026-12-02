@@ -1,10 +1,9 @@
-[env]
-CHRONO_INSTRUCTIONS_LOCALE = "en"
-
 [settings]
 disable_tools = []
 
-# Install tasks resolve fresh release metadata before mise can install an old receipt.
+[env]
+CHRONO_INSTRUCTIONS_LOCALE = "en"
+# Resolve and verify the selected tools before task execution installs anything.
 [settings.task]
 run_auto_install = false
 

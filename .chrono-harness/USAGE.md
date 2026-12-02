@@ -1,8 +1,8 @@
-# chrono-harness/chrono-harness-template tool guide
+# Project tool guide
 
 Find components, repositories and examples in the [Chrono Harness project index](https://github.com/chrono-harness/chrono-harness-main).
 
-Develop on `main` and publish stable releases from `main`. Selected components: `cache`, `ci`, `diagnostics`, `distribution`, `harness`, `host-bootstrap`, `host-release`, `inputs`, `instructions`, `judge-ci`, `judge-cost`, `judge-filemap`, `judge-mixed`, `judge-projects`, `registration`, `judge-routes`, `judge-workflow`, `pr`, `test-git`, `worktree`, `verus`.
+Setup binds the repository and default branch from origin. Selected components: `cache`, `ci`, `diagnostics`, `distribution`, `harness`, `host-bootstrap`, `host-release`, `inputs`, `instructions`, `judge-ci`, `judge-cost`, `judge-filemap`, `judge-mixed`, `judge-projects`, `registration`, `judge-routes`, `judge-workflow`, `pr`, `test-git`, `worktree`, `verus`.
 
 [Contribution guidelines](https://github.com/chrono-harness/chrono-harness-instructions/blob/dev/docs/contributing.md)
 
@@ -21,7 +21,11 @@ Run `mise exec -- chrono-pr pr-reminders` to see local reminders and `mise exec 
 
 
 
-To switch to Simplified Chinese, run `uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: --answers-file .chrono-harness/template-answers.yml -d language=zh-CN` in a clean checkout. Commit the generated files and answers together.
+To change language in a clean checkout, run the command below and select English or Simplified Chinese. Commit the generated files and answers together.
+
+```sh
+uvx --from copier==9.19.1 copier update --vcs-ref :current: --answers-file .chrono-harness/template-answers.yml --skip-answered --ask language
+```
 
 <a id="rust-verus"></a>
 <a id="保存各工具的版本选择"></a>

@@ -1,4 +1,4 @@
-# chrono-harness/chrono-harness-template project guide
+# Project guide
 
 See the [Chrono Harness project index](https://github.com/chrono-harness/chrono-harness-main) for component documentation, repositories and examples.
 
