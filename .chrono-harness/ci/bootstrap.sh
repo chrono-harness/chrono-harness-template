@@ -41,6 +41,5 @@ done <<EOF
 $programs
 EOF
 if [ -n "${GITHUB_PATH:-}" ]; then
-    dirs=$(mise bin-paths --json)
-    printf '%s\n' "$dirs" | jq -er '.[]' >> "$GITHUB_PATH"
+    mise bin-paths >> "$GITHUB_PATH"
 fi
