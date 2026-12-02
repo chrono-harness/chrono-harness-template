@@ -17,6 +17,18 @@
       "evidence": [
         "https://github.com/chrono-harness/chrono-harness-template/issues/65"
       ]
+    },
+    {
+      "id": "template/default-file-registration",
+      "title": "新仓首次登记文件并执行受影响的检查",
+      "behavior": "维护者从 GitHub 模板创建新项目后，可以从 README 找到机器登记，把新源码连到实际测试。默认检查从提交中的登记读取文件和操作。",
+      "acceptance": [
+        "首次检出中包含默认配置实际选中的 FILEMAP.json 和对应的测试操作。",
+        "修改首次设置的源码会运行对应证明。新增文件漏登时，检查指出具体路径。"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/135"
+      ]
     }
   ],
   "deliveries": []

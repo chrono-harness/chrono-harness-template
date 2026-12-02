@@ -8,7 +8,11 @@
       "owner": "host",
       "surface": "membership",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".chrono-harness/FILEMAP.json",
@@ -20,14 +24,22 @@
           "kind": "test-execution",
           "to": "test:setup-proof"
         }
-      ]
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".chrono-harness/USAGE.md",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".chrono-harness/check-template-host.sh",
@@ -39,12 +51,21 @@
           "kind": "test-execution",
           "to": "test:setup-proof"
         }
-      ]
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": ".chrono-harness/verification/template_setup.rs",
+            "operation": "verify.setup-source"
+          }
+        ]
+      }
     },
     {
-      "path": ".chrono-harness/check.json",
+      "path": ".chrono-harness/ci/bootstrap.sh",
       "owner": "host",
-      "surface": "judge-policy",
+      "surface": "product",
       "cost": "unmeasured",
       "edges": [
         {
@@ -54,7 +75,7 @@
       ]
     },
     {
-      "path": ".chrono-harness/ci/units.json",
+      "path": ".chrono-harness/ci/check.json",
       "owner": "host",
       "surface": "judge-policy",
       "cost": "unmeasured",
@@ -63,7 +84,27 @@
           "kind": "test-execution",
           "to": "test:setup-proof"
         }
-      ]
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": ".chrono-harness/ci/github.json",
+      "owner": "host",
+      "surface": "judge-policy",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:setup-proof"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".chrono-harness/config.json",
@@ -75,7 +116,11 @@
           "kind": "test-execution",
           "to": "test:setup-proof"
         }
-      ]
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".chrono-harness/install-tools.sh",
@@ -94,21 +139,33 @@
           "kind": "test-execution",
           "to": "test:setup-proof"
         }
-      ]
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".chrono-harness/licenses/methodology-attribution.md",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".chrono-harness/licenses/trureturing-Apache-2.0.txt",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".chrono-harness/pr-policy.json",
@@ -127,7 +184,11 @@
           "kind": "test-execution",
           "to": "test:setup-proof"
         }
-      ]
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".chrono-harness/rules.json",
@@ -146,7 +207,16 @@
           "kind": "test-execution",
           "to": "test:setup-proof"
         }
-      ]
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": ".chrono-harness/verification/template_setup.rs",
+            "operation": "verify.setup-source"
+          }
+        ]
+      }
     },
     {
       "path": ".chrono-harness/template-answers.yml",
@@ -165,7 +235,11 @@
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".chrono-harness/verification/check.sh",
@@ -189,7 +263,16 @@
           "kind": "test-execution",
           "to": "test:setup-proof"
         }
-      ]
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": ".chrono-harness/verification/template_setup.rs",
+            "operation": "verify.setup-source"
+          }
+        ]
+      }
     },
     {
       "path": ".chrono-harness/workflow.json",
@@ -201,7 +284,11 @@
           "kind": "test-execution",
           "to": "test:setup-proof"
         }
-      ]
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".chrono-harness/worktree.json",
@@ -213,7 +300,11 @@
           "kind": "test-execution",
           "to": "test:setup-proof"
         }
-      ]
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".config/mise/conf.d/.gitignore",
@@ -256,42 +347,71 @@
           "kind": "test-execution",
           "to": "test:setup-proof"
         }
-      ]
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": ".chrono-harness/verification/template_setup.rs",
+            "operation": "verify.setup-source"
+          }
+        ]
+      }
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug.yml",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".github/ISSUE_TEMPLATE/documentation.yml",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".github/ISSUE_TEMPLATE/enhancement.yml",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".github/ISSUE_TEMPLATE/question.yml",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": ".github/dependabot.yml",
@@ -353,20 +473,30 @@
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     },
     {
       "path": "spec/catalog.json",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     }
   ],
   "project_edges": [],
   "execution_plans": {
     "test:setup-proof": {
       "operations": [
+        "prepare.setup-proof",
+        "verify.setup-source",
         "verify.template-setup"
       ],
       "timeout_seconds": 300,

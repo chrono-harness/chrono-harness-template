@@ -3,7 +3,7 @@
   "status": "active",
   "enforcement": "enabled",
   "runner": {
-    "path": "chrono-harness",
+    "path": ".chrono-harness/bin/chrono-harness",
     "version": "0.1.31-alpha.1",
     "sha256": null
   },
@@ -16,10 +16,10 @@
   "canonical_check": {
     "operation": "validate.delta",
     "argv": [
-      "chrono-harness",
+      ".chrono-harness/bin/chrono-harness",
       "check"
     ],
-    "profile": ".chrono-harness/check.json",
+    "profile": ".chrono-harness/ci/check.json",
     "inputs": {
       "local": {
         "operation": "prepare.check.local",
@@ -36,7 +36,7 @@
         "argv": [
           "check-inputs",
           "--config",
-          ".chrono-harness/ci/units.json",
+          ".chrono-harness/ci/github.json",
           "--event-env",
           "GITHUB_EVENT_NAME",
           "--payload-env",
@@ -47,13 +47,6 @@
           "GITHUB_REPOSITORY"
         ]
       }
-    },
-    "participation": {
-      "operation": "worktree.check",
-      "tool": "chrono-worktree",
-      "argv": [
-        "check"
-      ]
     }
   },
   "protocol": {
@@ -113,7 +106,7 @@
     },
     {
       "id": "chrono-judge-filemap",
-      "program": "chrono-judge-filemap",
+      "program": ".chrono-harness/bin/chrono-judge-filemap",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
@@ -122,7 +115,7 @@
     },
     {
       "id": "chrono-judge-registration",
-      "program": "chrono-judge-registration",
+      "program": ".chrono-harness/bin/chrono-judge-registration",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
@@ -131,7 +124,7 @@
     },
     {
       "id": "chrono-judge-mixed",
-      "program": "chrono-judge-mixed",
+      "program": ".chrono-harness/bin/chrono-judge-mixed",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
@@ -140,7 +133,7 @@
     },
     {
       "id": "chrono-judge-projects",
-      "program": "chrono-judge-projects",
+      "program": ".chrono-harness/bin/chrono-judge-projects",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
@@ -149,7 +142,7 @@
     },
     {
       "id": "chrono-judge-routes",
-      "program": "chrono-judge-routes",
+      "program": ".chrono-harness/bin/chrono-judge-routes",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
@@ -158,7 +151,7 @@
     },
     {
       "id": "chrono-judge-ci",
-      "program": "chrono-judge-ci",
+      "program": ".chrono-harness/bin/chrono-judge-ci",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
@@ -167,7 +160,7 @@
     },
     {
       "id": "chrono-harness",
-      "program": "chrono-harness",
+      "program": ".chrono-harness/bin/chrono-harness",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
@@ -183,7 +176,7 @@
     },
     {
       "id": "chrono-worktree",
-      "program": "chrono-worktree",
+      "program": ".chrono-harness/bin/chrono-worktree",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
@@ -192,7 +185,16 @@
     },
     {
       "id": "chrono-ci",
-      "program": "chrono-ci",
+      "program": ".chrono-harness/bin/chrono-ci",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": null
+    },
+    {
+      "id": "verus",
+      "program": "verus",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
@@ -212,6 +214,18 @@
       "path": ".chrono-harness/state/preparation/",
       "owner": "host",
       "kind": "check-result",
+      "tracked": false
+    },
+    {
+      "path": ".chrono-harness/bin/",
+      "owner": "host",
+      "kind": "installed-tools",
+      "tracked": false
+    },
+    {
+      "path": ".chrono-harness/state/template-proof/",
+      "owner": "host",
+      "kind": "proof-compiler-output",
       "tracked": false
     }
   ]
