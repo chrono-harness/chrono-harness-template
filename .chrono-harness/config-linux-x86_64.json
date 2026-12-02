@@ -88,7 +88,7 @@
         "id": "installed-filemap",
         "location": ".chrono-harness/bin/chrono-judge-filemap",
         "presence": "present",
-        "sha256": "10159e56f7132ca098574fcf5fed1a06071fb5059ff31d2a3d442e31e7c9ad7d"
+        "sha256": "557182561aa50466ea29143376996f86fdf7646a812e113c18bf6bc2edb1157d"
       },
       {
         "id": "installed-projects",
@@ -311,7 +311,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-filemap 0.1.13"
+      "expected_version": "chrono-judge-filemap 0.1.14"
     },
     {
       "id": "chrono-judge-registration",
@@ -356,7 +356,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-ci 0.1.19"
+      "expected_version": "chrono-judge-ci 0.1.20"
     },
     {
       "id": "chrono-harness",
