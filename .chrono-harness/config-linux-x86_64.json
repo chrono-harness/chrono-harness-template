@@ -1,0 +1,413 @@
+{
+  "schema_version": 4,
+  "status": "active",
+  "enforcement": "enabled",
+  "runner": {
+    "path": ".chrono-harness/bin/chrono-harness",
+    "version": "0.1.31",
+    "sha256": "6f9fecb8a7afe2e6ab29924db07d4cec5175f1a6ab710635069315a3322582d5"
+  },
+  "registries": {
+    "judges": ".chrono-harness/judges-linux-x86_64.json",
+    "projects": ".chrono-harness/projects.json",
+    "filemap": ".chrono-harness/FILEMAP.json",
+    "workflow": ".chrono-harness/workflow.json"
+  },
+  "canonical_check": {
+    "operation": "validate.delta",
+    "argv": [
+      ".chrono-harness/bin/chrono-harness",
+      "check"
+    ],
+    "profile": ".chrono-harness/config.json",
+    "inputs": {
+      "local": {
+        "operation": "prepare.check.local",
+        "tool": "chrono-worktree",
+        "argv": [
+          "check-inputs",
+          "--config",
+          ".chrono-harness/worktree.json"
+        ]
+      },
+      "ci": {
+        "operation": "prepare.check.ci",
+        "tool": "chrono-ci",
+        "argv": [
+          "check-inputs",
+          "--config",
+          ".chrono-harness/ci/github.json",
+          "--event-env",
+          "GITHUB_EVENT_NAME",
+          "--payload-env",
+          "GITHUB_EVENT_PATH",
+          "--revision-env",
+          "CHRONO_WORKFLOW_REVISION",
+          "--repository-env",
+          "GITHUB_REPOSITORY"
+        ]
+      }
+    }
+  },
+  "protocol": {
+    "id": "chrono-judge/v1",
+    "timeout_seconds": 2400,
+    "stdout_limit_bytes": 67108864,
+    "encoding": "UTF-8"
+  },
+  "environment": {
+    "inherit": [
+      "PATH",
+      "HOME",
+      "TMPDIR",
+      "MISE_DATA_DIR",
+      "MISE_CACHE_DIR",
+      "MISE_STATE_DIR",
+      "MISE_TRUSTED_CONFIG_PATHS",
+      "RUSTUP_HOME",
+      "CARGO_HOME",
+      "CHRONO_CHECK_SOURCE",
+      "GITHUB_EVENT_NAME",
+      "GITHUB_EVENT_PATH",
+      "CHRONO_WORKFLOW_REVISION",
+      "GITHUB_REPOSITORY",
+      "RUSTUP_TOOLCHAIN",
+      "SDKROOT",
+      "DEVELOPER_DIR",
+      "RUNNER_TEMP"
+    ],
+    "values": {},
+    "inputs": [
+      {
+        "id": "installed-registration",
+        "location": ".chrono-harness/bin/chrono-judge-registration",
+        "presence": "present",
+        "sha256": "f59969790517e3b6a2ca585130bc52da3dd7b1e7d3942eab0b6ff3683d4050eb"
+      },
+      {
+        "id": "installed-filemap",
+        "location": ".chrono-harness/bin/chrono-judge-filemap",
+        "presence": "present",
+        "sha256": "10159e56f7132ca098574fcf5fed1a06071fb5059ff31d2a3d442e31e7c9ad7d"
+      },
+      {
+        "id": "installed-projects",
+        "location": ".chrono-harness/bin/chrono-judge-projects",
+        "presence": "present",
+        "sha256": "974a84d8393b536f795c789f03d9f8cefe1d2ebcf3c633a9d4c0750367668c7f"
+      },
+      {
+        "id": "installed-routes",
+        "location": ".chrono-harness/bin/chrono-judge-routes",
+        "presence": "present",
+        "sha256": "4f358f4ce06ee9adb22010d3c2066acde65176a172033736f16f6d483907303c"
+      },
+      {
+        "id": "installed-cost",
+        "location": ".chrono-harness/bin/chrono-judge-cost",
+        "presence": "present",
+        "sha256": "340e7693cd67673e3574f76471a891c0630418bd6faa9b1d0f22301ade504be4"
+      },
+      {
+        "id": "installed-mixed",
+        "location": ".chrono-harness/bin/chrono-judge-mixed",
+        "presence": "present",
+        "sha256": "024f2a9256f9254da94972457d8004bb0fe140eb5276e1eaf8b3323ab872795f"
+      },
+      {
+        "id": "installed-workflow",
+        "location": ".chrono-harness/bin/chrono-judge-workflow",
+        "presence": "present",
+        "sha256": "57237848eae4a2db4ec5548c7e99d456a40e3d271b8fd2155e6a359c767286b7"
+      }
+    ],
+    "credential_environment": []
+  },
+  "facts_git": {
+    "tool": "git"
+  },
+  "input_closure": {
+    "status": "incomplete",
+    "unresolved": [
+      "The effective Verus backend, Rust libraries, native linker and system toolchain inputs for the setup proof are not fully bound.",
+      "The version observations for the installed shell and Verus still need to be bound to this Linux policy."
+    ],
+    "bindings": [
+      {
+        "id": "execute-registration",
+        "consumer": "judge:registration",
+        "kind": "installed-judge-executable",
+        "inputs": [
+          "tool:chrono-judge-registration",
+          "input:installed-registration"
+        ]
+      },
+      {
+        "id": "execute-filemap",
+        "consumer": "judge:filemap",
+        "kind": "installed-judge-executable",
+        "inputs": [
+          "tool:chrono-judge-filemap",
+          "input:installed-filemap"
+        ]
+      },
+      {
+        "id": "execute-projects",
+        "consumer": "judge:projects",
+        "kind": "installed-judge-executable",
+        "inputs": [
+          "tool:chrono-judge-projects",
+          "input:installed-projects"
+        ]
+      },
+      {
+        "id": "execute-routes",
+        "consumer": "judge:routes",
+        "kind": "installed-judge-executable",
+        "inputs": [
+          "tool:chrono-judge-routes",
+          "input:installed-routes"
+        ]
+      },
+      {
+        "id": "execute-cost",
+        "consumer": "judge:cost",
+        "kind": "installed-judge-executable",
+        "inputs": [
+          "tool:chrono-judge-cost",
+          "input:installed-cost"
+        ]
+      },
+      {
+        "id": "execute-mixed",
+        "consumer": "judge:mixed",
+        "kind": "installed-judge-executable",
+        "inputs": [
+          "tool:chrono-judge-mixed",
+          "input:installed-mixed"
+        ]
+      },
+      {
+        "id": "execute-workflow",
+        "consumer": "judge:workflow",
+        "kind": "installed-judge-executable",
+        "inputs": [
+          "tool:chrono-judge-workflow",
+          "input:installed-workflow"
+        ]
+      },
+      {
+        "id": "compile-template-setup",
+        "consumer": "script:setup-proof",
+        "kind": "template-proof-compiler-selection",
+        "inputs": [
+          "tool:sh",
+          "tool:mise",
+          "tool:verus",
+          "environment:PATH",
+          "environment:TMPDIR",
+          "environment:RUNNER_TEMP",
+          "environment:RUSTUP_HOME",
+          "environment:RUSTUP_TOOLCHAIN",
+          "environment:SDKROOT",
+          "environment:DEVELOPER_DIR"
+        ]
+      }
+    ]
+  },
+  "tools": [
+    {
+      "id": "git",
+      "program": "git",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "git version 2.56.1"
+    },
+    {
+      "id": "mise",
+      "program": "mise",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "2026.11.12 linux-x64 (2026-11-21)"
+    },
+    {
+      "id": "chrono-judge-filemap",
+      "program": ".chrono-harness/bin/chrono-judge-filemap",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-judge-filemap 0.1.13"
+    },
+    {
+      "id": "chrono-judge-registration",
+      "program": ".chrono-harness/bin/chrono-judge-registration",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-judge-registration 0.1.21"
+    },
+    {
+      "id": "chrono-judge-mixed",
+      "program": ".chrono-harness/bin/chrono-judge-mixed",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-judge-mixed 0.1.11"
+    },
+    {
+      "id": "chrono-judge-projects",
+      "program": ".chrono-harness/bin/chrono-judge-projects",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-judge-projects 0.1.17"
+    },
+    {
+      "id": "chrono-judge-routes",
+      "program": ".chrono-harness/bin/chrono-judge-routes",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-judge-routes 0.1.12"
+    },
+    {
+      "id": "chrono-judge-ci",
+      "program": ".chrono-harness/bin/chrono-judge-ci",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-judge-ci 0.1.19"
+    },
+    {
+      "id": "chrono-harness",
+      "program": ".chrono-harness/bin/chrono-harness",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-harness 0.1.31"
+    },
+    {
+      "id": "sh",
+      "program": "/bin/sh",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "-c",
+        "test \"$(readlink -f /bin/sh)\" = /usr/bin/dash && exec dpkg-query -W dash"
+      ],
+      "expected_version": null
+    },
+    {
+      "id": "chrono-worktree",
+      "program": ".chrono-harness/bin/chrono-worktree",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-worktree 0.1.23"
+    },
+    {
+      "id": "chrono-ci",
+      "program": ".chrono-harness/bin/chrono-ci",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-ci 0.1.12"
+    },
+    {
+      "id": "verus",
+      "program": "verus",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": null
+    },
+    {
+      "id": "chrono-judge-cost",
+      "program": ".chrono-harness/bin/chrono-judge-cost",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-judge-cost 0.1.8"
+    },
+    {
+      "id": "chrono-judge-workflow",
+      "program": ".chrono-harness/bin/chrono-judge-workflow",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-judge-workflow 0.1.11"
+    }
+  ],
+  "semantic_fields": [],
+  "artifacts": [
+    {
+      "path": ".chrono-harness/state/",
+      "owner": "host",
+      "kind": "evidence",
+      "tracked": false
+    },
+    {
+      "path": ".chrono-harness/state/preparation/",
+      "owner": "host",
+      "kind": "check-result",
+      "tracked": false
+    },
+    {
+      "path": ".chrono-harness/bin/",
+      "owner": "host",
+      "kind": "installed-tools",
+      "tracked": false
+    },
+    {
+      "path": ".chrono-harness/state/template-proof/",
+      "owner": "host",
+      "kind": "proof-compiler-output",
+      "tracked": false
+    },
+    {
+      "path": ".chrono-harness/pr.json",
+      "owner": "host",
+      "kind": "pr-binding",
+      "tracked": false
+    },
+    {
+      "path": ".chrono-harness/pr-reminders.sqlite3",
+      "owner": "host",
+      "kind": "pr-reminder-state",
+      "tracked": false
+    },
+    {
+      "path": ".chrono-harness/pr-reminders.sqlite3-journal",
+      "owner": "host",
+      "kind": "pr-reminder-state",
+      "tracked": false
+    },
+    {
+      "path": ".chrono-harness/pr-reminders.sqlite3-wal",
+      "owner": "host",
+      "kind": "pr-reminder-state",
+      "tracked": false
+    },
+    {
+      "path": ".chrono-harness/pr-reminders.sqlite3-shm",
+      "owner": "host",
+      "kind": "pr-reminder-state",
+      "tracked": false
+    }
+  ]
+}
