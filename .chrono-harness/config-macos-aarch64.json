@@ -74,7 +74,13 @@
       "RUSTUP_TOOLCHAIN",
       "SDKROOT",
       "DEVELOPER_DIR",
-      "RUNNER_TEMP"
+      "RUNNER_TEMP",
+      "CHRONO_CI_DETECTION",
+      "CHRONO_CI_NEEDS",
+      "GITHUB_RUN_ID",
+      "GITHUB_RUN_ATTEMPT",
+      "GITHUB_JOB",
+      "GH_TOKEN"
     ],
     "values": {},
     "inputs": [
@@ -183,7 +189,9 @@
         "sha256": "84ca7f9b83021621e16059a1c7850df72a462d879e8239d566236ca6ddd00953"
       }
     ],
-    "credential_environment": []
+    "credential_environment": [
+      "GH_TOKEN"
+    ]
   },
   "facts_git": {
     "tool": "git"
