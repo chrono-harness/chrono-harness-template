@@ -89,6 +89,17 @@ jobs:
         run: |
           mise exec -- chrono-inputs capture --host-root . --config .chrono-harness/config.json \
             --commit "$GITHUB_SHA" --output .chrono-harness/state/linux-installed-inputs.json
+          for id in sh verus; do
+            jq -c --arg id "$id" --arg root "$PWD" \
+              '.tools[] | select(.id == $id) | {root: $root, program, version_argv,
+                environment: (env | with_entries(select(.key | IN("PATH", "HOME", "RUSTUP_HOME", "RUSTUP_TOOLCHAIN")))),
+                timeout_seconds: 60, output_limit_bytes: 65536}' \
+              .chrono-harness/config-linux-x86_64.json |
+              mise exec -- chrono-harness observed-tool-v1 |
+              jq -ec 'if .version.exit_code == 0 and .version.failure == null
+                then {program, sha256, version: .version.stdout}
+                else error(.version.stderr) end'
+          done
       - name: Prove and compare the first-setup policy
         if: github.repository == 'chrono-harness/chrono-harness-template' && runner.os == 'Linux'
         run: sh .chrono-harness/verification/check.sh
