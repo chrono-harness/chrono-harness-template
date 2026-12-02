@@ -1486,6 +1486,831 @@
             "from": "input:policy-python-xcode",
             "kind": "runtime-input",
             "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-_collections_abc.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-abc.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-codecs.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-collections--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-copyreg.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-encodings--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-encodings--aliases.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-encodings--cp437.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-encodings--latin_1.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-encodings--utf_8.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-enum.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-fnmatch.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-functools.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-genericpath.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-heapq.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-io.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-json--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-json--decoder.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-json--encoder.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-json--scanner.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-keyword.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_heapq.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_json.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-ntpath.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-operator.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-os.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-pathlib.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-posixpath.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-re.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-reprlib.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-sre_compile.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-sre_constants.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-sre_parse.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-stat.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-types.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-urllib--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-urllib--parse.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-warnings.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:python-stdlib-_collections_abc.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-_compression.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-_weakrefset.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-abc.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-argparse.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-ast.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--base_events.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--base_futures.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--base_subprocess.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--base_tasks.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--constants.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--coroutines.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--events.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--exceptions.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--format_helpers.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--futures.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--locks.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--log.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--protocols.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--queues.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--runners.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--selector_events.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--sslproto.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--staggered.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--streams.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--subprocess.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--tasks.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--threads.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--transports.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--trsock.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-asyncio--unix_events.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-base64.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-bz2.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-codecs.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-collections--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-collections--abc.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-concurrent--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-concurrent--futures--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-concurrent--futures--_base.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-contextlib.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-contextvars.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-copyreg.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-difflib.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-dis.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-encodings--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-encodings--aliases.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-encodings--cp437.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-encodings--latin_1.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-encodings--utf_8.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-enum.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-fnmatch.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-functools.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-genericpath.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-gettext.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-heapq.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-importlib--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-importlib--machinery.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-inspect.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-io.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-json--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-json--decoder.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-json--encoder.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-json--scanner.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-keyword.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_asyncio.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_bz2.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_contextvars.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_heapq.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_json.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_lzma.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_opcode.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_posixsubprocess.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_socket.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_ssl.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--_struct.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--array.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--binascii.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--grp.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--math.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--select.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lib-dynload--zlib.cpython-39-darwin.so",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-linecache.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-locale.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-logging--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-lzma.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-ntpath.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-opcode.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-operator.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-os.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-pathlib.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-posixpath.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-pprint.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-re.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-reprlib.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-selectors.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-shutil.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-signal.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-socket.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-sre_compile.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-sre_constants.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-sre_parse.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-ssl.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-stat.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-string.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-struct.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-subprocess.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-threading.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-token.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-tokenize.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-traceback.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-types.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-typing.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-unittest--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-unittest--case.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-unittest--loader.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-unittest--main.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-unittest--mock.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-unittest--result.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-unittest--runner.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-unittest--signals.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-unittest--suite.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-unittest--util.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-urllib--__init__.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-urllib--parse.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-warnings.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:python-stdlib-weakref.py",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
           }
         ]
       }
