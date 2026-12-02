@@ -187,6 +187,90 @@
         "location": "/bin/sh",
         "presence": "present",
         "sha256": "84ca7f9b83021621e16059a1c7850df72a462d879e8239d566236ca6ddd00953"
+      },
+      {
+        "id": "proof-link-cc",
+        "location": "/usr/bin/cc",
+        "presence": "present",
+        "sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2"
+      },
+      {
+        "id": "proof-link-clang",
+        "location": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "presence": "present",
+        "sha256": "bd27e506760168f19f1c82d80a6c9cdafd5fa7226f08c77b347c9d3e7cdb1028"
+      },
+      {
+        "id": "proof-link-ld",
+        "location": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld",
+        "presence": "present",
+        "sha256": "288b43f30218de352bbd5aaa9dd1eb89d416cedb823c19ba29c137b1785e95f1"
+      },
+      {
+        "id": "proof-link-libsystem-b-tbd",
+        "location": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libSystem.B.tbd",
+        "presence": "present",
+        "sha256": "20cfce043f11a083e2eb6111efe3579919a8082fa4cc912a7bd839af2010ec57"
+      },
+      {
+        "id": "proof-link-libcommoncrypto-tbd",
+        "location": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/system/libcommonCrypto.tbd",
+        "presence": "present",
+        "sha256": "f839eff317a79bf3e3a4471429089085ecfd101cedd020a813f312cb8664eeea"
+      },
+      {
+        "id": "proof-link-libcopyfile-tbd",
+        "location": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/system/libcopyfile.tbd",
+        "presence": "present",
+        "sha256": "5b11da750a92d640f08c50e0a019b24013f7cba6ee801ddb103adfbc9eaaba9f"
+      },
+      {
+        "id": "proof-link-libdispatch-tbd",
+        "location": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/system/libdispatch.tbd",
+        "presence": "present",
+        "sha256": "aede86b30839c3430a8a053dc1870edf2c188446de7e846e02d9cd5ee16ad1b6"
+      },
+      {
+        "id": "proof-link-libdyld-tbd",
+        "location": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/system/libdyld.tbd",
+        "presence": "present",
+        "sha256": "c9d4aaa58a50cd544b8f583c4368d23f8c299e39dc8145e1c3f8ecf9b32becf4"
+      },
+      {
+        "id": "proof-link-libsystem-c-tbd",
+        "location": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/system/libsystem_c.tbd",
+        "presence": "present",
+        "sha256": "5d5a6156b266b323b83366ab601a744639a2acb3235d11261f40e0dca6f1ea96"
+      },
+      {
+        "id": "proof-link-libsystem-info-tbd",
+        "location": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/system/libsystem_info.tbd",
+        "presence": "present",
+        "sha256": "885e12e2fabf4636984f29e86bf26f1d0797b223705a64b223f6f8b06af944c1"
+      },
+      {
+        "id": "proof-link-libsystem-kernel-tbd",
+        "location": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/system/libsystem_kernel.tbd",
+        "presence": "present",
+        "sha256": "2542fd0c2c659c094c34bb039ede37c1322df74585dd5edc3dab32625451519f"
+      },
+      {
+        "id": "proof-link-libsystem-malloc-tbd",
+        "location": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/system/libsystem_malloc.tbd",
+        "presence": "present",
+        "sha256": "c666834e89240f41aaec6fb2027651459ae4b02f753237a52064b50c730d815e"
+      },
+      {
+        "id": "proof-link-libsystem-pthread-tbd",
+        "location": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/system/libsystem_pthread.tbd",
+        "presence": "present",
+        "sha256": "6c556ae5da5e1dc9986f0fdb052ea94104280968df5fb1fd3109b574e7c52fa8"
+      },
+      {
+        "id": "proof-link-libunwind-tbd",
+        "location": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/system/libunwind.tbd",
+        "presence": "present",
+        "sha256": "5bcaa1874af48c25759b179df3f53e7aae3156229533b1cdbbc874dbd5820a63"
       }
     ],
     "credential_environment": [
@@ -199,7 +283,8 @@
   "input_closure": {
     "status": "incomplete",
     "unresolved": [
-      "The Rust target libraries, system linker, SDK and their effective inputs for the setup proof are not fully bound."
+      "The proof uses the Rust 1.95.0 target libraries and compiler driver selected by rustup. The capture profile cannot bind members relative to the selected sysroot.",
+      "The native setup projection follows the Xcode SDK and library aliases. The capture profile binds the observed regular targets but cannot verify the selected alias chain."
     ],
     "bindings": [
       {
@@ -289,6 +374,46 @@
           "input:verus-builtin-macros",
           "input:verus-state-machine-macros",
           "input:proof-shell"
+        ]
+      },
+      {
+        "id": "verify-setup-source",
+        "consumer": "script:setup",
+        "kind": "verus-library-verification",
+        "inputs": [
+          "tool:verus",
+          "environment:PATH",
+          "environment:RUSTUP_HOME",
+          "environment:RUSTUP_TOOLCHAIN",
+          "input:verus",
+          "input:verus-backend",
+          "input:verus-solver",
+          "input:verus-vstd-proof",
+          "input:verus-vstd-rlib",
+          "input:verus-builtin-rlib",
+          "input:verus-builtin-macros",
+          "input:verus-state-machine-macros"
+        ]
+      },
+      {
+        "id": "link-template-projection",
+        "consumer": "script:setup-proof",
+        "kind": "native-projection-link-inputs",
+        "inputs": [
+          "input:proof-link-cc",
+          "input:proof-link-clang",
+          "input:proof-link-ld",
+          "input:proof-link-libsystem-b-tbd",
+          "input:proof-link-libcommoncrypto-tbd",
+          "input:proof-link-libcopyfile-tbd",
+          "input:proof-link-libdispatch-tbd",
+          "input:proof-link-libdyld-tbd",
+          "input:proof-link-libsystem-c-tbd",
+          "input:proof-link-libsystem-info-tbd",
+          "input:proof-link-libsystem-kernel-tbd",
+          "input:proof-link-libsystem-malloc-tbd",
+          "input:proof-link-libsystem-pthread-tbd",
+          "input:proof-link-libunwind-tbd"
         ]
       }
     ]

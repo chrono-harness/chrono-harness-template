@@ -719,8 +719,248 @@
       "from": "input:proof-shell",
       "kind": "runtime-input",
       "to": "script:setup-proof"
+    },
+    {
+      "from": "tool:verus",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "environment:PATH",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "environment:RUSTUP_HOME",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "environment:RUSTUP_TOOLCHAIN",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "input:verus",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "input:verus-backend",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "input:verus-solver",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "input:verus-vstd-proof",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "input:verus-vstd-rlib",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "input:verus-builtin-rlib",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "input:verus-builtin-macros",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "input:verus-state-machine-macros",
+      "kind": "runtime-input",
+      "to": "script:setup"
     }
   ],
+  "configuration_edges": {
+    "schema": "chrono-filemap-configuration-edges/v1",
+    "configurations": [
+      {
+        "config": ".chrono-harness/config-linux-x86_64.json",
+        "edges": [
+          {
+            "from": "input:proof-link-scrt1-o",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-crti-o",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-crtbegins-o",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libgcc-s-so",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libgcc-s-so-1",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libgcc-a",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libutil-a",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-librt-a",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libpthread-a",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libm-so",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libm-so-6",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libmvec-so-1",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libdl-a",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libc-so",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libc-so-6",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libc-nonshared-a",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-ld-linux-x86-64-so-2",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-crtends-o",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-crtn-o",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          }
+        ]
+      },
+      {
+        "config": ".chrono-harness/config-macos-aarch64.json",
+        "edges": [
+          {
+            "from": "input:proof-link-cc",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-clang",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-ld",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libsystem-b-tbd",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libcommoncrypto-tbd",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libcopyfile-tbd",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libdispatch-tbd",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libdyld-tbd",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libsystem-c-tbd",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libsystem-info-tbd",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libsystem-kernel-tbd",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libsystem-malloc-tbd",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libsystem-pthread-tbd",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-libunwind-tbd",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          }
+        ]
+      }
+    ]
+  },
   "execution_plans": {
     "test:setup-proof": {
       "operations": [
