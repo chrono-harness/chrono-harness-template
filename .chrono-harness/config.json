@@ -4,8 +4,8 @@
   "enforcement": "enabled",
   "runner": {
     "path": ".chrono-harness/bin/chrono-harness",
-    "version": "0.1.31-alpha.1",
-    "sha256": null
+    "version": "0.1.31",
+    "sha256": "29ad22fe7d7d8ff28d9ae9a05ce860cf506992d453f38ead606a1097345d2262"
   },
   "registries": {
     "judges": ".chrono-harness/judges.json",
@@ -93,7 +93,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "git version 2.50.1 (Apple Git-155)"
     },
     {
       "id": "mise",
@@ -102,7 +102,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "2026.11.16 macos-arm64 (2026-11-30)"
     },
     {
       "id": "chrono-judge-filemap",
@@ -111,7 +111,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-judge-filemap 0.1.13"
     },
     {
       "id": "chrono-judge-registration",
@@ -120,7 +120,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-judge-registration 0.1.21"
     },
     {
       "id": "chrono-judge-mixed",
@@ -129,7 +129,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-judge-mixed 0.1.11"
     },
     {
       "id": "chrono-judge-projects",
@@ -138,7 +138,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-judge-projects 0.1.17"
     },
     {
       "id": "chrono-judge-routes",
@@ -147,7 +147,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-judge-routes 0.1.12"
     },
     {
       "id": "chrono-judge-ci",
@@ -156,7 +156,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-judge-ci 0.1.19"
     },
     {
       "id": "chrono-harness",
@@ -165,14 +165,16 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-harness 0.1.31"
     },
     {
       "id": "sh",
       "program": "/bin/sh",
       "resolution": "PATH-once",
-      "version_argv": [],
-      "expected_version": null
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)\nCopyright (C) 2007 Free Software Foundation, Inc."
     },
     {
       "id": "chrono-worktree",
@@ -181,7 +183,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-worktree 0.1.23"
     },
     {
       "id": "chrono-ci",
@@ -190,7 +192,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-ci 0.1.12"
     },
     {
       "id": "verus",
@@ -199,7 +201,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "Verus\n  Version: 0.2026.04.24.f8e1704\n  Profile: release\n  Platform: macos_aarch64\n  Toolchain: 1.95.0-aarch64-apple-darwin"
     },
     {
       "id": "chrono-judge-cost",
@@ -208,7 +210,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-judge-cost 0.1.8"
     },
     {
       "id": "chrono-judge-workflow",
@@ -217,7 +219,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-judge-workflow 0.1.11"
     }
   ],
   "semantic_fields": [],
