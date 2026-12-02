@@ -45,6 +45,28 @@
       }
     },
     {
+      "path": ".chrono-harness/TEMPLATE.md",
+      "owner": "host",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": ".chrono-harness/TEMPLATE.zh-CN.md",
+      "owner": "host",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": ".chrono-harness/check-template-host.sh",
       "owner": "host",
       "surface": "product",
@@ -525,6 +547,17 @@
     },
     {
       "path": "README.md",
+      "owner": "host",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "README.zh-CN.md",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",

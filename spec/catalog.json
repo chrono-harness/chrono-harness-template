@@ -42,6 +42,21 @@
       "evidence": [
         "https://github.com/chrono-harness/chrono-harness-template/issues/152"
       ]
+    },
+    {
+      "id": "template/project-language",
+      "title": "新仓默认英文，可选简体中文",
+      "behavior": "使用 GitHub 模板新建仓库时可直接阅读英文或中文，后续由 Copier 保存项目语言。",
+      "acceptance": [
+        "默认 README、根指南和贡献表单以英文开箱可读，README 提供简体中文入口。",
+        "更新为简体中文并再次运行安装后，使用说明、规则和贡献表单均采用中文。"
+      ],
+      "requires": [
+        "copier/project-language"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/155"
+      ]
     }
   ],
   "deliveries": []
