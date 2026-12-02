@@ -36,7 +36,9 @@ release_plan: {}
 repository: "chrono-harness/chrono-harness-template"
 required_check: check
 tool_install_channels: preview
-tool_versions: {}
+tool_versions:
+  chrono-pr: v0.1.27-alpha.251
+  chrono-ci: v0.1.12-alpha.23
 dependabot_auto_merge: true
 dependabot_updates:
 - {"package-ecosystem": "github-actions", "directory": "/", "schedule": {"interval": "daily"}, "groups": {"chrono-host-bootstrap": {"patterns": ["chrono-harness/chrono-harness-host-bootstrap"]}, "chrono-pr": {"patterns": ["chrono-harness/chrono-harness-pr"]}, "chrono-host-release": {"patterns": ["chrono-harness/chrono-harness-host-release"]}, "github-actions": {"patterns": ["*"]}}}
