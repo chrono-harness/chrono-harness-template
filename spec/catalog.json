@@ -29,6 +29,34 @@
       "evidence": [
         "https://github.com/chrono-harness/chrono-harness-template/issues/135"
       ]
+    },
+    {
+      "id": "template/default-rust-proofs",
+      "title": "为 Rust 业务登记生产证明",
+      "behavior": "维护者和 AI agent 登记 Rust 生产单元时，模板默认要求把实际业务的 Verus 证明加入受影响的检查。",
+      "acceptance": [
+        "缺少可由该生产单元源码触发的证明操作时，检查报出单元 ID。",
+        "有证明的 Rust 单元在变更时执行已登记的 Verus 操作；其他语言沿用自己的验证计划。",
+        "根指南提供从业务契约、源码登记到检查结果的开发步骤。"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/152"
+      ]
+    },
+    {
+      "id": "template/project-language",
+      "title": "新仓默认英文，可选简体中文",
+      "behavior": "使用 GitHub 模板新建仓库时可直接阅读英文或中文，后续由 Copier 保存项目语言。",
+      "acceptance": [
+        "默认 README、根指南和贡献表单以英文开箱可读，README 提供简体中文入口。",
+        "更新为简体中文并再次运行安装后，使用说明、规则和贡献表单均采用中文。"
+      ],
+      "requires": [
+        "copier/project-language"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/155"
+      ]
     }
   ],
   "deliveries": []
