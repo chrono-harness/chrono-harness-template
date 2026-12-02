@@ -1179,6 +1179,18 @@
           ],
           "resolved": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/system/libxpc.tbd"
         }
+      },
+      {
+        "id": "policy-python",
+        "location": "/usr/bin/python3",
+        "presence": "present",
+        "sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2"
+      },
+      {
+        "id": "policy-python-xcode",
+        "location": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+        "presence": "present",
+        "sha256": "569155c6fb5480906280dc36764eb441a2be437c4df4292e9d613e55e2cd72fc"
       }
     ],
     "credential_environment": [
@@ -1191,7 +1203,7 @@
   "input_closure": {
     "status": "incomplete",
     "unresolved": [
-      "The Rust proof policy added on dev also consumes Python. Its runtime inputs and project-specific binding still require observation."
+      "The Python policy and its unit tests use standard library modules. Their runtime files still require observation. The check toolchain and inherited environment still include external nodes without a verified consumer binding."
     ],
     "bindings": [
       {
@@ -1374,6 +1386,26 @@
           "input:proof-link-libunwind-tbd",
           "input:proof-link-libxpc-tbd"
         ]
+      },
+      {
+        "id": "python-rust-proof-policy",
+        "consumer": "script:rust-proof-policy",
+        "kind": "python-policy-execution",
+        "inputs": [
+          "tool:python3",
+          "input:policy-python",
+          "input:policy-python-xcode"
+        ]
+      },
+      {
+        "id": "python-rust-proof-policy-tests",
+        "consumer": "script:rust-proof-policy-tests",
+        "kind": "python-policy-execution",
+        "inputs": [
+          "tool:python3",
+          "input:policy-python",
+          "input:policy-python-xcode"
+        ]
       }
     ]
   },
@@ -1515,7 +1547,7 @@
     },
     {
       "id": "python3",
-      "program": "python3",
+      "program": "/usr/bin/python3",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"

@@ -250,15 +250,37 @@
       },
       {
         "id": "proof-link-libm-so-6",
-        "location": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "location": "/lib/x86_64-linux-gnu/libm.so.6",
         "presence": "present",
-        "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a"
+        "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+        "length": 952616,
+        "system_alias": {
+          "platform": "linux-x86_64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "links": [
+            {
+              "path": "/lib",
+              "target": "usr/lib"
+            }
+          ]
+        }
       },
       {
         "id": "proof-link-libmvec-so-1",
-        "location": "/usr/lib/x86_64-linux-gnu/libmvec.so.1",
+        "location": "/lib/x86_64-linux-gnu/libmvec.so.1",
         "presence": "present",
-        "sha256": "0d658201b7db51447c7b860f3d9eddb04017439955f7b13d28541d609012c32d"
+        "sha256": "0d658201b7db51447c7b860f3d9eddb04017439955f7b13d28541d609012c32d",
+        "length": 1018144,
+        "system_alias": {
+          "platform": "linux-x86_64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/libmvec.so.1",
+          "links": [
+            {
+              "path": "/lib",
+              "target": "usr/lib"
+            }
+          ]
+        }
       },
       {
         "id": "proof-link-libdl-a",
@@ -274,9 +296,20 @@
       },
       {
         "id": "proof-link-libc-so-6",
-        "location": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "location": "/lib/x86_64-linux-gnu/libc.so.6",
         "presence": "present",
-        "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+        "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+        "length": 2129424,
+        "system_alias": {
+          "platform": "linux-x86_64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "links": [
+            {
+              "path": "/lib",
+              "target": "usr/lib"
+            }
+          ]
+        }
       },
       {
         "id": "proof-link-libc-nonshared-a",
@@ -286,9 +319,24 @@
       },
       {
         "id": "proof-link-ld-linux-x86-64-so-2",
-        "location": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "location": "/lib64/ld-linux-x86-64.so.2",
         "presence": "present",
-        "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f"
+        "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+        "length": 236616,
+        "system_alias": {
+          "platform": "linux-x86_64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "links": [
+            {
+              "path": "/lib64",
+              "target": "usr/lib64"
+            },
+            {
+              "path": "/usr/lib64/ld-linux-x86-64.so.2",
+              "target": "../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+            }
+          ]
+        }
       },
       {
         "id": "proof-link-crtends-o",
@@ -571,6 +619,52 @@
         },
         "sha256": "e7d44b7571a8250326e99aa238aa4be7ddaa1fa696cf3c0e2ca829da5846b325",
         "length": 376864
+      },
+      {
+        "id": "proof-link-cc",
+        "location": "/usr/bin/cc",
+        "presence": "present",
+        "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "length": 1023032,
+        "system_alias": {
+          "platform": "linux-x86_64",
+          "resolved": "/usr/bin/x86_64-linux-gnu-gcc-13",
+          "links": [
+            {
+              "path": "/usr/bin/cc",
+              "target": "/etc/alternatives/cc"
+            },
+            {
+              "path": "/etc/alternatives/cc",
+              "target": "/usr/bin/gcc"
+            },
+            {
+              "path": "/usr/bin/gcc",
+              "target": "gcc-13"
+            },
+            {
+              "path": "/usr/bin/gcc-13",
+              "target": "x86_64-linux-gnu-gcc-13"
+            }
+          ]
+        }
+      },
+      {
+        "id": "policy-python",
+        "location": "/usr/bin/python3",
+        "presence": "present",
+        "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+        "length": 8020928,
+        "system_alias": {
+          "platform": "linux-x86_64",
+          "resolved": "/usr/bin/python3.12",
+          "links": [
+            {
+              "path": "/usr/bin/python3",
+              "target": "python3.12"
+            }
+          ]
+        }
       }
     ],
     "credential_environment": [
@@ -583,7 +677,7 @@
   "input_closure": {
     "status": "incomplete",
     "unresolved": [
-      "The Ubuntu driver resolves /usr/bin/cc through the alternatives chain and the ELF interpreter traverses /lib64. The current input schema does not bind those observed Linux lookup chains."
+      "The Python policy and its unit tests use standard library modules. Their runtime files still require observation. The check toolchain and inherited environment still include external nodes without a verified consumer binding."
     ],
     "bindings": [
       {
@@ -741,7 +835,26 @@
           "input:rust-libcompiler-builtins-27cfc16bdf3bb694-rlib",
           "input:rust-rust-lld",
           "input:proof-link-collect2",
-          "input:rust-ld-lld"
+          "input:rust-ld-lld",
+          "input:proof-link-cc"
+        ]
+      },
+      {
+        "id": "python-rust-proof-policy",
+        "consumer": "script:rust-proof-policy",
+        "kind": "python-policy-execution",
+        "inputs": [
+          "tool:python3",
+          "input:policy-python"
+        ]
+      },
+      {
+        "id": "python-rust-proof-policy-tests",
+        "consumer": "script:rust-proof-policy-tests",
+        "kind": "python-policy-execution",
+        "inputs": [
+          "tool:python3",
+          "input:policy-python"
         ]
       }
     ]
@@ -885,7 +998,7 @@
     },
     {
       "id": "python3",
-      "program": "python3",
+      "program": "/usr/bin/python3",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"

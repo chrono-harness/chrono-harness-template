@@ -1096,6 +1096,31 @@
             "from": "input:rust-ld-lld",
             "kind": "runtime-input",
             "to": "script:setup-proof"
+          },
+          {
+            "from": "input:proof-link-cc",
+            "kind": "runtime-input",
+            "to": "script:setup-proof"
+          },
+          {
+            "from": "tool:python3",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:policy-python",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "tool:python3",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:policy-python",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
           }
         ]
       },
@@ -1431,6 +1456,36 @@
             "from": "input:proof-link-libxpc-tbd",
             "kind": "runtime-input",
             "to": "script:setup-proof"
+          },
+          {
+            "from": "tool:python3",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:policy-python",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "input:policy-python-xcode",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy"
+          },
+          {
+            "from": "tool:python3",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:policy-python",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "input:policy-python-xcode",
+            "kind": "runtime-input",
+            "to": "script:rust-proof-policy-tests"
           }
         ]
       }
