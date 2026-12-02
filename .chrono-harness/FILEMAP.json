@@ -22,6 +22,10 @@
         {
           "kind": "test-execution",
           "to": "test:setup-proof"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
         }
       ],
       "verification": {
@@ -82,6 +86,10 @@
         {
           "kind": "test-execution",
           "to": "test:setup-proof"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
         }
       ],
       "verification": {
@@ -114,6 +122,10 @@
         {
           "kind": "test-execution",
           "to": "test:setup-proof"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
         }
       ],
       "verification": {
@@ -182,6 +194,10 @@
         {
           "kind": "test-execution",
           "to": "test:setup-proof"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
         }
       ],
       "verification": {
@@ -253,6 +269,18 @@
       ]
     },
     {
+      "path": ".chrono-harness/verification/rust_projects.py",
+      "owner": "rust-proof-policy",
+      "surface": "judge-policy",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ]
+    },
+    {
       "path": ".chrono-harness/verification/template_setup.rs",
       "owner": "host",
       "surface": "product",
@@ -272,6 +300,18 @@
           }
         ]
       }
+    },
+    {
+      "path": ".chrono-harness/verification/test_rust_projects.py",
+      "owner": "rust-proof-policy-tests",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ]
     },
     {
       "path": ".chrono-harness/workflow.json",
@@ -516,6 +556,14 @@
       ],
       "timeout_seconds": 300,
       "output_limit_bytes": 2097152
+    },
+    "test:rust-proof-policy-tests": {
+      "operations": [
+        "validate.rust-proofs",
+        "test.rust-proof-policy"
+      ],
+      "timeout_seconds": 30,
+      "output_limit_bytes": 65536
     }
   },
   "cost_models": {
@@ -530,6 +578,10 @@
   "test_costs": [
     {
       "test": "setup-proof",
+      "cost": "unmeasured"
+    },
+    {
+      "test": "rust-proof-policy-tests",
       "cost": "unmeasured"
     }
   ]

@@ -29,6 +29,19 @@
       "evidence": [
         "https://github.com/chrono-harness/chrono-harness-template/issues/135"
       ]
+    },
+    {
+      "id": "template/default-rust-proofs",
+      "title": "为 Rust 业务登记生产证明",
+      "behavior": "维护者和 AI agent 登记 Rust 生产单元时，模板默认要求把实际业务的 Verus 证明加入受影响的检查。",
+      "acceptance": [
+        "缺少可由该生产单元源码触发的证明操作时，检查报出单元 ID。",
+        "有证明的 Rust 单元在变更时执行已登记的 Verus 操作；其他语言沿用自己的验证计划。",
+        "根指南提供从业务契约、源码登记到检查结果的开发步骤。"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/152"
+      ]
     }
   ],
   "deliveries": []
