@@ -9,6 +9,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import sysconfig
 from collections import deque
 from pathlib import Path
 
@@ -191,6 +192,36 @@ def observe(output, stage, proof_args):
     })
 
 
+def python_policy_inputs(output, config, projects, operations, stdlib):
+    """Observe both registered Python actions using CPython's import diagnostics."""
+    tool = next(row["program"] for row in config["tools"] if row["id"] == "python3")
+    imports = re.compile(r"^# code object from (.+)$|^# extension module '[^']+' loaded from '([^']+)'$")
+    results = {}
+    actions = {action["operation"]: action for script in projects["scripts"]
+               for action in script["actions"].values()}
+    for name in operations:
+        action = actions[name]
+        if action["tool"] != "python3":
+            raise ValueError(f"{name}: expected the registered Python tool")
+        run(output, name, [tool, "-v", *action["argv"]])
+        imported = set()
+        for line in (output / (name + ".stderr")).read_text(encoding="utf-8").splitlines():
+            match = imports.fullmatch(line)
+            if match:
+                path = Path(match[1] or match[2])
+                if path.is_absolute() and path.is_relative_to(stdlib):
+                    imported.add(path)
+        if not imported:
+            raise ValueError(f"{name}: no standard library origins in the import diagnostics")
+        results[name] = [file_identity(str(path)) for path in sorted(imported)]
+    write_json(output / "python-policy.json", results)
+
+
 if __name__ == "__main__":
     results, stage, *proof_args = sys.argv[1:]
     observe(Path(results), Path(stage), proof_args)
+    config = json.loads(CONFIG.read_bytes())
+    projects = json.loads(Path(config["registries"]["projects"]).read_bytes())
+    filemap = json.loads(Path(config["registries"]["filemap"]).read_bytes())
+    operations = filemap["execution_plans"]["test:rust-proof-policy-tests"]["operations"]
+    python_policy_inputs(Path(results), config, projects, operations, Path(sysconfig.get_path("stdlib")))
