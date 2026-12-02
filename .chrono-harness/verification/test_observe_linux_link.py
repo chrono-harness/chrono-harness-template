@@ -119,6 +119,8 @@ class ObserveLinuxLinkTests(unittest.TestCase):
 
         self.assertEqual(self.observe(command).call_count, len(expected))
         result = json.loads((self.output / "observation.json").read_bytes())
+        self.assertEqual(result["python"]["version"], observer.platform.python_version())
+        self.assertEqual(result["python"]["executable"]["resolved"], str(Path(observer.sys.executable).resolve()))
         self.assertEqual(result["target"], "x86_64-unknown-linux-gnu")
         self.assertEqual(result["compiler_driver"]["links"], [
             {"path": str(bin_alias), "target": str(self.tools)},

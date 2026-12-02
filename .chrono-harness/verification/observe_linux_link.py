@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import platform
 import re
 import shlex
 import shutil
@@ -177,6 +178,7 @@ def observe(output, stage, proof_args):
     write_json(output / "observation.json", {
         "commit": os.environ.get("GITHUB_SHA"),
         "runner_image": os.environ.get("ImageVersion"),
+        "python": {"version": platform.python_version(), "executable": file_identity(sys.executable)},
         "toolchain": toolchain,
         "target": toolchain.split("-", 1)[1],
         "verus": verus,
