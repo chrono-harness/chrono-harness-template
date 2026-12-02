@@ -72,7 +72,8 @@
         ".chrono-harness/",
         ".github/workflows/file-checks.yml",
         ".config/mise/conf.d/"
-      ]
+      ],
+      "evidence_directory": ".chrono-harness/state/detection/"
     },
     "evidence_retention_days": 1
   },
@@ -80,6 +81,9 @@
     "collection": ".chrono-harness/state/collection/full-context.json",
     "units": {
       "setup": ".chrono-harness/state/setup/full-context.json"
+    },
+    "worktree_origin": {
+      "retained_inputs": ".chrono-harness/state/inputs/retained.json"
     }
   }
 }

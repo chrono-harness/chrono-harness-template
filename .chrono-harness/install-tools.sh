@@ -215,20 +215,20 @@ while read -r command repository default_selector; do
     printf '%s %s\n' "$command" "$expected" >> "$work/checksums"
 done <<'TOOLS'
 chrono-cache chrono-harness/chrono-harness-cache preview
-chrono-ci chrono-harness/chrono-harness-ci v0.1.12-alpha.19
+chrono-ci chrono-harness/chrono-harness-ci v0.1.12-alpha.23
 chrono-diagnostics chrono-harness/chrono-harness-diagnostics preview
 chrono-distribution chrono-harness/chrono-harness-distribution preview
 chrono-harness chrono-harness/chrono-harness-runner v0.1.31-alpha.1
 chrono-host-bootstrap chrono-harness/chrono-harness-host-bootstrap preview
 chrono-host-release chrono-harness/chrono-harness-host-release preview
-chrono-inputs chrono-harness/chrono-harness-inputs preview
+chrono-inputs chrono-harness/chrono-harness-inputs v0.1.11-alpha.3
 chrono-instructions chrono-harness/chrono-harness-instructions preview
 chrono-judge-ci chrono-harness/chrono-harness-judge-ci v0.1.20-alpha.1
 chrono-judge-cost chrono-harness/chrono-harness-judge-cost v0.1.8-alpha.1
 chrono-judge-filemap chrono-harness/chrono-harness-judge-filemap v0.1.14-alpha.2
 chrono-judge-mixed chrono-harness/chrono-harness-judge-mixed v0.1.11-alpha.1
 chrono-judge-projects chrono-harness/chrono-harness-judge-projects v0.1.17-alpha.2
-chrono-judge-registration chrono-harness/chrono-harness-judge-registration v0.1.22-alpha.1
+chrono-judge-registration chrono-harness/chrono-harness-judge-registration v0.1.23-alpha.2
 chrono-judge-routes chrono-harness/chrono-harness-judge-routes v0.1.12-alpha.1
 chrono-judge-workflow chrono-harness/chrono-harness-judge-workflow v0.1.11-alpha.1
 chrono-pr chrono-harness/chrono-harness-pr preview
