@@ -59,6 +59,17 @@ jq -n --arg base "$(git rev-parse HEAD^1)" --arg candidate "$(git rev-parse HEAD
 
 输出的 `tests` 是本次选中的测试。查看 `findings` 中每个 `level: error` 的路径并修正登记。首次设置的现有文件及其使用方见[验证说明](verification/README.md)。
 
+<a id="rust-verus"></a>
+
+## Rust 项目使用 Verus
+
+在 `projects.json` 登记 `language: rust` 的生产项目或独立脚本后，默认文件检查要求该单元至少有一项生产源码证明。其他语言的单元继续使用各自的测试计划。登记检查在 Python 3 环境读取所选的 projects 与 FILEMAP；Verus 由已有工具配方提供。
+
+1. 从 SPEC 选一条可观察的业务规则，先写输入、结果与边界条件。在生产入口实际调用的 Rust 函数上写 `requires` / `ensures`。普通 Cargo 项目可以用 `#[cfg_attr(verus_keep_ghost, verus_spec(...))]` 给同一函数添加契约，把 `vstd::prelude::*` 限定在 Verus 编译时导入。在 Cargo 的 `unexpected_cfgs.check-cfg` 登记该 cfg。
+2. 在生产单元的 `actions` 增加 `tool: verus` 的操作。参照现有 `verify.setup-source` 复制配套参数与版本合同，换成本项目的真实证明根、独立输出和 dep-info 路径。在该单元的测试 `execution_plans` 中安排创建输出目录和证明操作。
+3. 在 FILEMAP 为实际生产源码登记 `surface: product`、`verification.role: program` 和对应的 `roots`（证明根路径、操作 ID）。将源码的 `owner` 设为生产单元，或用 `runtime-input` 连接该项目。用 `test-execution` 连到该单元的测试。修改同一个文件即可触发生产测试和证明。
+4. 提交候选后运行 `mise exec -- chrono-harness check`。检查原始 Verus 结果和源码绑定，临时破坏一个边界条件确认契约能发现错误，再恢复正确实现。PR 写明证明覆盖的函数、契约和外部输入。网络、数据库与实际调用路径继续用相应的行为测试验收。
+
 ## 依赖更新
 
 从绿色按钮新建的仓库每天检查 GitHub Actions，并将更新目标设为仓库当前的默认分支。在 GitHub 仓库设置中开启 **Allow auto-merge**，并为该分支指定实际 PR 状态检查为必需，Dependabot PR 便会在检查通过后自动合并。
