@@ -674,6 +674,46 @@
       "from": "environment:DEVELOPER_DIR",
       "kind": "runtime-input",
       "to": "script:setup-proof"
+    },
+    {
+      "from": "input:verus",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "input:verus-backend",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "input:verus-solver",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "input:verus-vstd-proof",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "input:verus-vstd-rlib",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "input:verus-builtin-rlib",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "input:verus-builtin-macros",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "input:verus-state-machine-macros",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
     }
   ],
   "execution_plans": {

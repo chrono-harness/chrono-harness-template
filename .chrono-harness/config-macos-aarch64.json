@@ -119,6 +119,62 @@
         "location": ".chrono-harness/bin/chrono-judge-workflow",
         "presence": "present",
         "sha256": "7e5802a882c4e3df172bd31e103079a0deb0aea65f81350c5fbf89f87e787daa"
+      },
+      {
+        "id": "verus",
+        "relative_to_tool": "verus",
+        "location": "verus",
+        "presence": "present",
+        "sha256": "f11f8a863103a3c8fcaf27e6189edfdba31081516591365b5e29b0a66f570451"
+      },
+      {
+        "id": "verus-backend",
+        "relative_to_tool": "verus",
+        "location": "rust_verify",
+        "presence": "present",
+        "sha256": "09e1b379773cda9e64e2eb80c495ef0fc64b6684e4ea285f3eb5cf64759e51de"
+      },
+      {
+        "id": "verus-solver",
+        "relative_to_tool": "verus",
+        "location": "z3",
+        "presence": "present",
+        "sha256": "bbb24b8fed27552f7fb7cfdf0ed9101e6e24fd0cc0b9cfb945233b3f2ed333c5"
+      },
+      {
+        "id": "verus-vstd-proof",
+        "relative_to_tool": "verus",
+        "location": "vstd.vir",
+        "presence": "present",
+        "sha256": "429a7cd94c89b9ca62250da0e46c144d7509fc7cd6d0f8b2b9efe056d382e0f3"
+      },
+      {
+        "id": "verus-vstd-rlib",
+        "relative_to_tool": "verus",
+        "location": "libvstd.rlib",
+        "presence": "present",
+        "sha256": "37af4b28b147c0bb0ffea529e8210e65cd8e8e8ff66c0aee19f49cba69d36581"
+      },
+      {
+        "id": "verus-builtin-rlib",
+        "relative_to_tool": "verus",
+        "location": "libverus_builtin.rlib",
+        "presence": "present",
+        "sha256": "030d256085e0369cf808e72452e876e30d311e394e9238dff3f42e8ad37558f0"
+      },
+      {
+        "id": "verus-builtin-macros",
+        "relative_to_tool": "verus",
+        "location": "libverus_builtin_macros.dylib",
+        "presence": "present",
+        "sha256": "9e85058d1dd0a4a55b9f370561c7fb45a7fe56f3ec9720009bcff5323d33db5d"
+      },
+      {
+        "id": "verus-state-machine-macros",
+        "relative_to_tool": "verus",
+        "location": "libverus_state_machines_macros.dylib",
+        "presence": "present",
+        "sha256": "958d50e815616624702567343d539f0cd4b6109141f9a38da4d4cda47201bb5a"
       }
     ],
     "credential_environment": []
@@ -129,7 +185,7 @@
   "input_closure": {
     "status": "incomplete",
     "unresolved": [
-      "The effective Verus backend, Rust libraries, native linker and system toolchain inputs for the setup proof are not fully bound."
+      "The Rust target libraries, system linker, SDK and their effective inputs for the setup proof are not fully bound."
     ],
     "bindings": [
       {
@@ -209,7 +265,15 @@
           "environment:RUSTUP_HOME",
           "environment:RUSTUP_TOOLCHAIN",
           "environment:SDKROOT",
-          "environment:DEVELOPER_DIR"
+          "environment:DEVELOPER_DIR",
+          "input:verus",
+          "input:verus-backend",
+          "input:verus-solver",
+          "input:verus-vstd-proof",
+          "input:verus-vstd-rlib",
+          "input:verus-builtin-rlib",
+          "input:verus-builtin-macros",
+          "input:verus-state-machine-macros"
         ]
       }
     ]
@@ -325,7 +389,7 @@
     },
     {
       "id": "verus",
-      "program": "verus",
+      "program": ".chrono-harness/bin/verus",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
