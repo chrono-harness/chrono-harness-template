@@ -1,4 +1,5 @@
-_commit: v0.1.67
+_commit: 48b285dad8bd8e091db8484088e636cdae978fcb
+language: en
 _src_path: gh:chrono-harness/chrono-harness-copier
 dev_branch: "main"
 features:
@@ -28,7 +29,7 @@ github_templates: true
 local_check_retention: false
 native_check_keep_seconds: 0
 manage_roadmap: true
-project_guide: '登记 Rust 生产项目时，给实际调用的业务函数写 Verus 契约，并将证明加入该项目的变更检查。按 [Rust 与 Verus 开发步骤](.chrono-harness/USAGE.md#rust-verus)登记和验收。'
+project_guide: '[Rust + Verus](.chrono-harness/TEMPLATE.md#rust-verus) · [简体中文](.chrono-harness/TEMPLATE.zh-CN.md#rust-verus)'
 publisher_workflow: Release
 release_plan: {}
 repository: "chrono-harness/chrono-harness-template"
