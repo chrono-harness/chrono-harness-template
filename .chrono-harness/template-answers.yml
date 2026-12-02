@@ -1,4 +1,6 @@
-_commit: v0.1.67
+_commit: 5fbd499640ba4778e48fcfc746c508a4d800aa7c
+language: en
+portable_guides: true
 _src_path: gh:chrono-harness/chrono-harness-copier
 dev_branch: "main"
 features:
@@ -28,15 +30,13 @@ github_templates: true
 local_check_retention: false
 native_check_keep_seconds: 0
 manage_roadmap: true
-project_guide: '登记 Rust 生产项目时，给实际调用的业务函数写 Verus 契约，并将证明加入该项目的变更检查。按 [Rust 与 Verus 开发步骤](.chrono-harness/USAGE.md#rust-verus)登记和验收。'
+project_guide: '[Rust + Verus](.chrono-harness/TEMPLATE.md#rust-verus) · [简体中文](.chrono-harness/TEMPLATE.zh-CN.md#rust-verus)'
 publisher_workflow: Release
 release_plan: {}
 repository: "chrono-harness/chrono-harness-template"
 required_check: check
 tool_install_channels: stable
 tool_versions: {}
-host_release_artifact: {"version": "0.1.15", "linux_sha256": "13cc8a4f0992f04c5f02da11933b433ad2772895cd161efc90b90be583bb32ac", "macos_sha256": "705cf0996404485bd53c6d9622f0903a010c3e555c58852b1949c48d5a43b21a"}
-install_resolver_artifact: {"version": "0.1.15", "linux_sha256": "13cc8a4f0992f04c5f02da11933b433ad2772895cd161efc90b90be583bb32ac", "macos_sha256": "705cf0996404485bd53c6d9622f0903a010c3e555c58852b1949c48d5a43b21a"}
 dependabot_auto_merge: true
 dependabot_updates:
 - {"package-ecosystem": "github-actions", "directory": "/", "schedule": {"interval": "daily"}, "groups": {"chrono-host-bootstrap": {"patterns": ["chrono-harness/chrono-harness-host-bootstrap"]}, "chrono-pr": {"patterns": ["chrono-harness/chrono-harness-pr"]}, "chrono-host-release": {"patterns": ["chrono-harness/chrono-harness-host-release"]}, "github-actions": {"patterns": ["*"]}}}
