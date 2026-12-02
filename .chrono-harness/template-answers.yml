@@ -39,6 +39,19 @@ tool_install_channels: preview
 tool_versions:
   chrono-pr: v0.1.27-alpha.251
   chrono-ci: v0.1.12-alpha.23
+  chrono-inputs: v0.1.11-alpha.3
+  chrono-harness: v0.1.31-alpha.1
+  chrono-judge-ci: v0.1.20-alpha.1
+  chrono-judge-cost: v0.1.8-alpha.1
+  chrono-judge-filemap: v0.1.14-alpha.2
+  chrono-judge-mixed: v0.1.11-alpha.1
+  chrono-judge-projects: v0.1.17-alpha.2
+  chrono-judge-registration: v0.1.23-alpha.2
+  chrono-judge-routes: v0.1.12-alpha.1
+  chrono-judge-workflow: v0.1.11-alpha.1
+  chrono-worktree: v0.1.23-alpha.8
+host_release_artifact: {"version": "0.1.16-alpha.5", "linux_sha256": "2b32a729835f7818d836343e029c9e7830031655796c4280b7cf1d1b869fc46a", "macos_sha256": "aa7457098c87345b5f66a5b44c09a2cf2ae55755f8d5b8087ac935c8f9e508a6"}
+install_resolver_artifact: {"version": "0.1.16-alpha.5", "linux_sha256": "2b32a729835f7818d836343e029c9e7830031655796c4280b7cf1d1b869fc46a", "macos_sha256": "aa7457098c87345b5f66a5b44c09a2cf2ae55755f8d5b8087ac935c8f9e508a6"}
 dependabot_auto_merge: true
 dependabot_updates:
 - {"package-ecosystem": "github-actions", "directory": "/", "schedule": {"interval": "daily"}, "groups": {"chrono-host-bootstrap": {"patterns": ["chrono-harness/chrono-harness-host-bootstrap"]}, "chrono-pr": {"patterns": ["chrono-harness/chrono-harness-pr"]}, "chrono-host-release": {"patterns": ["chrono-harness/chrono-harness-host-release"]}, "github-actions": {"patterns": ["*"]}}}
