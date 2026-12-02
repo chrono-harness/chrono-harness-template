@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "status": "active",
+  "owners": [
+    "host",
+    "setup",
+    "setup-proof"
+  ],
+  "projects": [],
+  "scripts": [
+    {
+      "id": "setup",
+      "language": "sh",
+      "path": ".chrono-harness/setup.sh",
+      "test_script": "setup-proof",
+      "actions": {
+        "install": {
+          "operation": "install.template-setup",
+          "tool": "mise",
+          "argv": [
+            "run",
+            "harness-setup"
+          ]
+        }
+      }
+    },
+    {
+      "id": "setup-proof",
+      "language": "sh",
+      "path": ".chrono-harness/verification/check.sh",
+      "tests_for": "setup",
+      "actions": {
+        "execute": {
+          "operation": "verify.template-setup",
+          "tool": "sh",
+          "argv": [
+            ".chrono-harness/verification/check.sh"
+          ]
+        }
+      }
+    }
+  ]
+}
