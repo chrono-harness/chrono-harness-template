@@ -175,6 +175,12 @@
         "location": "libverus_state_machines_macros.so",
         "presence": "present",
         "sha256": "a1b4d7f4bd798ea1dff0e8cc7ebc1cac1d971e59e8d0f0034201909fb4687fc5"
+      },
+      {
+        "id": "proof-shell",
+        "location": "/usr/bin/dash",
+        "presence": "present",
+        "sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
       }
     ],
     "credential_environment": []
@@ -185,8 +191,7 @@
   "input_closure": {
     "status": "incomplete",
     "unresolved": [
-      "The Rust target libraries, system linker, SDK and their effective inputs for the setup proof are not fully bound.",
-      "The version observations for the installed shell and Verus still need to be bound to this Linux policy."
+      "The Rust target libraries, system linker, SDK and their effective inputs for the setup proof are not fully bound."
     ],
     "bindings": [
       {
@@ -274,7 +279,8 @@
           "input:verus-vstd-rlib",
           "input:verus-builtin-rlib",
           "input:verus-builtin-macros",
-          "input:verus-state-machine-macros"
+          "input:verus-state-machine-macros",
+          "input:proof-shell"
         ]
       }
     ]
@@ -369,7 +375,7 @@
         "-c",
         "test \"$(readlink -f /bin/sh)\" = /usr/bin/dash && exec dpkg-query -W dash"
       ],
-      "expected_version": null
+      "expected_version": "dash\t0.5.12-6ubuntu5"
     },
     {
       "id": "chrono-worktree",
@@ -396,7 +402,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "Verus\n  Version: 0.2026.04.24.f8e1704\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.95.0-x86_64-unknown-linux-gnu"
     },
     {
       "id": "chrono-judge-cost",

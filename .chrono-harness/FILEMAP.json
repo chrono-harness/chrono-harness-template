@@ -714,6 +714,11 @@
       "from": "input:verus-state-machine-macros",
       "kind": "runtime-input",
       "to": "script:setup-proof"
+    },
+    {
+      "from": "input:proof-shell",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
     }
   ],
   "execution_plans": {

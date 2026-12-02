@@ -175,6 +175,12 @@
         "location": "libverus_state_machines_macros.dylib",
         "presence": "present",
         "sha256": "958d50e815616624702567343d539f0cd4b6109141f9a38da4d4cda47201bb5a"
+      },
+      {
+        "id": "proof-shell",
+        "location": "/bin/sh",
+        "presence": "present",
+        "sha256": "84ca7f9b83021621e16059a1c7850df72a462d879e8239d566236ca6ddd00953"
       }
     ],
     "credential_environment": []
@@ -273,7 +279,8 @@
           "input:verus-vstd-rlib",
           "input:verus-builtin-rlib",
           "input:verus-builtin-macros",
-          "input:verus-state-machine-macros"
+          "input:verus-state-machine-macros",
+          "input:proof-shell"
         ]
       }
     ]
