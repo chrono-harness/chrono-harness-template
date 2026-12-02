@@ -506,7 +506,128 @@
       }
     }
   ],
-  "project_edges": [],
+  "project_edges": [
+    {
+      "from": "tool:chrono-judge-registration",
+      "kind": "runtime-input",
+      "to": "judge:registration"
+    },
+    {
+      "from": "input:installed-registration",
+      "kind": "runtime-input",
+      "to": "judge:registration"
+    },
+    {
+      "from": "tool:chrono-judge-filemap",
+      "kind": "runtime-input",
+      "to": "judge:filemap"
+    },
+    {
+      "from": "input:installed-filemap",
+      "kind": "runtime-input",
+      "to": "judge:filemap"
+    },
+    {
+      "from": "tool:chrono-judge-projects",
+      "kind": "runtime-input",
+      "to": "judge:projects"
+    },
+    {
+      "from": "input:installed-projects",
+      "kind": "runtime-input",
+      "to": "judge:projects"
+    },
+    {
+      "from": "tool:chrono-judge-routes",
+      "kind": "runtime-input",
+      "to": "judge:routes"
+    },
+    {
+      "from": "input:installed-routes",
+      "kind": "runtime-input",
+      "to": "judge:routes"
+    },
+    {
+      "from": "tool:chrono-judge-cost",
+      "kind": "runtime-input",
+      "to": "judge:cost"
+    },
+    {
+      "from": "input:installed-cost",
+      "kind": "runtime-input",
+      "to": "judge:cost"
+    },
+    {
+      "from": "tool:chrono-judge-mixed",
+      "kind": "runtime-input",
+      "to": "judge:mixed"
+    },
+    {
+      "from": "input:installed-mixed",
+      "kind": "runtime-input",
+      "to": "judge:mixed"
+    },
+    {
+      "from": "tool:chrono-judge-workflow",
+      "kind": "runtime-input",
+      "to": "judge:workflow"
+    },
+    {
+      "from": "input:installed-workflow",
+      "kind": "runtime-input",
+      "to": "judge:workflow"
+    },
+    {
+      "from": "tool:sh",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "tool:mise",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "tool:verus",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "environment:PATH",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "environment:TMPDIR",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "environment:RUNNER_TEMP",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "environment:RUSTUP_HOME",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "environment:RUSTUP_TOOLCHAIN",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "environment:SDKROOT",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "environment:DEVELOPER_DIR",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    }
+  ],
   "execution_plans": {
     "test:setup-proof": {
       "operations": [
