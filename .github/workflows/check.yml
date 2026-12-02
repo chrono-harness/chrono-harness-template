@@ -103,3 +103,36 @@ jobs:
       - name: Prove and compare the first-setup policy
         if: github.repository == 'chrono-harness/chrono-harness-template' && runner.os == 'Linux'
         run: sh .chrono-harness/verification/check.sh
+      - name: Observe the Linux setup proof linker inputs
+        if: github.repository == 'chrono-harness/chrono-harness-template' && runner.os == 'Linux' && github.event_name == 'pull_request' && github.head_ref == 'integration/139-full-governance'
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage=$(mktemp -d "$RUNNER_TEMP/setup-link-inputs.XXXXXXXX")
+          trap 'rm -rf -- "$stage"' EXIT
+          mise exec -- verus --no-cheating --no-external-by-default --compile --edition=2021 \
+            -C "link-arg=-Wl,--dependency-file=$stage/link.d" \
+            -o "$stage/template-setup" .chrono-harness/verification/template_setup.rs
+          python3 - "$stage/link.d" <<'PYTHON'
+          import hashlib
+          import json
+          import shlex
+          import sys
+          from pathlib import Path
+
+          depfile = Path(sys.argv[1])
+          rule = depfile.read_text().replace(chr(92) + chr(10), " ").splitlines()[0]
+          _, prerequisites = rule.split(":", 1)
+          files = []
+          for name in dict.fromkeys(shlex.split(prerequisites)):
+              path = Path(name)
+              if path.is_file():
+                  raw = path.read_bytes()
+                  files.append({"path": str(path.resolve()), "bytes": len(raw),
+                                "sha256": hashlib.sha256(raw).hexdigest()})
+              else:
+                  files.append({"path": name, "state": "no longer present after compiler exit"})
+          if not files:
+              raise SystemExit("the linker reported no prerequisites")
+          print(json.dumps({"linker_prerequisites": files}, sort_keys=True))
+          PYTHON
