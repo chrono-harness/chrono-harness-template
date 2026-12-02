@@ -15,7 +15,7 @@ if ! command -v mise >/dev/null 2>&1; then
     printf '%s\n' "$manager_dir" >> "${GITHUB_PATH:?missing Actions path file}"
 fi
 
-if [ "${GITHUB_ACTIONS:-}" = true ]; then
+if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
     mise trust
     mise install
 fi
@@ -26,7 +26,12 @@ mkdir -p "$bin"
 programs=$(jq -er '.tools[].program | select(startswith(".chrono-harness/bin/"))' .chrono-harness/config.json)
 while IFS= read -r program; do
     case "${program#"$bin"/}" in */*|""|.|..) echo "Invalid tool path: $program" >&2; exit 1 ;; esac
-    installed=$(mise which "${program##*/}")
+    name=${program##*/}
+    if [ "${1:-}" = --installed ]; then
+        selected=$(mise ls --current --json "http:$name")
+        if [ "$(printf '%s\n' "$selected" | jq -er 'length')" = 0 ]; then continue; fi
+    fi
+    installed=$(mise which "$name")
     if [ -e "$program" ] && [ ! -L "$program" ]; then
         echo "A file already occupies the registered tool path: $program" >&2
         exit 1
