@@ -478,5 +478,21 @@
       "kind": "pr-reminder-state",
       "tracked": false
     }
-  ]
+  ],
+  "execution_units": {
+    "units": {
+      "setup": {
+        "tests": [
+          "test:setup-proof"
+        ],
+        "report_path": ".chrono-harness/state/setup/check.json"
+      }
+    },
+    "shared_operations": {},
+    "report_path": ".chrono-harness/state/collection/check.json",
+    "collection_limits": {
+      "manifest_bytes": 8388608,
+      "report_bytes": 8388608
+    }
+  }
 }
