@@ -18,7 +18,8 @@
   },
   "integration": {
     "tests": [
-      "setup-proof"
+      "setup-proof",
+      "rust-proof-policy-tests"
     ],
     "bind": [
       "base",
