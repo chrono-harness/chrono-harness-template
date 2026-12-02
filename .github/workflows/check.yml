@@ -101,5 +101,16 @@ jobs:
                 else error(.version.stderr) end'
           done
       - name: Prove and compare the first-setup policy
+        id: linux-proof
         if: github.repository == 'chrono-harness/chrono-harness-template' && runner.os == 'Linux'
-        run: sh .chrono-harness/verification/check.sh
+        run: |
+          python3 -B .chrono-harness/verification/test_observe_linux_link.py
+          sh .chrono-harness/verification/check.sh --observe-linux .chrono-harness/state/setup-linux-link
+      - name: Preserve the Linux proof link observation
+        if: always() && github.repository == 'chrono-harness/chrono-harness-template' && runner.os == 'Linux' && steps.linux-proof.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: chrono-setup-linux-link-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .chrono-harness/state/setup-linux-link/
+          retention-days: 1
+          include-hidden-files: true

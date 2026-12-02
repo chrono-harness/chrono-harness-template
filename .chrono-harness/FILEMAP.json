@@ -301,6 +301,13 @@
       ]
     },
     {
+      "path": ".chrono-harness/verification/observe_linux_link.py",
+      "owner": "setup-proof",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
       "path": ".chrono-harness/verification/template_setup.rs",
       "owner": "host",
       "surface": "product",
@@ -320,6 +327,13 @@
           }
         ]
       }
+    },
+    {
+      "path": ".chrono-harness/verification/test_observe_linux_link.py",
+      "owner": "setup-proof",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
     },
     {
       "path": ".chrono-harness/workflow.json",
