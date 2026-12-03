@@ -11,6 +11,7 @@ import subprocess
 import sys
 import sysconfig
 from collections import deque
+from copy import deepcopy
 from pathlib import Path
 
 HEX_STRING = rb'"((?:\\x[0-9a-f]{2})*)"'
@@ -217,6 +218,37 @@ def python_policy_inputs(output, config, projects, operations, stdlib):
     write_json(output / "python-policy.json", results)
 
 
+def check_compiler_origin(output, entry, documents, effective):
+    # A query takes fixed documents as data. The checkout and installed files stay intact.
+    documents = deepcopy(documents)
+    rows = documents[effective]["environment"]["inputs"]
+    compiler = next(row for row in rows if row["id"] == "proof-link-cc")
+    request = {"config": entry, "documents": documents, "required": [compiler["id"]]}
+    for name, expected in (("compiler-origin", 0), ("compiler-changed-digest", 2)):
+        if expected:
+            digest = compiler["sha256"]
+            compiler["sha256"] = ("0" if digest[0] != "0" else "1") + digest[1:]
+        write_json(output / (name + ".input.json"), compiler)
+        with (output / (name + ".stdout")).open("wb") as stdout, (
+            output / (name + ".stderr")
+        ).open("wb") as stderr:
+            result = subprocess.run(["chrono-judge-registration", "capture-plan-v1"],
+                                    input=json.dumps(request).encode(), stdout=stdout, stderr=stderr, check=False)
+        write_json(output / (name + ".json"), {"returncode": result.returncode})
+        diagnostic = (output / (name + ".stderr")).read_text()
+        if result.returncode != expected:
+            raise ValueError(f"{name}: exit {result.returncode}, expected {expected}: {diagnostic}")
+        if expected:
+            if compiler["location"] not in diagnostic or "digest or length changed" not in diagnostic:
+                raise ValueError(f"{name}: missing compiler digest diagnostic: {diagnostic}")
+        else:
+            returned = json.loads((output / (name + ".stdout")).read_bytes())
+            if returned["system_aliases"][compiler["id"]] != {
+                "alias": compiler["system_alias"], "sha256": compiler["sha256"], "length": compiler["length"]
+            }:
+                raise ValueError(f"{name}: registered compiler observation differs")
+
+
 if __name__ == "__main__":
     results, stage, *proof_args = sys.argv[1:]
     observe(Path(results), Path(stage), proof_args)
@@ -225,3 +257,11 @@ if __name__ == "__main__":
     filemap = json.loads(Path(config["registries"]["filemap"]).read_bytes())
     operations = filemap["execution_plans"]["test:rust-proof-policy-tests"]["operations"]
     python_policy_inputs(Path(results), config, projects, operations, Path(sysconfig.get_path("stdlib")))
+    entry = ".chrono-harness/config.json"
+    commit = os.environ["GITHUB_SHA"]
+    requests = [{"mode": "config", "config": entry, "base": commit, "candidate": commit},
+                {"op": "registry-snapshot", "endpoint": "candidate"}]
+    replies = subprocess.run(["chrono-harness", "git-facts-v1"], check=True, stdout=subprocess.PIPE,
+                             input="".join(json.dumps(request) + "\n" for request in requests).encode())
+    _, endpoint = (json.loads(line)["Ok"] for line in replies.stdout.splitlines())
+    check_compiler_origin(Path(results), entry, endpoint["values"], endpoint["effective_path"])

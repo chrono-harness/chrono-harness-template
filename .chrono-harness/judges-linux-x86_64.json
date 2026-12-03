@@ -6,7 +6,7 @@
     {
       "id": "registration",
       "executable": ".chrono-harness/bin/chrono-judge-registration",
-      "sha256": "a5633e0189bbda2901b3de0fa50b6530f3141fbbf6fbf911fccc4882b9ece193",
+      "sha256": "f21a817e491459771285790f5b023c0f58da2cfb15fa95de2c8e19f202af56ad",
       "argv": [
         "--protocol",
         "chrono-judge/v1"
@@ -21,7 +21,7 @@
     {
       "id": "filemap",
       "executable": ".chrono-harness/bin/chrono-judge-filemap",
-      "sha256": "557182561aa50466ea29143376996f86fdf7646a812e113c18bf6bc2edb1157d",
+      "sha256": "f4136fdcd1aa0de971f33806fbc4321ceeb70cdb9edbdb2cd84658f5b964a1cb",
       "argv": [
         "--protocol",
         "chrono-judge/v1"
@@ -33,7 +33,7 @@
       "modes": [
         "evaluate"
       ],
-      "version": "0.1.14"
+      "version": "0.1.15"
     },
     {
       "id": "projects",
@@ -101,7 +101,8 @@
       "selector": "every-delta",
       "after": [
         "registration",
-        "filemap"
+        "filemap",
+        "cost"
       ],
       "modes": [
         "evaluate"
@@ -122,7 +123,8 @@
         "filemap",
         "projects",
         "mixed",
-        "cost"
+        "cost",
+        "routes"
       ],
       "modes": [
         "evaluate"
