@@ -3,12 +3,78 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  scope:
+    name: Select installation checks
+    if: >-
+      github.event_name == 'pull_request' ||
+      (!github.event.deleted &&
+       (github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch ||
+        github.ref == 'refs/heads/dev'))
+    runs-on: ubuntu-24.04
+    outputs:
+      runners: ${{ steps.select.outputs.runners }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: .github/workflows/check.yml
+          persist-credentials: false
+      - name: Compare installation inputs
+        id: select
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          both='["ubuntu-24.04","macos-15"]'
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            second_parent=$(git rev-parse "$GITHUB_SHA^2")
+            [[ "$second_parent" == "$PR_HEAD" ]]
+            base=$(git rev-parse "$GITHUB_SHA^1")
+          elif [[ "$GITHUB_REF_TYPE" == tag || "$BEFORE" =~ ^0+$ ]]; then
+            echo 'Initial branch or tag: check both platforms.'
+            echo "runners=$both" >> "$GITHUB_OUTPUT"
+            exit 0
+          else
+            base=$BEFORE
+          fi
+          changed() {
+            local status
+            if git diff --quiet --no-renames --no-ext-diff "$base" "$GITHUB_SHA" -- "$@"; then
+              return 1
+            else
+              status=$?
+              [[ "$status" == 1 ]] || exit "$status"
+              return 0
+            fi
+          }
+          if changed .github/workflows/check.yml .config/mise/conf.d/ .mise.toml mise.toml .tool-versions \
+              .chrono-harness/install-tools.sh .chrono-harness/setup.sh .chrono-harness/ci/bootstrap.sh \
+              .chrono-harness/setup-check-retention.sh .chrono-harness/check-template-host.sh \
+              .chrono-harness/pr-policy.json .chrono-harness/template-answers.yml .chrono-harness/rules.json \
+              .chrono-harness/config.json '.chrono-harness/config-*.json' AGENTS.md CLAUDE.md; then
+            runners=$both
+          elif changed .chrono-harness/FILEMAP.json .chrono-harness/projects.json .chrono-harness/workflow.json \
+              .chrono-harness/judges-linux-x86_64.json .chrono-harness/verification/check.sh \
+              .chrono-harness/verification/template_setup.rs .chrono-harness/verification/observe_linux_link.py \
+              .chrono-harness/verification/test_observe_linux_link.py; then
+            # Only Ubuntu reads the registry snapshot and observes proof linker inputs.
+            runners='["ubuntu-24.04"]'
+          else
+            runners='[]'
+          fi
+          echo "Installation runners: $runners"
+          echo "runners=$runners" >> "$GITHUB_OUTPUT"
   setup:
-    name: ${{ matrix.runner == 'ubuntu-24.04' && (github.event_name == 'pull_request' && 'Linux setup' || 'Push setup') || 'macOS setup' }}
+    needs: scope
+    if: needs.scope.outputs.runners != '[]'
+    name: ${{ matrix.runner == 'ubuntu-24.04' && 'Ubuntu installation' || 'macOS setup' }}
     runs-on: ${{ matrix.runner }}
     strategy:
+      fail-fast: false
       matrix:
-        runner: [ubuntu-24.04, macos-15]
+        runner: ${{ fromJSON(needs.scope.outputs.runners) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -161,3 +227,21 @@ jobs:
           path: .chrono-harness/state/setup-linux-link/
           retention-days: 1
           include-hidden-files: true
+  result:
+    name: ${{ github.event_name == 'pull_request' && 'Linux setup' || 'Push setup' }}
+    needs: [scope, setup]
+    if: always() && needs.scope.result != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Report selected installation results
+        env:
+          SELECTION: ${{ needs.scope.result }}
+          RUNNERS: ${{ needs.scope.outputs.runners }}
+          SETUP: ${{ needs.setup.result }}
+        run: |
+          case "$SELECTION:$RUNNERS:$SETUP" in
+            'success:[]:skipped') echo 'No installation inputs changed.' ;;
+            'success:["ubuntu-24.04"]:success'|'success:["ubuntu-24.04","macos-15"]:success')
+              echo "Installation checks passed for $RUNNERS." ;;
+            *) echo "Selection=$SELECTION runners=$RUNNERS setup=$SETUP" >&2; exit 1 ;;
+          esac

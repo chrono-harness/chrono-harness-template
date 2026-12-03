@@ -53,7 +53,7 @@ If your project uses the runner to retain local reports, run the same Copier upd
 2. Register the test's command, implementation language, owner and target project or script in [projects.json](projects.json). Put the operation IDs in the FILEMAP execution plan. For example, `test:setup-proof` verifies the setup source and compares its generated files byte for byte.
 3. For proved programs, list the proof root and its operation in `verification.roots`. Use the README registration as an example for documentation.
 
-Run `mise exec -- chrono-harness check` from the repository root. GitHub checks the PR merge commit or the push event's before and after commits. Check reports name missing file registrations. The Linux and macOS setup jobs report installation and host binding separately.
+Run `mise exec -- chrono-harness check` from the repository root. GitHub checks the PR merge commit or the push event's before and after commits. Check reports name missing file registrations. The required Linux setup status reports whether installation was selected and whether the selected runners passed. An ordinary documentation or application change runs no installation. Changes to the installation or host binding run on Ubuntu and macOS. Changes to Ubuntu’s registry snapshot or linker observation run on Ubuntu. A release tag and the first push to a target branch run both platforms. Ordinary feature branch pushes leave setup to the pull request.
 
 To see which tests two registered commits select:
 
