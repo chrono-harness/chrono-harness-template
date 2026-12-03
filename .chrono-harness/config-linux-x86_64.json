@@ -1379,6 +1379,12 @@
         "location": ".chrono-harness/bin/chrono-judge-ci",
         "presence": "present",
         "sha256": "e4282a534debf9e24768621e088d5ddce638a2405caf55f578990ef84c001c86"
+      },
+      {
+        "id": "proof-verus-launcher",
+        "location": ".chrono-harness/bin/verus",
+        "presence": "present",
+        "sha256": "c5911ee43c7a92c49a48d2c8646c604d252a38c71c87bda88ad4d33eb9e7e0fc"
       }
     ],
     "credential_environment": [
@@ -1481,7 +1487,8 @@
           "input:verus-builtin-macros",
           "input:verus-state-machine-macros",
           "input:proof-shell",
-          "input:rust-librustc-driver-6108105cd7e839cf-so"
+          "input:rust-librustc-driver-6108105cd7e839cf-so",
+          "input:proof-verus-launcher"
         ]
       },
       {
@@ -1501,7 +1508,8 @@
           "input:verus-builtin-rlib",
           "input:verus-builtin-macros",
           "input:verus-state-machine-macros",
-          "input:rust-librustc-driver-6108105cd7e839cf-so"
+          "input:rust-librustc-driver-6108105cd7e839cf-so",
+          "input:proof-verus-launcher"
         ]
       },
       {
@@ -1872,7 +1880,7 @@
     },
     {
       "id": "sh",
-      "program": "/bin/sh",
+      "program": "/usr/bin/dash",
       "resolution": "PATH-once",
       "version_argv": [
         "-c",

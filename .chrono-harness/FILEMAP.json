@@ -1064,6 +1064,16 @@
       "from": "environment:CARGO_HOME",
       "kind": "runtime-input",
       "to": "script:setup-proof"
+    },
+    {
+      "from": "input:proof-verus-launcher",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
+    },
+    {
+      "from": "input:proof-verus-launcher",
+      "kind": "runtime-input",
+      "to": "script:setup"
     }
   ],
   "configuration_edges": {
