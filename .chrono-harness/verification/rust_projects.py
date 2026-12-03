@@ -30,9 +30,19 @@ def read(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def registry_pairs(config):
+    if config.get("schema") == "chrono-git-configs/v1":
+        if not config["platforms"]:
+            raise ValueError("no registered platform profiles")
+        profiles = (read(path) for path in config["platforms"].values())
+    else:
+        profiles = [config]
+    return {(profile["registries"]["projects"], profile["registries"]["filemap"]) for profile in profiles}
+
+
 if __name__ == "__main__":
-    registries = read(".chrono-harness/config.json")["registries"]
-    missing = list(missing_proofs(read(registries["projects"]), read(registries["filemap"])))
+    pairs = registry_pairs(read(".chrono-harness/config.json"))
+    missing = sorted({unit for projects, filemap in pairs for unit in missing_proofs(read(projects), read(filemap))})
     for unit in missing:
         print(f"{unit}: register a production Verus root and schedule its operation in the Rust test plan "
               "(see .chrono-harness/USAGE.md#rust-verus)", file=sys.stderr)

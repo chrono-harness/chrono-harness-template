@@ -64,6 +64,8 @@ jobs:
             *) echo "Unsupported platform $RUNNER_OS/$RUNNER_ARCH" >&2; exit 2 ;;
           esac
           sh .chrono-harness/setup.sh "$platform" "$BOOTSTRAP" "$BOOTSTRAP_PIN"
+      - name: Bind the installed check tools to their registered paths
+        run: sh .chrono-harness/ci/bootstrap.sh --installed
       - name: Verify the host selected by this checkout
         env:
           HOST_BRANCH: ${{ github.event.repository.default_branch }}
@@ -107,21 +109,55 @@ jobs:
         shell: python
         run: |
           import json
+          import os
           import subprocess
-          from pathlib import Path
 
           entry = ".chrono-harness/config.json"
-          config = json.loads(Path(entry).read_text())
-          documents = {entry: config}
-          for path in config["registries"].values():
-              documents[path] = json.loads(Path(path).read_text())
+          commit = os.environ["GITHUB_SHA"]
+          requests = [
+              {"mode": "config", "config": entry, "base": commit, "candidate": commit},
+              {"op": "registry-snapshot", "endpoint": "candidate"},
+          ]
+          frames = "".join(json.dumps(item) + "\n" for item in requests)
+          facts = subprocess.run(
+              ["mise", "exec", "--", "chrono-harness", "git-facts-v1"],
+              input=frames, text=True, stdout=subprocess.PIPE, check=True,
+          )
+          _, registry = [json.loads(line)["Ok"] for line in facts.stdout.splitlines()]
           result = subprocess.run(
               ["mise", "exec", "--", "chrono-judge-registration", "worktree-inputs-v1"],
-              input=json.dumps({"operation": "snapshot", "entry": entry, "documents": documents}),
+              input=json.dumps({"operation": "snapshot", "entry": entry, "documents": registry["values"]}),
               text=True, stdout=subprocess.PIPE, check=True,
           )
           snapshot = json.loads(result.stdout)
           print(f'{snapshot["effective_config"]} selected {len(snapshot["filemap"]["files"])} file registrations')
-      - name: Prove and compare the first-setup policy
+      - name: Capture the installed Linux judge inputs
         if: github.repository == 'chrono-harness/chrono-harness-template' && runner.os == 'Linux'
-        run: sh .chrono-harness/verification/check.sh
+        run: |
+          mise exec -- chrono-inputs capture --host-root . --config .chrono-harness/config.json \
+            --commit "$GITHUB_SHA" --output .chrono-harness/state/linux-installed-inputs.json
+          for id in sh verus; do
+            jq -c --arg id "$id" --arg root "$PWD" \
+              '.tools[] | select(.id == $id) | {root: $root, program, version_argv,
+                environment: (env | with_entries(select(.key | IN("PATH", "HOME", "RUSTUP_HOME", "RUSTUP_TOOLCHAIN")))),
+                timeout_seconds: 60, output_limit_bytes: 65536}' \
+              .chrono-harness/config-linux-x86_64.json |
+              mise exec -- chrono-harness observed-tool-v1 |
+              jq -ec 'if .version.exit_code == 0 and .version.failure == null
+                then {program, sha256, version: .version.stdout}
+                else error(.version.stderr) end'
+          done
+      - name: Prove and compare the first-setup policy
+        id: linux-proof
+        if: github.repository == 'chrono-harness/chrono-harness-template' && runner.os == 'Linux'
+        run: |
+          python3 -B .chrono-harness/verification/test_observe_linux_link.py
+          sh .chrono-harness/verification/check.sh --observe-linux .chrono-harness/state/setup-linux-link
+      - name: Preserve the Linux proof link observation
+        if: always() && github.repository == 'chrono-harness/chrono-harness-template' && runner.os == 'Linux' && steps.linux-proof.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: chrono-setup-linux-link-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .chrono-harness/state/setup-linux-link/
+          retention-days: 1
+          include-hidden-files: true
