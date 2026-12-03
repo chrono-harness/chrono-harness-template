@@ -169,6 +169,31 @@ class ObserveLinuxLinkTests(unittest.TestCase):
         self.assertEqual(result, {"test.policy": [observer.file_identity(str(source)),
                                                     observer.file_identity(str(native))]})
 
+    def test_checks_compiler_digest_drift_on_a_copy_of_the_declaration(self):
+        self.output.mkdir()
+        digest = "a" * 64
+        compiler = {"id": "proof-link-cc", "location": "/usr/bin/cc", "length": 50, "sha256": digest,
+                    "system_alias": {"platform": "linux-x86_64"}}
+        documents = {"linux": {"environment": {"inputs": [compiler]}}}
+        def command(argv, *, input, stdout, stderr, check):
+            self.assertEqual(argv, ["chrono-judge-registration", "capture-plan-v1"])
+            query = json.loads(input)
+            self.assertEqual(query["required"], ["proof-link-cc"])
+            row = query["documents"]["linux"]["environment"]["inputs"][0]
+            if row["sha256"] != digest:
+                stderr.write(b"/usr/bin/cc: system alias endpoint digest or length changed")
+                return subprocess.CompletedProcess(argv, 2)
+            reply = {"system_aliases": {"proof-link-cc": {
+                "alias": compiler["system_alias"], "sha256": digest, "length": 50}}}
+            stdout.write(json.dumps(reply).encode())
+            return subprocess.CompletedProcess(argv, 0)
+        with patch.object(observer.subprocess, "run", side_effect=command) as process:
+            observer.check_compiler_origin(self.output, "selector", documents, "linux")
+        self.assertEqual(process.call_count, 2)
+        self.assertEqual(compiler["sha256"], digest)
+        self.assertEqual(json.loads((self.output / "compiler-changed-digest.json").read_bytes()),
+                         {"returncode": 2})
+
     def test_rejects_a_different_mise_selection_before_running_verus(self):
         self.registered.unlink()
         self.registered.symlink_to(self.file("other-verus", b"some other Verus"))
