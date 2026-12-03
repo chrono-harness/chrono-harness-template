@@ -72,7 +72,6 @@
       "CHRONO_WORKFLOW_REVISION",
       "GITHUB_REPOSITORY",
       "RUSTUP_TOOLCHAIN",
-      "SDKROOT",
       "DEVELOPER_DIR",
       "RUNNER_TEMP",
       "CHRONO_CI_DETECTION",
@@ -82,7 +81,9 @@
       "GITHUB_JOB",
       "GH_TOKEN"
     ],
-    "values": {},
+    "values": {
+      "SDKROOT": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk"
+    },
     "inputs": [
       {
         "id": "installed-registration",
