@@ -100,7 +100,7 @@
         "id": "installed-projects",
         "location": ".chrono-harness/bin/chrono-judge-projects",
         "presence": "present",
-        "sha256": "f33cfef958561c993dfa5113bb82021aa42da31127c4a2591863e5661d64f563"
+        "sha256": "fa233bef640332c2e87a346e04fb7e213b91eb3e9cad2b17a87cae28a1b3611c"
       },
       {
         "id": "installed-routes",
