@@ -144,6 +144,31 @@ class ObserveLinuxLinkTests(unittest.TestCase):
         self.assertEqual(self.stderr.getvalue(), proof_stderr)
         self.assertEqual(self.stdout.getvalue(), b"6 verified\n")
 
+    def test_python_policy_records_only_the_selected_external_imports(self):
+        self.output.mkdir()
+        stdlib = self.root / "stdlib"
+        stdlib.mkdir()
+        source = stdlib / "module.py"
+        native = stdlib / "native.so"
+        source.write_bytes(b"python")
+        native.write_bytes(b"native")
+        config = {"tools": [{"id": "python3", "program": "/usr/bin/python3"}]}
+        action = {"operation": "test.policy", "tool": "python3", "argv": ["-B", "test.py"]}
+        projects = {"scripts": [{"actions": {"execute": action}}]}
+
+        def command(argv, *, executable, stdout, stderr, check):
+            self.assertEqual(argv, ["/usr/bin/python3", "-v", "-B", "test.py"])
+            stderr.write((f"# code object from {source}\n# code object from {source}\n"
+                          f"# code object from {self.root}/product.py\n"
+                          f"# extension module 'native' loaded from '{native}'\n").encode())
+            return subprocess.CompletedProcess(argv, 0)
+
+        with patch.object(observer.subprocess, "run", side_effect=command):
+            observer.python_policy_inputs(self.output, config, projects, ["test.policy"], stdlib)
+        result = json.loads((self.output / "python-policy.json").read_bytes())
+        self.assertEqual(result, {"test.policy": [observer.file_identity(str(source)),
+                                                    observer.file_identity(str(native))]})
+
     def test_rejects_a_different_mise_selection_before_running_verus(self):
         self.registered.unlink()
         self.registered.symlink_to(self.file("other-verus", b"some other Verus"))
