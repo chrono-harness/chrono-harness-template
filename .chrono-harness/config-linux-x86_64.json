@@ -1366,7 +1366,7 @@
         "id": "installed-worktree",
         "location": ".chrono-harness/bin/chrono-worktree",
         "presence": "present",
-        "sha256": "1685022d50b2648b8b73bae777e4d31824264804282124aa4f7c3db9579c5422"
+        "sha256": "0f04a8c043a481bdea991676fe9d3ea6fba281169f0924432c3b0261d9141b72"
       },
       {
         "id": "installed-ci",
@@ -1893,7 +1893,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-worktree 0.1.24"
+      "expected_version": "chrono-worktree 0.1.25"
     },
     {
       "id": "chrono-ci",
