@@ -12,11 +12,13 @@ jobs:
         github.ref == 'refs/heads/dev'))
     runs-on: ubuntu-24.04
     outputs:
-      install: ${{ steps.select.outputs.install }}
+      runners: ${{ steps.select.outputs.runners }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: .github/workflows/check.yml
           persist-credentials: false
       - name: Compare installation inputs
         id: select
@@ -25,45 +27,54 @@ jobs:
           BEFORE: ${{ github.event.before }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
+          both='["ubuntu-24.04","macos-15"]'
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
             second_parent=$(git rev-parse "$GITHUB_SHA^2")
             [[ "$second_parent" == "$PR_HEAD" ]]
             base=$(git rev-parse "$GITHUB_SHA^1")
           elif [[ "$GITHUB_REF_TYPE" == tag || "$BEFORE" =~ ^0+$ ]]; then
             echo 'Initial branch or tag: check both platforms.'
-            echo 'install=true' >> "$GITHUB_OUTPUT"
+            echo "runners=$both" >> "$GITHUB_OUTPUT"
             exit 0
           else
             base=$BEFORE
           fi
-          # These files configure the install, host binding, and observations below.
-          if git diff --quiet --no-ext-diff "$base" "$GITHUB_SHA" -- \
-              .github/workflows/check.yml .config/mise/conf.d/ '*.mise.toml' mise.toml .tool-versions \
-              .chrono-harness/install-tools.sh .chrono-harness/setup.sh \
-              .chrono-harness/setup-check-retention.sh .chrono-harness/ci/bootstrap.sh \
-              .chrono-harness/check-template-host.sh .chrono-harness/pr-policy.json \
-              .chrono-harness/template-answers.yml .chrono-harness/rules.json AGENTS.md CLAUDE.md \
-              '.chrono-harness/config*.json' '.chrono-harness/judges*.json' \
-              .chrono-harness/FILEMAP.json .chrono-harness/projects.json .chrono-harness/workflow.json \
-              .chrono-harness/verification/check.sh .chrono-harness/verification/template_setup.rs \
-              .chrono-harness/verification/observe_linux_link.py .chrono-harness/verification/test_observe_linux_link.py; then
-            echo 'Installation inputs are unchanged.'
-            echo 'install=false' >> "$GITHUB_OUTPUT"
+          changed() {
+            local status
+            if git diff --quiet --no-renames --no-ext-diff "$base" "$GITHUB_SHA" -- "$@"; then
+              return 1
+            else
+              status=$?
+              [[ "$status" == 1 ]] || exit "$status"
+              return 0
+            fi
+          }
+          if changed .github/workflows/check.yml .config/mise/conf.d/ .mise.toml mise.toml .tool-versions \
+              .chrono-harness/install-tools.sh .chrono-harness/setup.sh .chrono-harness/ci/bootstrap.sh \
+              .chrono-harness/setup-check-retention.sh .chrono-harness/check-template-host.sh \
+              .chrono-harness/pr-policy.json .chrono-harness/template-answers.yml .chrono-harness/rules.json \
+              .chrono-harness/config.json '.chrono-harness/config-*.json' AGENTS.md CLAUDE.md; then
+            runners=$both
+          elif changed .chrono-harness/FILEMAP.json .chrono-harness/projects.json .chrono-harness/workflow.json \
+              .chrono-harness/judges-linux-x86_64.json .chrono-harness/verification/check.sh \
+              .chrono-harness/verification/template_setup.rs .chrono-harness/verification/observe_linux_link.py \
+              .chrono-harness/verification/test_observe_linux_link.py; then
+            # Only Ubuntu reads the registry snapshot and observes proof linker inputs.
+            runners='["ubuntu-24.04"]'
           else
-            status=$?
-            [[ "$status" == 1 ]] || exit "$status"
-            echo 'Installation inputs changed: check both platforms.'
-            echo 'install=true' >> "$GITHUB_OUTPUT"
+            runners='[]'
           fi
+          echo "Installation runners: $runners"
+          echo "runners=$runners" >> "$GITHUB_OUTPUT"
   setup:
     needs: scope
-    if: needs.scope.outputs.install == 'true'
+    if: needs.scope.outputs.runners != '[]'
     name: ${{ matrix.runner == 'ubuntu-24.04' && 'Ubuntu installation' || 'macOS setup' }}
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04, macos-15]
+        runner: ${{ fromJSON(needs.scope.outputs.runners) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -178,11 +189,12 @@ jobs:
       - name: Report selected installation results
         env:
           SELECTION: ${{ needs.scope.result }}
-          INSTALL: ${{ needs.scope.outputs.install }}
+          RUNNERS: ${{ needs.scope.outputs.runners }}
           SETUP: ${{ needs.setup.result }}
         run: |
-          case "$SELECTION:$INSTALL:$SETUP" in
-            success:false:skipped) echo 'No installation inputs changed.' ;;
-            success:true:success) echo 'Ubuntu and macOS installations passed.' ;;
-            *) echo "Selection=$SELECTION install=$INSTALL setup=$SETUP" >&2; exit 1 ;;
+          case "$SELECTION:$RUNNERS:$SETUP" in
+            'success:[]:skipped') echo 'No installation inputs changed.' ;;
+            'success:["ubuntu-24.04"]:success'|'success:["ubuntu-24.04","macos-15"]:success')
+              echo "Installation checks passed for $RUNNERS." ;;
+            *) echo "Selection=$SELECTION runners=$RUNNERS setup=$SETUP" >&2; exit 1 ;;
           esac
