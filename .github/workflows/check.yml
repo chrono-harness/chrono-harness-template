@@ -3,10 +3,65 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  scope:
+    name: Select installation checks
+    if: >-
+      github.event_name == 'pull_request' ||
+      (!github.event.deleted &&
+       (github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch ||
+        github.ref == 'refs/heads/dev'))
+    runs-on: ubuntu-24.04
+    outputs:
+      install: ${{ steps.select.outputs.install }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare installation inputs
+        id: select
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            second_parent=$(git rev-parse "$GITHUB_SHA^2")
+            [[ "$second_parent" == "$PR_HEAD" ]]
+            base=$(git rev-parse "$GITHUB_SHA^1")
+          elif [[ "$GITHUB_REF_TYPE" == tag || "$BEFORE" =~ ^0+$ ]]; then
+            echo 'Initial branch or tag: check both platforms.'
+            echo 'install=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          else
+            base=$BEFORE
+          fi
+          # These files configure the install, host binding, and observations below.
+          if git diff --quiet --no-ext-diff "$base" "$GITHUB_SHA" -- \
+              .github/workflows/check.yml .config/mise/conf.d/ '*.mise.toml' mise.toml .tool-versions \
+              .chrono-harness/install-tools.sh .chrono-harness/setup.sh \
+              .chrono-harness/setup-check-retention.sh .chrono-harness/ci/bootstrap.sh \
+              .chrono-harness/check-template-host.sh .chrono-harness/pr-policy.json \
+              .chrono-harness/template-answers.yml .chrono-harness/rules.json AGENTS.md CLAUDE.md \
+              '.chrono-harness/config*.json' '.chrono-harness/judges*.json' \
+              .chrono-harness/FILEMAP.json .chrono-harness/projects.json .chrono-harness/workflow.json \
+              .chrono-harness/verification/check.sh .chrono-harness/verification/template_setup.rs \
+              .chrono-harness/verification/observe_linux_link.py .chrono-harness/verification/test_observe_linux_link.py; then
+            echo 'Installation inputs are unchanged.'
+            echo 'install=false' >> "$GITHUB_OUTPUT"
+          else
+            status=$?
+            [[ "$status" == 1 ]] || exit "$status"
+            echo 'Installation inputs changed: check both platforms.'
+            echo 'install=true' >> "$GITHUB_OUTPUT"
+          fi
   setup:
-    name: ${{ matrix.runner == 'ubuntu-24.04' && (github.event_name == 'pull_request' && 'Linux setup' || 'Push setup') || 'macOS setup' }}
+    needs: scope
+    if: needs.scope.outputs.install == 'true'
+    name: ${{ matrix.runner == 'ubuntu-24.04' && 'Ubuntu installation' || 'macOS setup' }}
     runs-on: ${{ matrix.runner }}
     strategy:
+      fail-fast: false
       matrix:
         runner: [ubuntu-24.04, macos-15]
     steps:
@@ -114,3 +169,20 @@ jobs:
           path: .chrono-harness/state/setup-linux-link/
           retention-days: 1
           include-hidden-files: true
+  result:
+    name: ${{ github.event_name == 'pull_request' && 'Linux setup' || 'Push setup' }}
+    needs: [scope, setup]
+    if: always() && needs.scope.result != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Report selected installation results
+        env:
+          SELECTION: ${{ needs.scope.result }}
+          INSTALL: ${{ needs.scope.outputs.install }}
+          SETUP: ${{ needs.setup.result }}
+        run: |
+          case "$SELECTION:$INSTALL:$SETUP" in
+            success:false:skipped) echo 'No installation inputs changed.' ;;
+            success:true:success) echo 'Ubuntu and macOS installations passed.' ;;
+            *) echo "Selection=$SELECTION install=$INSTALL setup=$SETUP" >&2; exit 1 ;;
+          esac
