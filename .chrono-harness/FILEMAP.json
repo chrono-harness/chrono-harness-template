@@ -1074,6 +1074,26 @@
       "from": "input:proof-verus-launcher",
       "kind": "runtime-input",
       "to": "script:setup"
+    },
+    {
+      "from": "script:setup",
+      "kind": "test-execution",
+      "to": "test:setup-proof"
+    },
+    {
+      "from": "script:setup-proof",
+      "kind": "test-execution",
+      "to": "test:setup-proof"
+    },
+    {
+      "from": "script:rust-proof-policy",
+      "kind": "test-execution",
+      "to": "test:rust-proof-policy-tests"
+    },
+    {
+      "from": "script:rust-proof-policy-tests",
+      "kind": "test-execution",
+      "to": "test:rust-proof-policy-tests"
     }
   ],
   "configuration_edges": {
