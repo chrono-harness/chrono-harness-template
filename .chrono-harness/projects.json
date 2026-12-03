@@ -81,7 +81,11 @@
           "operation": "validate.rust-proofs",
           "tool": "python3",
           "argv": [
+            "-E",
+            "-S",
             "-B",
+            "-X",
+            "pycache_prefix=/dev/null",
             ".chrono-harness/verification/rust_projects.py"
           ]
         }
@@ -97,7 +101,11 @@
           "operation": "test.rust-proof-policy",
           "tool": "python3",
           "argv": [
+            "-E",
+            "-S",
             "-B",
+            "-X",
+            "pycache_prefix=/dev/null",
             ".chrono-harness/verification/test_rust_projects.py"
           ]
         }

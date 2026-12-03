@@ -1,6 +1,8 @@
 import unittest
 
-from rust_projects import missing_proofs
+from unittest.mock import patch
+
+from rust_projects import missing_proofs, registry_pairs
 
 
 class RustProjectsTest(unittest.TestCase):
@@ -19,6 +21,15 @@ class RustProjectsTest(unittest.TestCase):
 
     def missing(self):
         return list(missing_proofs(self.projects, self.files))
+
+    def test_platform_profiles_register_shared_and_distinct_inputs(self):
+        shared = {"registries": {"projects": "projects", "filemap": "files"}}
+        separate = {"registries": {"projects": "other", "filemap": "files"}}
+        profiles = {"linux": "p1", "macos": "p2", "other": "p3"}
+        with patch("rust_projects.read", side_effect=[shared, shared, separate]):
+            pairs = registry_pairs({"schema": "chrono-git-configs/v1", "platforms": profiles})
+        self.assertEqual(pairs, {("projects", "files"), ("other", "files")})
+        self.assertEqual(registry_pairs(shared), {("projects", "files")})
 
     def test_product_source_selects_its_own_proof(self):
         self.assertEqual(self.missing(), [])
