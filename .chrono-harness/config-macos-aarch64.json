@@ -2584,7 +2584,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "Python 3.13.12"
+      "expected_version": "Python 3.9.6"
     },
     {
       "id": "chrono-inputs",
