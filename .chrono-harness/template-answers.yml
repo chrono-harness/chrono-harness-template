@@ -48,7 +48,7 @@ tool_versions:
   chrono-judge-registration: v0.1.23-alpha.3
   chrono-judge-routes: v0.1.12-alpha.1
   chrono-judge-workflow: v0.1.11-alpha.1
-  chrono-worktree: v0.1.23-alpha.8
+  chrono-worktree: v0.1.24-alpha.1
 host_release_artifact: {"version": "0.1.16-alpha.5", "linux_sha256": "2b32a729835f7818d836343e029c9e7830031655796c4280b7cf1d1b869fc46a", "macos_sha256": "aa7457098c87345b5f66a5b44c09a2cf2ae55755f8d5b8087ac935c8f9e508a6"}
 install_resolver_artifact: {"version": "0.1.16-alpha.5", "linux_sha256": "2b32a729835f7818d836343e029c9e7830031655796c4280b7cf1d1b869fc46a", "macos_sha256": "aa7457098c87345b5f66a5b44c09a2cf2ae55755f8d5b8087ac935c8f9e508a6"}
 dependabot_auto_merge: true
