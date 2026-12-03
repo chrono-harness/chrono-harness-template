@@ -89,13 +89,13 @@
         "id": "installed-registration",
         "location": ".chrono-harness/bin/chrono-judge-registration",
         "presence": "present",
-        "sha256": "dcf7e7a348ba4d4d1014bc9a0e7ec816763a981c5cae7c1552f3a618f23de3eb"
+        "sha256": "d9794a5e22498152f924d3db26bb38182c9c3556b7061f245ff873cfd0985de9"
       },
       {
         "id": "installed-filemap",
         "location": ".chrono-harness/bin/chrono-judge-filemap",
         "presence": "present",
-        "sha256": "c4e6697cda5a15812b4a994cbc30602bcefad5ecd09ccf294d671864d4b8e99f"
+        "sha256": "660d60b14c5108c35ea308dc6ee84e20a4b544f7fd77b7c2946b12cfad4e1245"
       },
       {
         "id": "installed-projects",
@@ -2000,10 +2000,8 @@
     "tool": "git"
   },
   "input_closure": {
-    "status": "incomplete",
-    "unresolved": [
-      "The registered canonical and input acquisition operations require the Registration release that validates operation input bindings."
-    ],
+    "status": "declared-complete",
+    "unresolved": [],
     "bindings": [
       {
         "id": "execute-registration",
@@ -2475,7 +2473,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-filemap 0.1.14"
+      "expected_version": "chrono-judge-filemap 0.1.15"
     },
     {
       "id": "chrono-judge-registration",
