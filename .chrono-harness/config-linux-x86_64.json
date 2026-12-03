@@ -88,7 +88,7 @@
         "id": "installed-registration",
         "location": ".chrono-harness/bin/chrono-judge-registration",
         "presence": "present",
-        "sha256": "f21a817e491459771285790f5b023c0f58da2cfb15fa95de2c8e19f202af56ad"
+        "sha256": "574aed4bc414bc7c975aae17115c4789c9e3e211e249920276bd809348fd25a6"
       },
       {
         "id": "installed-filemap",
