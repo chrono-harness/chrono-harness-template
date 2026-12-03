@@ -1971,13 +1971,13 @@
         "id": "installed-worktree",
         "location": ".chrono-harness/bin/chrono-worktree",
         "presence": "present",
-        "sha256": "09a7b3adbf3d989b1cf8723ad34aeeef7cdfe48595ae9ffdd9dcf0e6824945fa"
+        "sha256": "c1ffaf9b8dc45a594209bc5920a4d06b39728a9a0bbb919c4b6763e456bdc0ac"
       },
       {
         "id": "installed-ci",
         "location": ".chrono-harness/bin/chrono-ci",
         "presence": "present",
-        "sha256": "d05f71d4e2520f2b71d5993c7d6cd0d49b391157695337d07e2c5a73c4464141"
+        "sha256": "f7252e6d2b29bc86944a203795d56f5c4859af31b149501f6a2db0228e534b61"
       },
       {
         "id": "installed-judge-ci",
@@ -2545,7 +2545,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-worktree 0.1.24"
+      "expected_version": "chrono-worktree 0.1.25"
     },
     {
       "id": "chrono-ci",
@@ -2554,7 +2554,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-ci 0.1.12"
+      "expected_version": "chrono-ci 0.1.13"
     },
     {
       "id": "verus",
