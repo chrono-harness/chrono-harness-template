@@ -1349,6 +1349,36 @@
         "location": "/usr/lib/python3.12/weakref.py",
         "presence": "present",
         "sha256": "56f8d313fb74019e53eb9287400702fbce788b7fe30e097b0b6e06296f3f080c"
+      },
+      {
+        "id": "installed-inputs",
+        "location": ".chrono-harness/bin/chrono-inputs",
+        "presence": "present",
+        "sha256": "a1d57b29229e28d8257b346255cf88323a29cbb1395327d5262189db5441f70e"
+      },
+      {
+        "id": "installed-harness",
+        "location": ".chrono-harness/bin/chrono-harness",
+        "presence": "present",
+        "sha256": "6f9fecb8a7afe2e6ab29924db07d4cec5175f1a6ab710635069315a3322582d5"
+      },
+      {
+        "id": "installed-worktree",
+        "location": ".chrono-harness/bin/chrono-worktree",
+        "presence": "present",
+        "sha256": "1685022d50b2648b8b73bae777e4d31824264804282124aa4f7c3db9579c5422"
+      },
+      {
+        "id": "installed-ci",
+        "location": ".chrono-harness/bin/chrono-ci",
+        "presence": "present",
+        "sha256": "3a90ee7085882f5e057ddb6d8e99d828e3a06d8ad1aa873d8726c5ddb88219f5"
+      },
+      {
+        "id": "installed-judge-ci",
+        "location": ".chrono-harness/bin/chrono-judge-ci",
+        "presence": "present",
+        "sha256": "e4282a534debf9e24768621e088d5ddce638a2405caf55f578990ef84c001c86"
       }
     ],
     "credential_environment": [
@@ -1361,7 +1391,7 @@
   "input_closure": {
     "status": "incomplete",
     "unresolved": [
-      "The two Python actions bind their observed imported module files. The check toolchain and inherited environment still include external nodes without a verified consumer binding."
+      "The registered canonical and input acquisition operations require the Registration release that validates operation input bindings."
     ],
     "bindings": [
       {
@@ -1681,6 +1711,80 @@
           "input:python-stdlib-warnings.py",
           "input:python-stdlib-weakref.py"
         ]
+      },
+      {
+        "id": "canonical-check",
+        "consumer": "operation:validate.delta",
+        "kind": "canonical-check-runner",
+        "inputs": [
+          "tool:chrono-harness",
+          "input:installed-harness",
+          "tool:git",
+          "environment:CHRONO_CHECK_SOURCE",
+          "environment:PATH"
+        ]
+      },
+      {
+        "id": "local-input-acquisition",
+        "consumer": "operation:prepare.check.local",
+        "kind": "worktree-input-acquisition",
+        "inputs": [
+          "tool:chrono-worktree",
+          "input:installed-worktree",
+          "tool:chrono-inputs",
+          "input:installed-inputs",
+          "tool:git",
+          "environment:PATH",
+          "environment:HOME"
+        ]
+      },
+      {
+        "id": "ci-input-acquisition",
+        "consumer": "operation:prepare.check.ci",
+        "kind": "github-event-input-acquisition",
+        "inputs": [
+          "tool:chrono-ci",
+          "input:installed-ci",
+          "tool:chrono-judge-ci",
+          "input:installed-judge-ci",
+          "tool:chrono-inputs",
+          "input:installed-inputs",
+          "tool:git",
+          "environment:PATH",
+          "environment:HOME",
+          "environment:GITHUB_EVENT_NAME",
+          "environment:GITHUB_EVENT_PATH",
+          "environment:CHRONO_WORKFLOW_REVISION",
+          "environment:GITHUB_REPOSITORY",
+          "environment:CHRONO_CI_DETECTION",
+          "environment:CHRONO_CI_NEEDS",
+          "environment:GITHUB_RUN_ID",
+          "environment:GITHUB_RUN_ATTEMPT",
+          "environment:GITHUB_JOB",
+          "environment:GH_TOKEN"
+        ]
+      },
+      {
+        "id": "mise-host-install",
+        "consumer": "script:setup",
+        "kind": "mise-host-installation",
+        "inputs": [
+          "tool:mise",
+          "environment:HOME",
+          "environment:MISE_DATA_DIR",
+          "environment:MISE_CACHE_DIR",
+          "environment:MISE_STATE_DIR",
+          "environment:MISE_TRUSTED_CONFIG_PATHS"
+        ]
+      },
+      {
+        "id": "rustup-proof-toolchain",
+        "consumer": "script:setup-proof",
+        "kind": "rustup-toolchain-selection",
+        "inputs": [
+          "environment:CARGO_HOME",
+          "environment:RUSTUP_HOME"
+        ]
       }
     ]
   },
@@ -1829,6 +1933,15 @@
         "--version"
       ],
       "expected_version": "Python 3.12.3"
+    },
+    {
+      "id": "chrono-inputs",
+      "program": ".chrono-harness/bin/chrono-inputs",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "chrono-inputs 0.1.11"
     }
   ],
   "semantic_fields": [],

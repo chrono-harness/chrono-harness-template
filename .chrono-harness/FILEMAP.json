@@ -874,6 +874,196 @@
       "from": "input:verus-state-machine-macros",
       "kind": "runtime-input",
       "to": "script:setup"
+    },
+    {
+      "from": "tool:chrono-harness",
+      "kind": "runtime-input",
+      "to": "operation:validate.delta"
+    },
+    {
+      "from": "input:installed-harness",
+      "kind": "runtime-input",
+      "to": "operation:validate.delta"
+    },
+    {
+      "from": "tool:git",
+      "kind": "runtime-input",
+      "to": "operation:validate.delta"
+    },
+    {
+      "from": "environment:CHRONO_CHECK_SOURCE",
+      "kind": "runtime-input",
+      "to": "operation:validate.delta"
+    },
+    {
+      "from": "environment:PATH",
+      "kind": "runtime-input",
+      "to": "operation:validate.delta"
+    },
+    {
+      "from": "tool:chrono-worktree",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.local"
+    },
+    {
+      "from": "input:installed-worktree",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.local"
+    },
+    {
+      "from": "tool:chrono-inputs",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.local"
+    },
+    {
+      "from": "input:installed-inputs",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.local"
+    },
+    {
+      "from": "tool:git",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.local"
+    },
+    {
+      "from": "environment:PATH",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.local"
+    },
+    {
+      "from": "environment:HOME",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.local"
+    },
+    {
+      "from": "tool:chrono-ci",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "input:installed-ci",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "tool:chrono-judge-ci",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "input:installed-judge-ci",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "tool:chrono-inputs",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "input:installed-inputs",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "tool:git",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:PATH",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:HOME",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:GITHUB_EVENT_NAME",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:GITHUB_EVENT_PATH",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:CHRONO_WORKFLOW_REVISION",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:GITHUB_REPOSITORY",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:CHRONO_CI_DETECTION",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:CHRONO_CI_NEEDS",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:GITHUB_RUN_ID",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:GITHUB_RUN_ATTEMPT",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:GITHUB_JOB",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:GH_TOKEN",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "tool:mise",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "environment:HOME",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "environment:MISE_DATA_DIR",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "environment:MISE_CACHE_DIR",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "environment:MISE_STATE_DIR",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "environment:MISE_TRUSTED_CONFIG_PATHS",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "environment:CARGO_HOME",
+      "kind": "runtime-input",
+      "to": "script:setup-proof"
     }
   ],
   "configuration_edges": {
