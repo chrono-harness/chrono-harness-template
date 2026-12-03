@@ -2,6 +2,6 @@
   "schema": "chrono-git-configs/v1",
   "platforms": {
     "linux-x86_64": ".chrono-harness/config-linux-x86_64.json",
-    "macos-aarch64": ".chrono-harness/missing-config-for-164.json"
+    "macos-aarch64": ".chrono-harness/config-macos-aarch64.json"
   }
 }
