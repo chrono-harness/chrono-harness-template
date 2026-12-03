@@ -1959,7 +1959,7 @@
         "id": "installed-inputs",
         "location": ".chrono-harness/bin/chrono-inputs",
         "presence": "present",
-        "sha256": "a1a01f1c22616514b9d2ecbda5d37a44fbc7ab009fa410b7107a4a5ee8403eea"
+        "sha256": "d5f8274ef622fded3c342368204b5e36641ac6e3a655c1e8d66f04899fb1cd63"
       },
       {
         "id": "installed-harness",

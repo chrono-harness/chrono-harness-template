@@ -221,7 +221,7 @@ chrono-distribution chrono-harness/chrono-harness-distribution preview
 chrono-harness chrono-harness/chrono-harness-runner v0.1.31-alpha.1
 chrono-host-bootstrap chrono-harness/chrono-harness-host-bootstrap preview
 chrono-host-release chrono-harness/chrono-harness-host-release preview
-chrono-inputs chrono-harness/chrono-harness-inputs v0.1.11-alpha.4
+chrono-inputs chrono-harness/chrono-harness-inputs v0.1.11-alpha.5
 chrono-instructions chrono-harness/chrono-harness-instructions preview
 chrono-judge-ci chrono-harness/chrono-harness-judge-ci v0.1.20-alpha.1
 chrono-judge-cost chrono-harness/chrono-harness-judge-cost v0.1.8-alpha.1
