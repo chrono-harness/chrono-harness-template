@@ -234,7 +234,7 @@ chrono-judge-workflow chrono-harness/chrono-harness-judge-workflow v0.1.11-alpha
 chrono-pr chrono-harness/chrono-harness-pr v0.1.27-alpha.251
 chrono-test-git chrono-harness/chrono-harness-test-git preview
 chrono-test-git-profile chrono-harness/chrono-harness-test-git preview
-chrono-worktree chrono-harness/chrono-harness-worktree v0.1.24
+chrono-worktree chrono-harness/chrono-harness-worktree v0.1.24-alpha.1
 TOOLS
 # An explicit mise argument installs the requested release even when a matching prerelease is cached.
 if [ "$#" -gt 0 ]; then mise -C "$work" install "$@"; fi
