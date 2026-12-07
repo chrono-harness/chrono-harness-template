@@ -133,6 +133,15 @@ def linker_inputs(depfile, stage):
     return result
 
 
+def checkout_commit(expected):
+    commit = subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"], text=True).strip()
+    if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", commit):
+        raise ValueError(f"invalid template checkout commit: {commit!r}")
+    if expected is not None and commit != expected:
+        raise ValueError(f"template checkout is {commit}, expected {expected}")
+    return commit
+
+
 def observe(output, stage, proof_args, commit):
     output.mkdir(parents=True, exist_ok=False)
     config = json.loads(CONFIG.read_bytes())
@@ -254,7 +263,7 @@ def check_compiler_origin(output, entry, documents, effective):
 
 if __name__ == "__main__":
     results, stage, *proof_args = sys.argv[1:]
-    commit = os.environ["TEMPLATE_COMMIT"]
+    commit = checkout_commit(os.environ.get("TEMPLATE_COMMIT"))
     observe(Path(results), Path(stage), proof_args, commit)
     config = json.loads(CONFIG.read_bytes())
     projects = json.loads(Path(config["registries"]["projects"]).read_bytes())
