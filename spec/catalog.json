@@ -70,6 +70,18 @@
       "evidence": [
         "https://github.com/chrono-harness/chrono-harness-template/issues/164"
       ]
+    },
+    {
+      "requirement": "template/install-new-template-host",
+      "tag": "v0.1.16",
+      "change": "fixed",
+      "state": "ready",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/175",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/173",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/174",
+        "https://github.com/chrono-harness/chrono-harness-template/actions/runs/47871834736"
+      ]
     }
   ]
 }
