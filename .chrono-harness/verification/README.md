@@ -13,7 +13,7 @@
 | `check.sh` | 绿色模板。使用固定工具、同一源码及三份跟踪的投影 | 模板自身的 Harness setup 作业在实际首次设置与宿主绑定检查成功后，执行整 crate 证明及逐字比较 | 未测 |
 | `observe_linux_link.py` | 绿色模板。读取 Linux 配置中选定的 Verus、证明参数、strace 原件和链接依赖文件 | 仅官方模板的 Ubuntu Harness setup 作业，通过 `check.sh --observe-linux DIR` 记录实际执行的工具及链接文件 | 未测 |
 | `test_observe_linux_link.py` | 绿色模板。Python 测试以 mock 模拟外部程序的参数、退出状态和原始输出 | 同一官方模板作业在采集前运行 `python3 -B .chrono-harness/verification/test_observe_linux_link.py` | 未测 |
-| `../../.github/workflows/check.yml` | 绿色模板。触发事件、当前检出、GitHub origin 和默认分支 | 模板 PR 必需检查与落地检查。派生仓的继承检查执行正常的首次设置和宿主观察 | 未测 |
+| `../../.github/workflows/check.yml` | 绿色模板。触发事件、当前检出、GitHub origin 和默认分支 | 模板 PR 必需检查与落地检查。显式启用安装 CI 的派生仓执行首次设置和宿主观察 | 未测 |
 
 模板检出完成 `mise run harness-setup` 后，用 `sh .chrono-harness/verification/check.sh` 运行首次设置的证明和投影核对。证明根在编译时读入检出中的三份投影，投影器将这些字节与新生成的文件逐一比较。修改证明定义后给该命令加 `--write` 刷新三份投影。证明使用固定配方中的 Verus `0.2026.04.24.f8e1704`、同发行 vstd 与 Rust `1.95.0`，参数为 `--no-cheating --no-external-by-default --compile --edition=2021`，证明根为 `template_setup.rs`。运行输出由 Verus 和比较命令直接提供。临时编译物由命令退出时清理。
 
