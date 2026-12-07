@@ -41,7 +41,8 @@ class ObserveLinuxLinkTests(unittest.TestCase):
         self.config.write_text(json.dumps({
             "tools": [{"id": "verus", "program": str(self.registered),
                        "expected_version": self.version, "version_argv": ["--version"]}],
-            "environment": {"inputs": [{"id": "verus", "sha256": self.pin}]},
+            "environment": {"inputs": [{"id": "proof-verus-launcher", "location": str(self.registered),
+                                       "sha256": self.pin}]},
         }))
         self.enterContext(patch.object(observer, "CONFIG", self.config))
         self.enterContext(patch.object(observer.shutil, "which", return_value=str(self.verus)))
@@ -60,7 +61,7 @@ class ObserveLinuxLinkTests(unittest.TestCase):
             patch.object(observer.sys, "stdout", SimpleNamespace(buffer=self.stdout)),
             patch.object(observer.sys, "stderr", SimpleNamespace(buffer=self.stderr)),
         ):
-            observer.observe(self.output, self.stage, self.args)
+            observer.observe(self.output, self.stage, self.args, "a" * 40)
         return command
 
     def test_observes_executed_linker_and_preserves_raw_outputs(self):
@@ -121,6 +122,7 @@ class ObserveLinuxLinkTests(unittest.TestCase):
         result = json.loads((self.output / "observation.json").read_bytes())
         self.assertEqual(result["python"]["version"], observer.platform.python_version())
         self.assertEqual(result["python"]["executable"]["resolved"], str(Path(observer.sys.executable).resolve()))
+        self.assertEqual(result["commit"], "a" * 40)
         self.assertEqual(result["target"], "x86_64-unknown-linux-gnu")
         self.assertEqual(result["compiler_driver"]["links"], [
             {"path": str(bin_alias), "target": str(self.tools)},
@@ -168,6 +170,24 @@ class ObserveLinuxLinkTests(unittest.TestCase):
         result = json.loads((self.output / "python-policy.json").read_bytes())
         self.assertEqual(result, {"test.policy": [observer.file_identity(str(source)),
                                                     observer.file_identity(str(native))]})
+
+    def test_commit_comes_from_the_checkout_and_must_match_a_release_request(self):
+        sha = "b" * 40
+        with patch.object(observer.subprocess, "check_output", return_value=sha + "\n") as git:
+            self.assertEqual(observer.checkout_commit(None), sha)
+            self.assertEqual(observer.checkout_commit(sha), sha)
+            with self.assertRaisesRegex(ValueError, "expected"):
+                observer.checkout_commit("a" * 40)
+        git.assert_called_with(["git", "rev-parse", "--verify", "HEAD"], text=True)
+
+    def test_records_when_the_release_has_no_compiler_alias(self):
+        self.output.mkdir()
+        documents = {"linux": {"environment": {"inputs": []}}}
+        with patch.object(observer.subprocess, "run") as process:
+            observer.check_compiler_origin(self.output, "selector", documents, "linux")
+        process.assert_not_called()
+        self.assertEqual(json.loads((self.output / "compiler-origin.json").read_bytes()),
+                         {"registered": False})
 
     def test_checks_compiler_digest_drift_on_a_copy_of_the_declaration(self):
         self.output.mkdir()
