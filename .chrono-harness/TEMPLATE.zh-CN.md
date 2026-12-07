@@ -45,18 +45,14 @@ uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: --answers
 宿主的 [config.json](config.json) 在 `registries.filemap` 选定 [FILEMAP.json](FILEMAP.json)。路径从仓库根目录算起。登记随对应的源码和测试一并提交。
 
 1. 在 FILEMAP 的 `files` 添加实际路径、`owner`、`surface`、`cost` 和 `edges`。成本未测时可以引用 `unmeasured`。已有测试覆盖该文件时，写一条 `test-execution` 边并指向该测试的 ID。
-2. 新测试的命令、实现语言、负责方及相应的被测项目或脚本登记在 [projects.json](projects.json)。在 FILEMAP 的 `execution_plans` 填入该测试要执行的操作 ID。模板中的 `test:setup-proof` 对应首次设置脚本、Verus 源码和生成文件的逐字比较。
+2. 新测试的命令、实现语言、负责方及相应的被测项目或脚本登记在 [projects.json](projects.json)。在 FILEMAP 的 `execution_plans` 填入该测试要执行的操作 ID。模板中的 `test:rust-proof-policy-tests` 验证 Rust 项目的登记政策。
 3. 对需要证明的程序，在 `verification.roots` 填入会编译该文件的证明根及其操作。普通文档可以按 README 的数据登记作例子。
 
 从仓库根目录运行 `mise exec -- chrono-harness check` 执行登记的检查。GitHub 上的 `check` 作业使用 PR 的合并提交，或 push 事件的前后提交。若文件漏登，打开该次运行的检查报告，按报错的路径补全登记。
 
 ### 安装 CI
 
-模板仓运行 `Harness setup` 工作流。从模板创建的仓库默认跳过其中所有作业，包括平台选择和结果汇总。需要验证安装的仓库可在 **Settings → Secrets and variables → Actions → Variables** 将仓库变量 `CHRONO_TEMPLATE_SETUP_CI` 设为 `true`。删除该变量即可关闭。
-
-已有副本可采用新版 `.github/workflows/check.yml` 的 `scope.if` 条件，从 `.chrono-harness/pr-policy.json` 的 `required_checks` 中移除 `Linux setup`，再运行 `mise run harness-setup` 刷新本地 PR 配置。只有需要用安装验收决定能否合并的仓库，才在 PR 配置和分支保护中将 `Linux setup` 设为必需检查。
-
-启用后，PR 上的 `Linux setup` 汇报本次选择的平台及安装结果。普通文档或业务文件改动不会启动安装。安装配方或宿主绑定变更在 Ubuntu 和 macOS 上验证，Ubuntu 的登记快照或链接观测变更只在 Ubuntu 上验证。发行标签和目标分支首次推送会验证两个平台。普通工作分支推送由对应 PR 承担安装检查。
+绿色模板专用验收仓验证 Ubuntu 与 macOS 的首次安装。已采用旧模板安装工作流的宿主可删除该工作流，并从本仓 PR 配置和分支保护中移除对应安装检查。[安装验收仓](https://github.com/chrono-harness/chrono-harness-green-dependency-acceptance)
 
 在已经包含登记的两次提交间，维护者可以查询应执行的测试。以下命令读取当前提交和它的第一父提交。
 
@@ -76,7 +72,7 @@ jq -n --arg base "$(git rev-parse HEAD^1)" --arg candidate "$(git rev-parse HEAD
 在 `projects.json` 登记 `language: rust` 的生产项目或独立脚本后，默认文件检查要求该单元至少有一项生产源码证明。其他语言的单元继续使用各自的测试计划。登记检查在 Python 3 环境读取所选的 projects 与 FILEMAP；Verus 由已有工具配方提供。
 
 1. 从 SPEC 选一条可观察的业务规则，先写输入、结果与边界条件。在生产入口实际调用的 Rust 函数上写 `requires` / `ensures`。普通 Cargo 项目可以用 `#[cfg_attr(verus_keep_ghost, verus_spec(...))]` 给同一函数添加契约，把 `vstd::prelude::*` 限定在 Verus 编译时导入。在 Cargo 的 `unexpected_cfgs.check-cfg` 登记该 cfg。
-2. 在生产单元的 `actions` 增加 `tool: verus` 的操作。参照现有 `verify.setup-source` 复制配套参数与版本合同，换成本项目的真实证明根、独立输出和 dep-info 路径。在该单元的测试 `execution_plans` 中安排创建输出目录和证明操作。
+2. 在生产单元的 `actions` 增加 `tool: verus` 的操作。登记本项目的工具链版本、编译参数、真实证明根，以及独立的输出和 dep-info 路径。在该单元的测试 `execution_plans` 中安排创建输出目录和证明操作。
 3. 在 FILEMAP 为实际生产源码登记 `surface: product`、`verification.role: program` 和对应的 `roots`（证明根路径、操作 ID）。将源码的 `owner` 设为生产单元，或用 `runtime-input` 连接该项目。用 `test-execution` 连到该单元的测试。修改同一个文件即可触发生产测试和证明。
 4. 提交候选后运行 `mise exec -- chrono-harness check`。检查原始 Verus 结果和源码绑定，临时破坏一个边界条件确认契约能发现错误，再恢复正确实现。PR 写明证明覆盖的函数、契约和外部输入。网络、数据库与实际调用路径继续用相应的行为测试验收。
 
@@ -84,7 +80,6 @@ jq -n --arg base "$(git rev-parse HEAD^1)" --arg candidate "$(git rev-parse HEAD
 
 从绿色按钮新建的仓库每天检查 GitHub Actions，并将更新目标设为仓库当前的默认分支。在 GitHub 仓库设置中开启 **Allow auto-merge**，并为该分支指定实际 PR 状态检查为必需，Dependabot PR 便会在检查通过后自动合并。
 
-CI 使用提交 SHA 固定的安装 Action 准备宿主并读取 PR 提醒。Dependabot 为 `chrono-host-bootstrap` 和 `chrono-pr` 分别提交升级 PR。每条 PR 在 Linux x86_64 和 macOS arm64 验证该次提交配方指定的二进制。其他选装工具在 setup 作业中继续验证所声明的安装通道。
 
 在新仓运行首次 `mise run harness-setup`，提交生成的仓库和分支设置，再调整依赖更新。Copier 的 `dependabot_updates` 接受原生 v2 更新列表。每项使用 `package-ecosystem`、`directory` 或 `directories` 和 `schedule`；例如将现有 `schedule.interval` 从 `daily` 改为 `weekly`。将你要采用的完整列表写入一个 YAML 数据文件，顶层字段为 `dependabot_updates`，然后运行：
 

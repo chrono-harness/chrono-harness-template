@@ -50,18 +50,14 @@ If your project uses the runner to retain local reports, run the same Copier upd
 [config.json](config.json) selects [FILEMAP.json](FILEMAP.json) in `registries.filemap`. Paths are relative to the repository root. Commit registrations alongside their files.
 
 1. Add the path, owner, surface, cost and edges to `files`. Use `unmeasured` for unknown costs. A `test-execution` edge points to the test that covers the file.
-2. Register the test's command, implementation language, owner and target project or script in [projects.json](projects.json). Put the operation IDs in the FILEMAP execution plan. For example, `test:setup-proof` verifies the setup source and compares its generated files byte for byte.
+2. Register the test's command, implementation language, owner and target project or script in [projects.json](projects.json). Put the operation IDs in the FILEMAP execution plan. For example, `test:rust-proof-policy-tests` validates the Rust project policy.
 3. For proved programs, list the proof root and its operation in `verification.roots`. Use the README registration as an example for documentation.
 
 Run `mise exec -- chrono-harness check` from the repository root. GitHub checks the PR merge commit or the push event's before and after commits. Check reports name missing file registrations.
 
 ### Installation CI
 
-The template repository runs the `Harness setup` workflow. In a repository created from it, all jobs in that workflow are skipped by default, including runner selection and the result job. To enable installation checks, set the repository Actions variable `CHRONO_TEMPLATE_SETUP_CI` to `true` under **Settings → Secrets and variables → Actions → Variables**. Remove the variable to turn them off.
-
-Existing copies can adopt this behavior by updating the `scope.if` condition in `.github/workflows/check.yml` and removing `Linux setup` from `required_checks` in `.chrono-harness/pr-policy.json`. Run `mise run harness-setup` to refresh the local PR configuration. Require `Linux setup` in the PR policy and branch protection only if the repository uses installation CI as a merge requirement.
-
-When enabled, the `Linux setup` PR status reports the selected installation results. An ordinary documentation or application change runs no installation. Changes to the installation or host binding run on Ubuntu and macOS. Changes to Ubuntu’s registry snapshot or linker observation run on Ubuntu. A release tag and the first push to a target branch run both platforms. Ordinary feature branch pushes leave setup to the pull request.
+The dedicated green-template acceptance repository verifies installation on Ubuntu and macOS. Existing hosts that adopted the template installation workflow can remove it and its required setup check from their PR policy and branch protection. [Installation acceptance](https://github.com/chrono-harness/chrono-harness-green-dependency-acceptance)
 
 To see which tests two registered commits select:
 
@@ -81,7 +77,7 @@ Read the `tests` list and resolve each `level: error` in `findings`. The [verifi
 The default check requires at least one proof of production code for each production project or script registered as Rust. Other languages use their registered test plans. Python 3 reads the selected project and FILEMAP declarations. The recipe supplies Verus.
 
 1. Select an observable requirement and its boundary conditions. Add `requires` and `ensures` to the Rust function actually used by production. A Cargo project can use `#[cfg_attr(verus_keep_ghost, verus_spec(...))]`, import `vstd::prelude::*` only for Verus and register that cfg with Cargo's `unexpected_cfgs.check-cfg`.
-2. Add a `tool: verus` action to the production unit. Use `verify.setup-source` for the version and argument conventions. Supply the project's proof root, output and dep-info path. Schedule output directory creation and verification in the unit's test execution plan.
+2. Add a `tool: verus` action to the production unit. Pin the Verus toolchain version and compiler arguments for this project. Supply the project's proof root, output and dep-info path. Schedule output directory creation and verification in the unit's test execution plan.
 3. In FILEMAP, register the production source with `surface: product`, `verification.role: program` and the actual proof roots and operation IDs. Set the production owner or add a `runtime-input` edge to the project. Connect the unit's test with `test-execution`.
 4. Commit the candidate and run `mise exec -- chrono-harness check`. Read the Verus result, confirm the source binding and exercise a failing boundary before restoring it. Record the functions, contracts and external inputs covered in the PR. Use behavior checks for network, database and caller interactions.
 
@@ -89,7 +85,7 @@ The default check requires at least one proof of production code for each produc
 
 ## Dependency updates
 
-The template checks GitHub Actions daily against the repository's default branch. Enable **Allow auto-merge** on GitHub and require the PR checks for that branch to merge green Dependabot updates automatically. CI uses commit-pinned setup Actions for host preparation and PR reminders. Dependabot updates the bootstrap and PR Actions independently. Linux x86_64 and macOS arm64 verify the pinned binaries and exercise the configured channels for the other tools.
+The template checks GitHub Actions daily against the repository's default branch. Enable **Allow auto-merge** on GitHub and require the PR checks for that branch to merge green Dependabot updates automatically.
 
 After committing the first setup, supply a YAML data file with a `dependabot_updates` list using native v2 fields such as `package-ecosystem`, `directory` or `directories` and `schedule`. To check weekly, set `schedule.interval` to `weekly`. Apply the complete list with:
 
