@@ -737,6 +737,16 @@
       "from": "script:rust-proof-policy-tests",
       "kind": "test-execution",
       "to": "test:rust-proof-policy-tests"
+    },
+    {
+      "from": "tool:verus",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.local"
+    },
+    {
+      "from": "input:proof-verus-launcher",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.local"
     }
   ],
   "configuration_edges": {
