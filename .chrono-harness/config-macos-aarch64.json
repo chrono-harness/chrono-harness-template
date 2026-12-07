@@ -71,9 +71,7 @@
       "GITHUB_JOB",
       "GH_TOKEN"
     ],
-    "values": {
-      "SDKROOT": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk"
-    },
+    "values": {},
     "inputs": [
       {
         "id": "installed-registration",
