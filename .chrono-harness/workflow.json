@@ -33,7 +33,26 @@
     ],
     "evidence": ".chrono-harness/state/integration.json"
   },
-  "retirements": [],
+  "retirements": [
+    {
+      "kind": "test",
+      "id": "setup-proof",
+      "replacement": null,
+      "reason": "Template implementation verification is owned by the dedicated green-template acceptance repository. See chrono-harness/chrono-harness-template#178."
+    },
+    {
+      "kind": "script",
+      "id": "setup",
+      "replacement": null,
+      "reason": "Template implementation verification is owned by the dedicated green-template acceptance repository. See chrono-harness/chrono-harness-template#178."
+    },
+    {
+      "kind": "script",
+      "id": "setup-proof",
+      "replacement": null,
+      "reason": "Template implementation verification is owned by the dedicated green-template acceptance repository. See chrono-harness/chrono-harness-template#178."
+    }
+  ],
   "migrations": [],
   "historical_profiles": []
 }
