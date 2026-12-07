@@ -57,11 +57,7 @@ Run `mise exec -- chrono-harness check` from the repository root. GitHub checks 
 
 ### Installation CI
 
-The template repository runs the `Harness setup` workflow. In a repository created from it, all jobs in that workflow are skipped by default, including runner selection and the result job. To enable installation checks, set the repository Actions variable `CHRONO_TEMPLATE_SETUP_CI` to `true` under **Settings → Secrets and variables → Actions → Variables**. Remove the variable to turn them off.
-
-Existing copies can adopt this behavior by updating the `scope.if` condition in `.github/workflows/check.yml` and removing `Linux setup` from `required_checks` in `.chrono-harness/pr-policy.json`. Run `mise run harness-setup` to refresh the local PR configuration. Require `Linux setup` in the PR policy and branch protection only if the repository uses installation CI as a merge requirement.
-
-When enabled, the `Linux setup` PR status reports the selected installation results. An ordinary documentation or application change runs no installation. Changes to the installation or host binding run on Ubuntu and macOS. Changes to Ubuntu’s registry snapshot or linker observation run on Ubuntu. A release tag and the first push to a target branch run both platforms. Ordinary feature branch pushes leave setup to the pull request.
+The dedicated green-template acceptance repository verifies installation on Ubuntu and macOS. Existing hosts that adopted the template installation workflow can remove it and its required setup check from their PR policy and branch protection. [Installation acceptance](https://github.com/chrono-harness/chrono-harness-green-dependency-acceptance)
 
 To see which tests two registered commits select:
 
