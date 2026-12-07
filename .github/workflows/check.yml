@@ -6,10 +6,12 @@ jobs:
   scope:
     name: Select installation checks
     if: >-
-      github.event_name == 'pull_request' ||
-      (!github.event.deleted &&
-       (github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch ||
-        github.ref == 'refs/heads/dev'))
+      (github.repository == 'chrono-harness/chrono-harness-template' ||
+       vars.CHRONO_TEMPLATE_SETUP_CI == 'true') &&
+      (github.event_name == 'pull_request' ||
+       (!github.event.deleted &&
+        (github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch ||
+         github.ref == 'refs/heads/dev')))
     runs-on: ubuntu-24.04
     outputs:
       runners: ${{ steps.select.outputs.runners }}
