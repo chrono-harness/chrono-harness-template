@@ -52,11 +52,7 @@ uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: --answers
 
 ### 安装 CI
 
-模板仓运行 `Harness setup` 工作流。从模板创建的仓库默认跳过其中所有作业，包括平台选择和结果汇总。需要验证安装的仓库可在 **Settings → Secrets and variables → Actions → Variables** 将仓库变量 `CHRONO_TEMPLATE_SETUP_CI` 设为 `true`。删除该变量即可关闭。
-
-已有副本可采用新版 `.github/workflows/check.yml` 的 `scope.if` 条件，从 `.chrono-harness/pr-policy.json` 的 `required_checks` 中移除 `Linux setup`，再运行 `mise run harness-setup` 刷新本地 PR 配置。只有需要用安装验收决定能否合并的仓库，才在 PR 配置和分支保护中将 `Linux setup` 设为必需检查。
-
-启用后，PR 上的 `Linux setup` 汇报本次选择的平台及安装结果。普通文档或业务文件改动不会启动安装。安装配方或宿主绑定变更在 Ubuntu 和 macOS 上验证，Ubuntu 的登记快照或链接观测变更只在 Ubuntu 上验证。发行标签和目标分支首次推送会验证两个平台。普通工作分支推送由对应 PR 承担安装检查。
+绿色模板专用验收仓验证 Ubuntu 与 macOS 的首次安装。已采用旧模板安装工作流的宿主可删除该工作流，并从本仓 PR 配置和分支保护中移除对应安装检查。[安装验收仓](https://github.com/chrono-harness/chrono-harness-green-dependency-acceptance)
 
 在已经包含登记的两次提交间，维护者可以查询应执行的测试。以下命令读取当前提交和它的第一父提交。
 
@@ -84,7 +80,7 @@ jq -n --arg base "$(git rev-parse HEAD^1)" --arg candidate "$(git rev-parse HEAD
 
 从绿色按钮新建的仓库每天检查 GitHub Actions，并将更新目标设为仓库当前的默认分支。在 GitHub 仓库设置中开启 **Allow auto-merge**，并为该分支指定实际 PR 状态检查为必需，Dependabot PR 便会在检查通过后自动合并。
 
-开发分支的 Linux 和 macOS 宿主检查使用预览通道安装全部已选组件，包括宿主初始化和 PR 客户端。路线图使用同一分支固定配方中的发布校验器。
+路线图使用同一分支固定配方中的发布校验器。
 
 在新仓运行首次 `mise run harness-setup`，提交生成的仓库和分支设置，再调整依赖更新。Copier 的 `dependabot_updates` 接受原生 v2 更新列表。每项使用 `package-ecosystem`、`directory` 或 `directories` 和 `schedule`；例如将现有 `schedule.interval` 从 `daily` 改为 `weekly`。将你要采用的完整列表写入一个 YAML 数据文件，顶层字段为 `dependabot_updates`，然后运行：
 
