@@ -50,7 +50,7 @@ If your project uses the runner to retain local reports, run the same Copier upd
 [config.json](config.json) selects [FILEMAP.json](FILEMAP.json) in `registries.filemap`. Paths are relative to the repository root. Commit registrations alongside their files.
 
 1. Add the path, owner, surface, cost and edges to `files`. Use `unmeasured` for unknown costs. A `test-execution` edge points to the test that covers the file.
-2. Register the test's command, implementation language, owner and target project or script in [projects.json](projects.json). Put the operation IDs in the FILEMAP execution plan. For example, `test:setup-proof` verifies the setup source and compares its generated files byte for byte.
+2. Register the test's command, implementation language, owner and target project or script in [projects.json](projects.json). Put the operation IDs in the FILEMAP execution plan. For example, `test:rust-proof-policy-tests` validates the Rust project policy.
 3. For proved programs, list the proof root and its operation in `verification.roots`. Use the README registration as an example for documentation.
 
 Run `mise exec -- chrono-harness check` from the repository root. GitHub checks the PR merge commit or the push event's before and after commits. Check reports name missing file registrations.
