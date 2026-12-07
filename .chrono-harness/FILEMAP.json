@@ -21,10 +21,6 @@
       "edges": [
         {
           "kind": "test-execution",
-          "to": "test:setup-proof"
-        },
-        {
-          "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
         }
       ],
@@ -71,12 +67,7 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ],
+      "edges": [],
       "verification": {
         "role": "program",
         "roots": [
@@ -92,12 +83,7 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ]
+      "edges": []
     },
     {
       "path": ".chrono-harness/ci/check.json",
@@ -105,10 +91,6 @@
       "surface": "judge-policy",
       "cost": "unmeasured",
       "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        },
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
@@ -124,12 +106,7 @@
       "owner": "host",
       "surface": "judge-policy",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ],
+      "edges": [],
       "verification": {
         "role": "data",
         "roots": []
@@ -141,10 +118,6 @@
       "surface": "judge-policy",
       "cost": "unmeasured",
       "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        },
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
@@ -163,10 +136,6 @@
       "edges": [
         {
           "kind": "test-execution",
-          "to": "test:setup-proof"
-        },
-        {
-          "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
         }
       ],
@@ -181,10 +150,6 @@
       "surface": "judge-policy",
       "cost": "unmeasured",
       "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        },
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
@@ -207,12 +172,7 @@
       "owner": "host",
       "surface": "judge-policy",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ],
+      "edges": [],
       "verification": {
         "role": "data",
         "roots": []
@@ -223,12 +183,7 @@
       "owner": "host",
       "surface": "judge-policy",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ],
+      "edges": [],
       "verification": {
         "role": "data",
         "roots": []
@@ -271,10 +226,6 @@
       "edges": [
         {
           "kind": "test-execution",
-          "to": "test:setup-proof"
-        },
-        {
-          "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
         }
       ],
@@ -295,12 +246,7 @@
       "owner": "setup",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ],
+      "edges": [],
       "verification": {
         "role": "program",
         "roots": [
@@ -316,12 +262,7 @@
       "owner": "host",
       "surface": "membership",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ]
+      "edges": []
     },
     {
       "path": ".chrono-harness/verification/README.md",
@@ -339,12 +280,7 @@
       "owner": "setup-proof",
       "surface": "test",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ]
+      "edges": []
     },
     {
       "path": ".chrono-harness/verification/observe_linux_link.py",
@@ -370,12 +306,7 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ],
+      "edges": [],
       "verification": {
         "role": "program",
         "roots": [
@@ -410,12 +341,7 @@
       "owner": "host",
       "surface": "judge-policy",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ],
+      "edges": [],
       "verification": {
         "role": "data",
         "roots": []
@@ -426,12 +352,7 @@
       "owner": "host",
       "surface": "judge-policy",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ],
+      "edges": [],
       "verification": {
         "role": "data",
         "roots": []
@@ -449,36 +370,21 @@
       "owner": "host",
       "surface": "membership",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ]
+      "edges": []
     },
     {
       "path": ".config/mise/conf.d/selected-chrono-harness.toml",
       "owner": "host",
       "surface": "membership",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ]
+      "edges": []
     },
     {
       "path": ".config/mise/conf.d/template-bootstrap.toml",
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ],
+      "edges": [],
       "verification": {
         "role": "program",
         "roots": [
@@ -559,18 +465,6 @@
       "edges": []
     },
     {
-      "path": ".github/workflows/check.yml",
-      "owner": "host",
-      "surface": "membership",
-      "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ]
-    },
-    {
       "path": ".github/workflows/dependabot-auto-merge.yml",
       "owner": "host",
       "surface": "product",
@@ -582,12 +476,7 @@
       "owner": "host",
       "surface": "membership",
       "cost": "unmeasured",
-      "edges": [
-        {
-          "kind": "test-execution",
-          "to": "test:setup-proof"
-        }
-      ],
+      "edges": [],
       "verification": {
         "role": "data",
         "roots": []
@@ -1074,16 +963,6 @@
       "from": "input:proof-verus-launcher",
       "kind": "runtime-input",
       "to": "script:setup"
-    },
-    {
-      "from": "script:setup",
-      "kind": "test-execution",
-      "to": "test:setup-proof"
-    },
-    {
-      "from": "script:setup-proof",
-      "kind": "test-execution",
-      "to": "test:setup-proof"
     },
     {
       "from": "script:rust-proof-policy",
@@ -3242,15 +3121,6 @@
     ]
   },
   "execution_plans": {
-    "test:setup-proof": {
-      "operations": [
-        "prepare.setup-proof",
-        "verify.setup-source",
-        "verify.template-setup"
-      ],
-      "timeout_seconds": 300,
-      "output_limit_bytes": 2097152
-    },
     "test:rust-proof-policy-tests": {
       "operations": [
         "validate.rust-proofs",
@@ -3270,10 +3140,6 @@
     }
   },
   "test_costs": [
-    {
-      "test": "setup-proof",
-      "cost": "unmeasured"
-    },
     {
       "test": "rust-proof-policy-tests",
       "cost": "unmeasured"

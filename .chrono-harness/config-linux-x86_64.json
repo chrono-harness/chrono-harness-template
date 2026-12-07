@@ -2009,12 +2009,11 @@
   ],
   "execution_units": {
     "units": {
-      "setup": {
+      "rust-proof-policy": {
         "tests": [
-          "test:setup-proof",
           "test:rust-proof-policy-tests"
         ],
-        "report_path": ".chrono-harness/state/setup/check.json"
+        "report_path": ".chrono-harness/state/rust-proof-policy/check.json"
       }
     },
     "shared_operations": {},
