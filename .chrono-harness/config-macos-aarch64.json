@@ -59,21 +59,11 @@
     "inherit": [
       "PATH",
       "HOME",
-      "TMPDIR",
-      "MISE_DATA_DIR",
-      "MISE_CACHE_DIR",
-      "MISE_STATE_DIR",
-      "MISE_TRUSTED_CONFIG_PATHS",
-      "RUSTUP_HOME",
-      "CARGO_HOME",
       "CHRONO_CHECK_SOURCE",
       "GITHUB_EVENT_NAME",
       "GITHUB_EVENT_PATH",
       "CHRONO_WORKFLOW_REVISION",
       "GITHUB_REPOSITORY",
-      "RUSTUP_TOOLCHAIN",
-      "DEVELOPER_DIR",
-      "RUNNER_TEMP",
       "CHRONO_CI_DETECTION",
       "CHRONO_CI_NEEDS",
       "GITHUB_RUN_ID",
@@ -1256,15 +1246,6 @@
       "expected_version": "git version 2.50.1 (Apple Git-155)"
     },
     {
-      "id": "mise",
-      "program": "mise",
-      "resolution": "PATH-once",
-      "version_argv": [
-        "--version"
-      ],
-      "expected_version": "2026.11.16 macos-arm64 (2026-11-30)"
-    },
-    {
       "id": "chrono-judge-filemap",
       "program": ".chrono-harness/bin/chrono-judge-filemap",
       "resolution": "PATH-once",
@@ -1328,15 +1309,6 @@
       "expected_version": "chrono-harness 0.1.34"
     },
     {
-      "id": "sh",
-      "program": "/bin/sh",
-      "resolution": "PATH-once",
-      "version_argv": [
-        "--version"
-      ],
-      "expected_version": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)\nCopyright (C) 2007 Free Software Foundation, Inc."
-    },
-    {
       "id": "chrono-worktree",
       "program": ".chrono-harness/bin/chrono-worktree",
       "resolution": "PATH-once",
@@ -1353,15 +1325,6 @@
         "--version"
       ],
       "expected_version": "chrono-ci 0.1.13"
-    },
-    {
-      "id": "verus",
-      "program": ".chrono-harness/bin/verus",
-      "resolution": "PATH-once",
-      "version_argv": [
-        "--version"
-      ],
-      "expected_version": "Verus\n  Version: 0.2026.04.24.f8e1704\n  Profile: release\n  Platform: macos_aarch64\n  Toolchain: 1.95.0-aarch64-apple-darwin"
     },
     {
       "id": "chrono-judge-cost",

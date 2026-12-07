@@ -59,22 +59,11 @@
     "inherit": [
       "PATH",
       "HOME",
-      "TMPDIR",
-      "MISE_DATA_DIR",
-      "MISE_CACHE_DIR",
-      "MISE_STATE_DIR",
-      "MISE_TRUSTED_CONFIG_PATHS",
-      "RUSTUP_HOME",
-      "CARGO_HOME",
       "CHRONO_CHECK_SOURCE",
       "GITHUB_EVENT_NAME",
       "GITHUB_EVENT_PATH",
       "CHRONO_WORKFLOW_REVISION",
       "GITHUB_REPOSITORY",
-      "RUSTUP_TOOLCHAIN",
-      "SDKROOT",
-      "DEVELOPER_DIR",
-      "RUNNER_TEMP",
       "CHRONO_CI_DETECTION",
       "CHRONO_CI_NEEDS",
       "GITHUB_RUN_ID",
@@ -1156,15 +1145,6 @@
       "expected_version": "git version 2.56.1"
     },
     {
-      "id": "mise",
-      "program": "mise",
-      "resolution": "PATH-once",
-      "version_argv": [
-        "--version"
-      ],
-      "expected_version": "2026.11.12 linux-x64 (2026-11-21)"
-    },
-    {
       "id": "chrono-judge-filemap",
       "program": ".chrono-harness/bin/chrono-judge-filemap",
       "resolution": "PATH-once",
@@ -1228,16 +1208,6 @@
       "expected_version": "chrono-harness 0.1.34"
     },
     {
-      "id": "sh",
-      "program": "/usr/bin/dash",
-      "resolution": "PATH-once",
-      "version_argv": [
-        "-c",
-        "test \"$(readlink -f /bin/sh)\" = /usr/bin/dash && exec dpkg-query -W dash"
-      ],
-      "expected_version": "dash\t0.5.12-6ubuntu5"
-    },
-    {
       "id": "chrono-worktree",
       "program": ".chrono-harness/bin/chrono-worktree",
       "resolution": "PATH-once",
@@ -1254,15 +1224,6 @@
         "--version"
       ],
       "expected_version": "chrono-ci 0.1.13"
-    },
-    {
-      "id": "verus",
-      "program": ".chrono-harness/bin/verus",
-      "resolution": "PATH-once",
-      "version_argv": [
-        "--version"
-      ],
-      "expected_version": "Verus\n  Version: 0.2026.04.24.f8e1704\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.95.0-x86_64-unknown-linux-gnu"
     },
     {
       "id": "chrono-judge-cost",
