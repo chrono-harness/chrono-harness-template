@@ -133,11 +133,11 @@ def linker_inputs(depfile, stage):
     return result
 
 
-def observe(output, stage, proof_args):
+def observe(output, stage, proof_args, commit):
     output.mkdir(parents=True, exist_ok=False)
     config = json.loads(CONFIG.read_bytes())
     tool = next(row for row in config["tools"] if row["id"] == "verus")
-    pin = next(row for row in config["environment"]["inputs"] if row["id"] == "verus")
+    pin = next(row for row in config["environment"]["inputs"] if row.get("location") == tool["program"])
     selected = shutil.which("verus")
     if selected is None:
         raise ValueError("Verus is missing from the mise execution environment")
@@ -178,7 +178,7 @@ def observe(output, stage, proof_args):
     flavor = linker_argv[1:3] if linker_argv[1:2] == ("-flavor",) else ()
     run(output, "linker-version", [linker_argv[0], *flavor, "--version"], executable=linker)
     write_json(output / "observation.json", {
-        "commit": os.environ.get("GITHUB_SHA"),
+        "commit": commit,
         "runner_image": os.environ.get("ImageVersion"),
         "python": {"version": platform.python_version(), "executable": file_identity(sys.executable)},
         "toolchain": toolchain,
@@ -220,6 +220,9 @@ def python_policy_inputs(output, config, projects, operations, stdlib):
 
 def check_compiler_origin(output, entry, documents, effective):
     # A query takes fixed documents as data. The checkout and installed files stay intact.
+    if not any(row["id"] == "proof-link-cc" for row in documents[effective]["environment"]["inputs"]):
+        write_json(output / "compiler-origin.json", {"registered": False})
+        return
     documents = deepcopy(documents)
     rows = documents[effective]["environment"]["inputs"]
     compiler = next(row for row in rows if row["id"] == "proof-link-cc")
@@ -251,14 +254,14 @@ def check_compiler_origin(output, entry, documents, effective):
 
 if __name__ == "__main__":
     results, stage, *proof_args = sys.argv[1:]
-    observe(Path(results), Path(stage), proof_args)
+    commit = os.environ["TEMPLATE_COMMIT"]
+    observe(Path(results), Path(stage), proof_args, commit)
     config = json.loads(CONFIG.read_bytes())
     projects = json.loads(Path(config["registries"]["projects"]).read_bytes())
     filemap = json.loads(Path(config["registries"]["filemap"]).read_bytes())
     operations = filemap["execution_plans"]["test:rust-proof-policy-tests"]["operations"]
     python_policy_inputs(Path(results), config, projects, operations, Path(sysconfig.get_path("stdlib")))
     entry = ".chrono-harness/config.json"
-    commit = os.environ["GITHUB_SHA"]
     requests = [{"mode": "config", "config": entry, "base": commit, "candidate": commit},
                 {"op": "registry-snapshot", "endpoint": "candidate"}]
     replies = subprocess.run(["chrono-harness", "git-facts-v1"], check=True, stdout=subprocess.PIPE,
