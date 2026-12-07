@@ -77,7 +77,7 @@ Read the `tests` list and resolve each `level: error` in `findings`. The [verifi
 The default check requires at least one proof of production code for each production project or script registered as Rust. Other languages use their registered test plans. Python 3 reads the selected project and FILEMAP declarations. The recipe supplies Verus.
 
 1. Select an observable requirement and its boundary conditions. Add `requires` and `ensures` to the Rust function actually used by production. A Cargo project can use `#[cfg_attr(verus_keep_ghost, verus_spec(...))]`, import `vstd::prelude::*` only for Verus and register that cfg with Cargo's `unexpected_cfgs.check-cfg`.
-2. Add a `tool: verus` action to the production unit. Use `verify.setup-source` for the version and argument conventions. Supply the project's proof root, output and dep-info path. Schedule output directory creation and verification in the unit's test execution plan.
+2. Add a `tool: verus` action to the production unit. Pin the Verus toolchain version and compiler arguments for this project. Supply the project's proof root, output and dep-info path. Schedule output directory creation and verification in the unit's test execution plan.
 3. In FILEMAP, register the production source with `surface: product`, `verification.role: program` and the actual proof roots and operation IDs. Set the production owner or add a `runtime-input` edge to the project. Connect the unit's test with `test-execution`.
 4. Commit the candidate and run `mise exec -- chrono-harness check`. Read the Verus result, confirm the source binding and exercise a failing boundary before restoring it. Record the functions, contracts and external inputs covered in the PR. Use behavior checks for network, database and caller interactions.
 
@@ -85,7 +85,7 @@ The default check requires at least one proof of production code for each produc
 
 ## Dependency updates
 
-The template checks GitHub Actions daily against the repository's default branch. Enable **Allow auto-merge** on GitHub and require the PR checks for that branch to merge green Dependabot updates automatically. CI uses commit-pinned setup Actions for host preparation and PR reminders. Dependabot updates the bootstrap and PR Actions independently. Linux x86_64 and macOS arm64 verify the pinned binaries and exercise the configured channels for the other tools.
+The template checks GitHub Actions daily against the repository's default branch. Enable **Allow auto-merge** on GitHub and require the PR checks for that branch to merge green Dependabot updates automatically.
 
 After committing the first setup, supply a YAML data file with a `dependabot_updates` list using native v2 fields such as `package-ecosystem`, `directory` or `directories` and `schedule`. To check weekly, set `schedule.interval` to `weekly`. Apply the complete list with:
 

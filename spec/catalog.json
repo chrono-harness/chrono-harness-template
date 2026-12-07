@@ -82,6 +82,17 @@
         "https://github.com/chrono-harness/chrono-harness-template/pull/174",
         "https://github.com/chrono-harness/chrono-harness-template/actions/runs/47871834736"
       ]
+    },
+    {
+      "requirement": "template/install-new-template-host",
+      "tag": "v0.1.17",
+      "change": "fixed",
+      "state": "ready",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/178",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/179",
+        "https://github.com/chrono-harness/chrono-harness-green-dependency-acceptance/pull/32"
+      ]
     }
   ]
 }
