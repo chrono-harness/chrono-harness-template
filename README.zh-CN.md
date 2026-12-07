@@ -15,7 +15,7 @@ mise run harness-setup
 
 添加第一个业务文件时，在 [FILEMAP.json](.chrono-harness/FILEMAP.json) 登记它的路径、负责方和受影响的检查。可对照模板的 `.chrono-harness/verification/template_setup.rs`，按[文件登记说明](.chrono-harness/TEMPLATE.zh-CN.md#添加业务文件)把源码连到实际测试。
 
-GitHub Actions 依赖默认每日检查。开发分支的宿主检查在 Linux x86_64 和 macOS arm64 安装并验证预览组件。频率、更新范围和自动合并可按仓库调整。[设置或停用 Dependabot](.chrono-harness/TEMPLATE.zh-CN.md#依赖更新)
+GitHub Actions 依赖默认每日检查。模板仓验证 Linux 和 macOS 上的安装。新仓默认跳过这项 CI，需要时可设置 Actions 变量 `CHRONO_TEMPLATE_SETUP_CI=true`。频率、更新范围和自动合并可按仓库调整。[设置或停用 Dependabot](.chrono-harness/TEMPLATE.zh-CN.md#依赖更新)
 
 默认安装全部组件。工具选装、增补本仓指令和 Issue 路线图见[使用说明](.chrono-harness/TEMPLATE.zh-CN.md)。已有项目使用 [Copier 配方](https://github.com/chrono-harness/chrono-harness-copier)。组件清单和开发入口见 [Chrono Harness](https://github.com/chrono-harness/chrono-harness-main)。
 

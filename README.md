@@ -15,7 +15,7 @@ The template's `main` branch installs stable components and its `dev` branch ins
 
 When adding your first source file, register its path, owner and affected checks in [FILEMAP.json](.chrono-harness/FILEMAP.json). Follow the example of `.chrono-harness/verification/template_setup.rs` in the [file registration guide](.chrono-harness/TEMPLATE.md#project-files).
 
-GitHub Actions dependencies receive daily update checks. The development branch verifies preview components on Linux x86_64 and macOS arm64. [Configure Dependabot](.chrono-harness/TEMPLATE.md#dependency-updates)
+GitHub Actions dependencies receive daily update checks. The template repository verifies installation on Linux and macOS. New repositories can enable this workflow with the Actions variable `CHRONO_TEMPLATE_SETUP_CI=true`. [Configure Dependabot](.chrono-harness/TEMPLATE.md#dependency-updates)
 
 All components are selected by default. See the [template guide](.chrono-harness/TEMPLATE.md) for installation, local rules and the issue roadmap. Existing projects can use the [Copier template](https://github.com/chrono-harness/chrono-harness-copier). [Component index](https://github.com/chrono-harness/chrono-harness-main)
 
