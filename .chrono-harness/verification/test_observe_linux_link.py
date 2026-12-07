@@ -171,6 +171,15 @@ class ObserveLinuxLinkTests(unittest.TestCase):
         self.assertEqual(result, {"test.policy": [observer.file_identity(str(source)),
                                                     observer.file_identity(str(native))]})
 
+    def test_commit_comes_from_the_checkout_and_must_match_a_release_request(self):
+        sha = "b" * 40
+        with patch.object(observer.subprocess, "check_output", return_value=sha + "\n") as git:
+            self.assertEqual(observer.checkout_commit(None), sha)
+            self.assertEqual(observer.checkout_commit(sha), sha)
+            with self.assertRaisesRegex(ValueError, "expected"):
+                observer.checkout_commit("a" * 40)
+        git.assert_called_with(["git", "rev-parse", "--verify", "HEAD"], text=True)
+
     def test_records_when_the_release_has_no_compiler_alias(self):
         self.output.mkdir()
         documents = {"linux": {"environment": {"inputs": []}}}
