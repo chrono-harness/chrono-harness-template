@@ -8,13 +8,15 @@
     "runs_on": "ubuntu-24.04",
     "push_branches": [
       "dev",
-      "main"
+      "main",
+      ":default"
     ],
     "pull_request_branches": [
       "dev",
-      "main"
+      "main",
+      ":default"
     ],
-    "branch_creation_base_ref": "refs/heads/main",
+    "branch_creation_base_ref": ":default",
     "timeout_minutes": 45,
     "bootstrap": [
       "sh",
