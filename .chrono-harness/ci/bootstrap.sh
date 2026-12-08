@@ -32,6 +32,8 @@ case "$(uname -s)-$(uname -m)" in
 esac
 config=$(jq -er --arg platform "$platform" '.platforms[$platform]' .chrono-harness/config.json)
 programs=$(jq -er '.tools[].program | select(startswith(".chrono-harness/bin/"))' "$config")
+ci_selected=false
+runner_selected=false
 while IFS= read -r program; do
     case "${program#"$bin"/}" in */*|""|.|..) echo "Invalid tool path: $program" >&2; exit 1 ;; esac
     name=${program##*/}
@@ -45,9 +47,18 @@ while IFS= read -r program; do
         exit 1
     fi
     ln -sfn "$installed" "$program"
+    case "$name" in
+        chrono-ci) ci_selected=true ;;
+        chrono-harness) runner_selected=true ;;
+    esac
 done <<EOF
 $programs
 EOF
 if [ -n "${GITHUB_PATH:-}" ]; then
     mise bin-paths >> "$GITHUB_PATH"
+fi
+
+# Local template setup has now bound the host answers and linked the selected generator and runner.
+if [ "${GITHUB_ACTIONS:-}" != true ] && [ "${1:-}" = --installed ] && "$ci_selected" && "$runner_selected"; then
+    "$bin/chrono-ci" generate --host-root . --config .chrono-harness/ci/github.json
 fi
