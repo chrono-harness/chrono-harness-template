@@ -1,5 +1,6 @@
 {
   "schema": "chrono-github-units/v2",
+  "standalone_profile": ".chrono-harness/ci/check.json",
   "collection": {
     "schema": "chrono-github-ci/v4",
     "workflow_path": ".github/workflows/file-checks.yml",
