@@ -1,5 +1,9 @@
 {
   "schema": "chrono-github-units/v2",
+  "template_branch_binding": {
+    "answers": ".chrono-harness/template-answers.yml",
+    "template_repository": "chrono-harness/chrono-harness-template"
+  },
   "standalone_profile": ".chrono-harness/ci/check.json",
   "collection": {
     "schema": "chrono-github-ci/v4",
