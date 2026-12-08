@@ -833,13 +833,13 @@
         "id": "installed-worktree",
         "location": ".chrono-harness/bin/chrono-worktree",
         "presence": "present",
-        "sha256": "0f04a8c043a481bdea991676fe9d3ea6fba281169f0924432c3b0261d9141b72"
+        "sha256": "75bb7c95c640d9784474e8cfe1b8deb630a911f1e2ddaf5cb819cf0c9addae2a"
       },
       {
         "id": "installed-ci",
         "location": ".chrono-harness/bin/chrono-ci",
         "presence": "present",
-        "sha256": "ec2c9068b1de5dbd8adf6099d60af550179b14d62e7baa382a9b7d88fb93312f"
+        "sha256": "0bf00e297a52d8dba0f698861cc44e44953e8a73b96a7c9ff925c9452e7c00cb"
       },
       {
         "id": "installed-judge-ci",
@@ -1230,7 +1230,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-worktree 0.1.25"
+      "expected_version": "chrono-worktree 0.1.27"
     },
     {
       "id": "chrono-ci",
@@ -1239,7 +1239,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-ci 0.1.13"
+      "expected_version": "chrono-ci 0.1.23"
     },
     {
       "id": "chrono-judge-cost",

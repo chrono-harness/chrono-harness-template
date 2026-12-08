@@ -184,7 +184,9 @@ if printf 'sha256:%s\n' "${{digest_record%% *}}" | cmp -s - "$scratch/pin"; then
 "##);
     for matches in [true, false] {
         match next(matches, false, false) {
-            Next::Prepare => println!("    \"$executable\" prepare-template\nelse"),
+            Next::Prepare => println!(r##"    template_repository=$(jq -er '.template_branch_binding.template_repository' .chrono-harness/ci/github.json)
+    "$executable" prepare-template --template-repository "$template_repository"
+else"##),
             Next::RejectChecksum => print!(r##"    echo 'template setup executable checksum differs from the mise pin' >&2
     exit 2
 "##),

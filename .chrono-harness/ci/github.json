@@ -1,5 +1,9 @@
 {
   "schema": "chrono-github-units/v2",
+  "template_branch_binding": {
+    "answers": ".chrono-harness/template-answers.yml",
+    "template_repository": "chrono-harness/chrono-harness-template"
+  },
   "standalone_profile": ".chrono-harness/ci/check.json",
   "collection": {
     "schema": "chrono-github-ci/v4",
@@ -8,13 +12,15 @@
     "runs_on": "ubuntu-24.04",
     "push_branches": [
       "dev",
-      "main"
+      "main",
+      ":default"
     ],
     "pull_request_branches": [
       "dev",
-      "main"
+      "main",
+      ":default"
     ],
-    "branch_creation_base_ref": "refs/heads/main",
+    "branch_creation_base_ref": ":default",
     "timeout_minutes": 45,
     "bootstrap": [
       "sh",
