@@ -225,7 +225,7 @@ chrono-host-bootstrap chrono-harness/chrono-harness-host-bootstrap stable
 chrono-host-release chrono-harness/chrono-harness-host-release stable
 chrono-inputs chrono-harness/chrono-harness-inputs v0.1.11
 chrono-instructions chrono-harness/chrono-harness-instructions stable
-chrono-judge-ci chrono-harness/chrono-harness-judge-ci v0.1.20
+chrono-judge-ci chrono-harness/chrono-harness-judge-ci v0.1.21
 chrono-judge-cost chrono-harness/chrono-harness-judge-cost v0.1.8
 chrono-judge-filemap chrono-harness/chrono-harness-judge-filemap v0.1.15
 chrono-judge-mixed chrono-harness/chrono-harness-judge-mixed v0.1.11
