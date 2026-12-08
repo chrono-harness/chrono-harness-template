@@ -105,6 +105,19 @@
         "https://github.com/chrono-harness/chrono-harness-template/issues/178",
         "https://github.com/chrono-harness/chrono-harness-template/actions/runs/47900906534"
       ]
+    },
+    {
+      "requirement": "template/default-file-registration",
+      "tag": "v0.1.19",
+      "change": "fixed",
+      "state": "ready",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/186",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/187",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/188",
+        "https://github.com/chrono-harness/chrono-harness-green-trunk-186-acceptance/pull/3",
+        "https://github.com/chrono-harness/chrono-harness-green-trunk-186-acceptance/actions/runs/48186179717"
+      ]
     }
   ]
 }
