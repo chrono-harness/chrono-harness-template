@@ -37,7 +37,8 @@ else
     digest_record=$(shasum -a 256 < "$executable")
 fi
 if printf 'sha256:%s\n' "${digest_record%% *}" | cmp -s - "$scratch/pin"; then
-    "$executable" prepare-template
+    template_repository=$(jq -er '.template_branch_binding.template_repository' .chrono-harness/ci/github.json)
+    "$executable" prepare-template --template-repository "$template_repository"
 else
     echo 'template setup executable checksum differs from the mise pin' >&2
     exit 2

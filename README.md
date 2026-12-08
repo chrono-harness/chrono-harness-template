@@ -13,7 +13,7 @@ Setup reads the GitHub repository and default branch from `origin`. Run `mise cu
 
 The template's `main` branch installs stable components and its `dev` branch installs previews. Setup verifies the SHA-256 for your platform. You can also save a different channel or an exact version per tool. [Version selection](.chrono-harness/TEMPLATE.md#tool-versions) · [Component release roadmap](https://github.com/chrono-harness/chrono-harness-main/issues/15)
 
-A host can use a default branch such as `trunk`. The required `check` follows the default branch from the GitHub event and also covers `dev` and `main`. Pull requests check their merge commit. Landed pushes check the event's before and after commits.
+A host can use a default branch such as `trunk`. The initial push reads the default branch from the GitHub event. Local setup generates case-sensitive branch filters for that branch, `dev` and `main`. Commit the generated workflow with the host answers. Rerun setup after renaming the default branch. Pull requests check their merge commit. Landed pushes check the event's before and after commits.
 
 When adding your first source file, register its path, owner and affected checks in [FILEMAP.json](.chrono-harness/FILEMAP.json). Follow the example of `.chrono-harness/verification/template_setup.rs` in the [file registration guide](.chrono-harness/TEMPLATE.md#project-files).
 
