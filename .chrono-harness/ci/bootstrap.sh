@@ -17,7 +17,9 @@ fi
 
 if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
     mise trust
-    exec mise run harness-setup
+    # CI checks the event's committed tree. Contributor setup also rewrites its host answers.
+    sh .chrono-harness/install-tools.sh
+    set -- --installed
 fi
 
 bin=.chrono-harness/bin
