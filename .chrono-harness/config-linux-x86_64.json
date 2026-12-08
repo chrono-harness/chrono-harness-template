@@ -20,6 +20,7 @@
       "check"
     ],
     "profile": ".chrono-harness/config.json",
+    "initial_profile": ".chrono-harness/ci/check.json",
     "inputs": {
       "local": {
         "operation": "prepare.check.local",
