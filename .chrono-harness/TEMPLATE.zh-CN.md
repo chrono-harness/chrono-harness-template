@@ -69,12 +69,14 @@ jq -n --arg base "$(git rev-parse HEAD^1)" --arg candidate "$(git rev-parse HEAD
 
 ## Rust 项目使用 Verus
 
-在 `projects.json` 登记 `language: rust` 的生产项目或独立脚本后，默认文件检查要求该单元至少有一项生产源码证明。其他语言的单元继续使用各自的测试计划。登记检查在 Python 3 环境读取所选的 projects 与 FILEMAP；Verus 由已有工具配方提供。
+绿色模板启用 Copier 的 `rust_contracts` 选项。项目或源码登记发生变化时，正常检查用已安装的登记判官执行 `rust-contracts .chrono-harness/config.json`，核对全部已登记的生产单元，包含混合语言项目和脚本使用的 Rust 源码。运行 `mise exec -- chrono-judge-registration filemap .chrono-harness/FILEMAP.json` 可查看合并分片后的文件登记。
 
-1. 从 SPEC 选一条可观察的业务规则，先写输入、结果与边界条件。在生产入口实际调用的 Rust 函数上写 `requires` / `ensures`。普通 Cargo 项目可以用 `#[cfg_attr(verus_keep_ghost, verus_spec(...))]` 给同一函数添加契约，把 `vstd::prelude::*` 限定在 Verus 编译时导入。在 Cargo 的 `unexpected_cfgs.check-cfg` 登记该 cfg。
-2. 在生产单元的 `actions` 增加 `tool: verus` 的操作。参照现有 `verify.setup-source` 复制配套参数与版本合同，换成本项目的真实证明根、独立输出和 dep-info 路径。在该单元的测试 `execution_plans` 中安排创建输出目录和证明操作。
-3. 在 FILEMAP 为实际生产源码登记 `surface: product`、`verification.role: program` 和对应的 `roots`（证明根路径、操作 ID）。将源码的 `owner` 设为生产单元，或用 `runtime-input` 连接该项目。用 `test-execution` 连到该单元的测试。修改同一个文件即可触发生产测试和证明。
-4. 提交候选后运行 `mise exec -- chrono-harness check`。检查原始 Verus 结果和源码绑定，临时破坏一个边界条件确认契约能发现错误，再恢复正确实现。PR 写明证明覆盖的函数、契约和外部输入。网络、数据库与实际调用路径继续用相应的行为测试验收。
+1. 从产品规范中选定可观察结果和边界条件。在实际判断的生产函数上用 `verus! { ... }` 或 `#[cfg_attr(verus_keep_ghost, verus_spec(...))]` 写后置条件。函数只负责外部 I/O 或协议转换时，在声明紧邻的上一行写 `// verus-boundary <sha256> <理由>`，说明实际边界。诊断提供函数的 token 摘要。摘要变化时重新核对该函数的行为。
+2. 在所属单元中登记 Verus 操作，使用 `--no-cheating`、`--no-external-by-default`、完整证明根和编译输出合同。在 FILEMAP 为生产源码登记 `product` 表面、所属单元或 runtime-input 边，以及相应的 `verification.roots`。让所属测试计划调度每个根。
+3. 在该单元新增操作，工具为 `chrono-judge-registration`，参数为 `["rust-contracts", ".chrono-harness/config.json", "UNIT"]`，其中 `UNIT` 填写项目或脚本 ID。将操作纳入所属测试计划，并从每个生产源码登记 test-execution 边到该计划。新增登记分片时，把分片连到模板的 `test:rust-proof-policy-tests` 计划，使登记变化时核对全仓。
+4. 提交候选后运行 `mise exec -- chrono-harness check`。漏写契约会报告文件、行号、函数，漏调度证明会报告单元和证明操作。查看 Verus 原始结果及编译器的源码绑定，并用行为测试验收真实 I/O 边界。
+
+模板维护者在专用双平台验收作业中，对固定的模板提交验证 setup 生成器及安装使用的 shell 和 mise 投影。[模板维护验证](verification/README.md)
 
 ## 依赖更新
 

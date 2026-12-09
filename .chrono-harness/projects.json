@@ -3,50 +3,44 @@
   "status": "active",
   "owners": [
     "host",
-    "rust-proof-policy",
+    "host-registrations",
     "rust-proof-policy-tests"
   ],
-  "projects": [],
-  "scripts": [
+  "projects": [
     {
-      "id": "rust-proof-policy",
-      "language": "python",
-      "path": ".chrono-harness/verification/rust_projects.py",
-      "test_script": "rust-proof-policy-tests",
+      "id": "host-registrations",
+      "kind": "production",
+      "language": "json",
+      "manifest": ".chrono-harness/projects.json",
+      "test_project": "rust-proof-policy-tests",
       "actions": {
-        "validate": {
-          "operation": "validate.rust-proofs",
-          "tool": "python3",
+        "filemap": {
+          "operation": "inspect.host-filemap",
+          "tool": "chrono-judge-registration",
           "argv": [
-            "-E",
-            "-S",
-            "-B",
-            "-X",
-            "pycache_prefix=/dev/null",
-            ".chrono-harness/verification/rust_projects.py"
+            "filemap",
+            ".chrono-harness/FILEMAP.json"
           ]
         }
       }
     },
     {
       "id": "rust-proof-policy-tests",
-      "language": "python",
-      "path": ".chrono-harness/verification/test_rust_projects.py",
-      "tests_for": "rust-proof-policy",
+      "kind": "test",
+      "language": "json",
+      "manifest": ".chrono-harness/FILEMAP.json",
+      "tests_for": "host-registrations",
       "actions": {
         "execute": {
-          "operation": "test.rust-proof-policy",
-          "tool": "python3",
+          "operation": "validate.rust-proofs",
+          "tool": "chrono-judge-registration",
           "argv": [
-            "-E",
-            "-S",
-            "-B",
-            "-X",
-            "pycache_prefix=/dev/null",
-            ".chrono-harness/verification/test_rust_projects.py"
+            "rust-contracts",
+            ".chrono-harness/config.json"
           ]
         }
       }
     }
-  ]
+  ],
+  "scripts": []
 }

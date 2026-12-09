@@ -42,6 +42,7 @@ features:
 - test-git
 - worktree
 - verus
+rust_contracts: true
 generate_check: false
 github_templates: true
 language: en
