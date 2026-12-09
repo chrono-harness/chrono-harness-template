@@ -220,7 +220,7 @@ chrono-cache chrono-harness/chrono-harness-cache stable
 chrono-ci chrono-harness/chrono-harness-ci v0.1.23
 chrono-diagnostics chrono-harness/chrono-harness-diagnostics stable
 chrono-distribution chrono-harness/chrono-harness-distribution stable
-chrono-harness chrono-harness/chrono-harness-runner v0.1.34
+chrono-harness chrono-harness/chrono-harness-runner v0.1.41
 chrono-host-bootstrap chrono-harness/chrono-harness-host-bootstrap stable
 chrono-host-release chrono-harness/chrono-harness-host-release stable
 chrono-inputs chrono-harness/chrono-harness-inputs v0.1.11
