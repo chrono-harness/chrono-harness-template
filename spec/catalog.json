@@ -37,14 +37,15 @@
     {
       "id": "template/default-rust-proofs",
       "title": "为 Rust 业务登记生产证明",
-      "behavior": "维护者和 AI agent 登记 Rust 生产单元时，模板默认要求把实际业务的 Verus 证明加入受影响的检查。",
+      "behavior": "绿色模板默认启用已发布登记判官的逐函数契约检查。业务源码在所属单元的测试计划运行严格 Verus，项目和分片登记变化触发完整生产单元盘点。",
       "acceptance": [
-        "缺少可由该生产单元源码触发的证明操作时，检查报出单元 ID。",
-        "有证明的 Rust 单元在变更时执行已登记的 Verus 操作；其他语言沿用自己的验证计划。",
-        "根指南提供从业务契约、源码登记到检查结果的开发步骤。"
+        "同一证明根中新加无契约的 Rust 生产函数时，检查报告文件、行号和函数；合法的外部边界注释只适用于其摘要匹配的函数。",
+        "丢失证明根、严格参数、调度、源码测试边或单元归属时，正常检查失败；其他语言沿用自己的计划。",
+        "根指南说明如何启用检查、注册项目及分片和复核编译器证据，模板提供者的首次设置投影仍由专用验收仓负责。"
       ],
       "evidence": [
-        "https://github.com/chrono-harness/chrono-harness-template/issues/152"
+        "https://github.com/chrono-harness/chrono-harness-template/issues/152",
+        "https://github.com/chrono-harness/chrono-harness-template/issues/189"
       ]
     },
     {
@@ -117,6 +118,17 @@
         "https://github.com/chrono-harness/chrono-harness-template/pull/188",
         "https://github.com/chrono-harness/chrono-harness-green-trunk-186-acceptance/pull/3",
         "https://github.com/chrono-harness/chrono-harness-green-trunk-186-acceptance/actions/runs/48186179717"
+      ]
+    },
+    {
+      "requirement": "template/default-rust-proofs",
+      "tag": "v0.1.20",
+      "change": "changed",
+      "state": "planned",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/189",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/190",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/191"
       ]
     }
   ]
