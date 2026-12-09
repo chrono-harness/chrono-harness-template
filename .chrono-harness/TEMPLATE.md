@@ -50,7 +50,7 @@ If your project uses the runner to retain local reports, run the same Copier upd
 [config.json](config.json) selects [FILEMAP.json](FILEMAP.json) in `registries.filemap`. Paths are relative to the repository root. Commit registrations alongside their files.
 
 1. Add the path, owner, surface, cost and edges to `files`. Use `unmeasured` for unknown costs. A `test-execution` edge points to the test that covers the file.
-2. Register the test's command, implementation language, owner and target project or script in [projects.json](projects.json). Put the operation IDs in the FILEMAP execution plan. For example, `test:setup-proof` verifies the setup source and compares its generated files byte for byte.
+2. Register the test's command, implementation language, owner and target project or script in [projects.json](projects.json). Put the operation IDs in the FILEMAP execution plan. For example, `test:rust-proof-policy-tests` runs the installed registration judge on the effective project and FILEMAP declarations.
 3. For proved programs, list the proof root and its operation in `verification.roots`. Use the README registration as an example for documentation.
 
 Run `mise exec -- chrono-harness check` from the repository root. GitHub checks the PR merge commit or the push event's before and after commits. Check reports name missing file registrations.
@@ -74,12 +74,14 @@ Read the `tests` list and resolve each `level: error` in `findings`. The [verifi
 
 ## Verify a Rust project with Verus
 
-The default check requires at least one proof of production code for each production project or script registered as Rust. Other languages use their registered test plans. Python 3 reads the selected project and FILEMAP declarations. The recipe supplies Verus.
+The template enables the Copier option `rust_contracts`. On changes to the project and source registries, the normal check calls the installed registration judge with `rust-contracts .chrono-harness/config.json` to check all registered production units. This includes Rust files used by mixed-language projects and scripts. You can inspect the effective file registry with `mise exec -- chrono-judge-registration filemap .chrono-harness/FILEMAP.json`.
 
-1. Select an observable requirement and its boundary conditions. Add `requires` and `ensures` to the Rust function actually used by production. A Cargo project can use `#[cfg_attr(verus_keep_ghost, verus_spec(...))]`, import `vstd::prelude::*` only for Verus and register that cfg with Cargo's `unexpected_cfgs.check-cfg`.
-2. Add a `tool: verus` action to the production unit. Use `verify.setup-source` for the version and argument conventions. Supply the project's proof root, output and dep-info path. Schedule output directory creation and verification in the unit's test execution plan.
-3. In FILEMAP, register the production source with `surface: product`, `verification.role: program` and the actual proof roots and operation IDs. Set the production owner or add a `runtime-input` edge to the project. Connect the unit's test with `test-execution`.
-4. Commit the candidate and run `mise exec -- chrono-harness check`. Read the Verus result, confirm the source binding and exercise a failing boundary before restoring it. Record the functions, contracts and external inputs covered in the PR. Use behavior checks for network, database and caller interactions.
+1. Choose a result and boundary behavior in your product specification. Write those postconditions on the production function that makes the decision, in a `verus! { ... }` block or with `#[cfg_attr(verus_keep_ghost, verus_spec(...))]`. For a function that only performs external I/O or translates a protocol, document the concrete boundary directly above its declaration with `// verus-boundary <sha256> <reason>`. The diagnostic gives the token digest. Check the function's behavior again if the digest changes.
+2. Declare a Verus action on the owning unit with `--no-cheating`, `--no-external-by-default`, the whole proof root and the compiler output contract. In FILEMAP give its production sources the `product` surface, the owning unit or runtime-input edge, and the corresponding `verification.roots`. Schedule every root in the unit's test plan.
+3. Add an action on that unit with tool `chrono-judge-registration` and argv `["rust-contracts", ".chrono-harness/config.json", "UNIT"]`, substituting its real ID. Schedule this action in the owning test plan and connect each production source to the plan with a test-execution edge. Connect new registry fragments to the template's existing `test:rust-proof-policy-tests` plan so registry changes check the whole host.
+4. Commit your candidate and run `mise exec -- chrono-harness check`. A missing contract reports the file, line and function. A missing proof operation names the unit and root. Read the Verus output and compiler source binding to verify the postcondition. Exercise real I/O behavior at its boundary.
+
+The template maintainers verify the setup generator and its installed shell and mise projections on a fixed template revision in the dedicated two-platform acceptance job. [Template maintenance verification](verification/README.md)
 
 <a id="dependency-updates"></a>
 

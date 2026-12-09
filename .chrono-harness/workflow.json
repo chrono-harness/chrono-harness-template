@@ -51,6 +51,18 @@
       "id": "setup-proof",
       "replacement": null,
       "reason": "Template implementation verification is owned by the dedicated green-template acceptance repository. See chrono-harness/chrono-harness-template#178."
+    },
+    {
+      "kind": "script",
+      "id": "rust-proof-policy",
+      "replacement": null,
+      "reason": "The Python script was retired. project:host-registrations calls the released registration judge. The judge repository validates the Rust checker."
+    },
+    {
+      "kind": "script",
+      "id": "rust-proof-policy-tests",
+      "replacement": null,
+      "reason": "The Python script was retired. project:rust-proof-policy-tests calls the released registration judge. The judge repository validates the Rust checker."
     }
   ],
   "migrations": [],
