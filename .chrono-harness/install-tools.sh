@@ -218,7 +218,7 @@ chrono-cache chrono-harness/chrono-harness-cache preview
 chrono-ci chrono-harness/chrono-harness-ci v0.1.23-alpha.1
 chrono-diagnostics chrono-harness/chrono-harness-diagnostics preview
 chrono-distribution chrono-harness/chrono-harness-distribution preview
-chrono-harness chrono-harness/chrono-harness-runner v0.1.34-alpha.2
+chrono-harness chrono-harness/chrono-harness-runner v0.1.41
 chrono-host-bootstrap chrono-harness/chrono-harness-host-bootstrap preview
 chrono-host-release chrono-harness/chrono-harness-host-release preview
 chrono-inputs chrono-harness/chrono-harness-inputs v0.1.11-alpha.5
