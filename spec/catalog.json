@@ -119,6 +119,17 @@
         "https://github.com/chrono-harness/chrono-harness-green-trunk-186-acceptance/pull/3",
         "https://github.com/chrono-harness/chrono-harness-green-trunk-186-acceptance/actions/runs/48186179717"
       ]
+    },
+    {
+      "requirement": "template/default-rust-proofs",
+      "tag": "v0.1.20",
+      "change": "changed",
+      "state": "planned",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/189",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/190",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/191"
+      ]
     }
   ]
 }
