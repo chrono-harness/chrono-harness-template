@@ -55,14 +55,14 @@
     {
       "kind": "script",
       "id": "rust-proof-policy",
-      "replacement": "project:host-registrations",
-      "reason": "The installed registration judge checks the host registry and production contracts. Its release owns the syntax and binding tests."
+      "replacement": null,
+      "reason": "The Python script was retired. project:host-registrations calls the released registration judge. The judge repository validates the Rust checker."
     },
     {
       "kind": "script",
       "id": "rust-proof-policy-tests",
-      "replacement": "project:rust-proof-policy-tests",
-      "reason": "The installed registration judge checks the host registry and production contracts. Its release owns the syntax and binding tests."
+      "replacement": null,
+      "reason": "The Python script was retired. project:rust-proof-policy-tests calls the released registration judge. The judge repository validates the Rust checker."
     }
   ],
   "migrations": [],
