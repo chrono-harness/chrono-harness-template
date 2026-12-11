@@ -1,11 +1,6 @@
 #!/bin/sh
 set -eu
 
-if [ "${1:-}" = --ci-tools ] && [ "$#" -eq 1 ]; then
-    echo "Missing the registered CI tool list." >&2
-    exit 2
-fi
-
 # The generated workflow runs on ubuntu-24.04. Local setup already provides mise.
 if ! command -v mise >/dev/null 2>&1; then
     : "${RUNNER_TEMP:?install mise to use the checks locally}"
@@ -22,26 +17,6 @@ fi
 
 bin=.chrono-harness/bin
 mkdir -p "$bin"
-link_program() {
-    program=$bin/$1
-    if [ -e "$program" ] && [ ! -L "$program" ]; then
-        echo "A file already occupies the registered tool path: $program" >&2
-        exit 1
-    fi
-    installed=$(mise which "$1")
-    ln -sfn "$installed" "$program"
-}
-
-# Install only this job's declared, checksum-pinned assets.
-if [ "${1:-}" = --ci-tools ]; then
-    shift
-    mise trust
-    mise install "$@"
-    for tool do link_program "${tool#http:}"; done
-    printf '%s\n' "$PWD/$bin" >> "${GITHUB_PATH:?missing Actions path file}"
-    exit 0
-fi
-
 # Only the executables declared as host-local entry points need links.
 case "$(uname -s)-$(uname -m)" in
     Linux-x86_64) platform=linux-x86_64 ;;
@@ -50,6 +25,22 @@ case "$(uname -s)-$(uname -m)" in
 esac
 config=$(jq -er --arg platform "$platform" '.platforms[$platform]' .chrono-harness/config.json)
 programs=$(jq -er '.tools[].program | select(startswith(".chrono-harness/bin/"))' "$config")
+# Both native unit checks and zero-unit detection capture registered executable inputs.
+hosted=false
+if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
+    hosted=true
+    while IFS= read -r program; do
+        name=${program#"$bin"/}
+        case "$name" in */*|""|.|..) echo "Invalid registered tool path: $program" >&2; exit 1 ;; esac
+        set -- "$@" "http:$name"
+    done <<EOF
+$programs
+EOF
+    [ "$#" -gt 0 ] || { echo 'Missing registered CI tools.' >&2; exit 2; }
+    mise trust
+    mise install "$@"
+fi
+
 ci_selected=false
 runner_selected=false
 while IFS= read -r program; do
@@ -59,7 +50,12 @@ while IFS= read -r program; do
         selected=$(mise ls --current --json "http:$name")
         if [ "$(printf '%s\n' "$selected" | jq -er 'length')" = 0 ]; then continue; fi
     fi
-    link_program "$name"
+    installed=$(mise which "$name")
+    if [ -e "$program" ] && [ ! -L "$program" ]; then
+        echo "A file already occupies the registered tool path: $program" >&2
+        exit 1
+    fi
+    ln -sfn "$installed" "$program"
     case "$name" in
         chrono-ci) ci_selected=true ;;
         chrono-harness) runner_selected=true ;;
@@ -68,7 +64,11 @@ done <<EOF
 $programs
 EOF
 if [ -n "${GITHUB_PATH:-}" ]; then
-    mise bin-paths >> "$GITHUB_PATH"
+    if "$hosted"; then
+        printf '%s\n' "$PWD/$bin" >> "$GITHUB_PATH"
+    else
+        mise bin-paths >> "$GITHUB_PATH"
+    fi
 fi
 
 # Local template setup has now bound the host answers and linked the selected generator and runner.
