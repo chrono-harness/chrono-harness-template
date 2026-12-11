@@ -1,3 +1,7 @@
+#[allow(dead_code)]
+#[path = "link-observer/src/policy.rs"]
+mod link_observation_policy;
+
 use vstd::prelude::*;
 
 verus! {
