@@ -30,6 +30,11 @@
         "从模板创建默认分支为 trunk 的宿主时，发往 trunk 的 PR 及落地推送自动运行 check；默认分支的首次盘点和其他登记分支的创建基线取自宿主事件。",
         "修改首次设置的源码会运行对应证明。新增文件漏登时，检查指出具体路径。"
       ],
+      "requires": [
+        "ci/github-event-inputs",
+        "judge-filemap/select-dependent-tests",
+        "judge-registration/unregistered-path"
+      ],
       "evidence": [
         "https://github.com/chrono-harness/chrono-harness-template/issues/135"
       ]
@@ -42,6 +47,10 @@
         "同一证明根中新加无契约的 Rust 生产函数时，检查报告文件、行号和函数；合法的外部边界注释只适用于其摘要匹配的函数。",
         "丢失证明根、严格参数、调度、源码测试边或单元归属时，正常检查失败；其他语言沿用自己的计划。",
         "根指南说明如何启用检查、注册项目及分片和复核编译器证据，模板提供者的首次设置投影仍由专用验收仓负责。"
+      ],
+      "requires": [
+        "copier/rust-contracts",
+        "judge-registration/rust-function-contracts"
       ],
       "evidence": [
         "https://github.com/chrono-harness/chrono-harness-template/issues/152",
