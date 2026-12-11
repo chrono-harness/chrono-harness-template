@@ -30,17 +30,6 @@
       }
     },
     {
-      "path": ".chrono-harness/USAGE.md",
-      "owner": "host",
-      "surface": "documentation",
-      "cost": "unmeasured",
-      "edges": [],
-      "verification": {
-        "role": "data",
-        "roots": []
-      }
-    },
-    {
       "path": ".chrono-harness/TEMPLATE.md",
       "owner": "host",
       "surface": "documentation",
@@ -53,6 +42,17 @@
     },
     {
       "path": ".chrono-harness/TEMPLATE.zh-CN.md",
+      "owner": "host",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": ".chrono-harness/USAGE.md",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
@@ -265,7 +265,63 @@
       "edges": []
     },
     {
-      "path": ".chrono-harness/verification/observe_linux_link.py",
+      "path": ".chrono-harness/verification/link-observer/Cargo.lock",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/Cargo.toml",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/src/files.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/src/main.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/src/origin.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/src/policy.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/src/process.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/src/tests.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/src/trace.rs",
       "owner": "host",
       "surface": "test",
       "cost": "unmeasured",
@@ -275,13 +331,6 @@
       "path": ".chrono-harness/verification/template_setup.rs",
       "owner": "host",
       "surface": "judge-policy",
-      "cost": "unmeasured",
-      "edges": []
-    },
-    {
-      "path": ".chrono-harness/verification/test_observe_linux_link.py",
-      "owner": "host",
-      "surface": "test",
       "cost": "unmeasured",
       "edges": []
     },
