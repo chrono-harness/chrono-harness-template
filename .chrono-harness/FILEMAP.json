@@ -398,13 +398,6 @@
       "edges": []
     },
     {
-      "path": ".github/roadmap.cjs",
-      "owner": "host",
-      "surface": "product",
-      "cost": "unmeasured",
-      "edges": []
-    },
-    {
       "path": ".github/workflows/dependabot-auto-merge.yml",
       "owner": "host",
       "surface": "product",
