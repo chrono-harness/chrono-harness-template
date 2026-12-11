@@ -107,7 +107,8 @@
         "http:chrono-judge-registration",
         "http:chrono-judge-filemap",
         "http:chrono-judge-projects",
-        "http:chrono-judge-routes"
+        "http:chrono-judge-routes",
+        "http:chrono-judge-mixed"
       ],
       "sparse_checkout": [
         ".chrono-harness/",
