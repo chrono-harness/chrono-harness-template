@@ -37,6 +37,9 @@
         "report_path": ".chrono-harness/state/rust-proof-policy/check.json"
       }
     },
-    "shared_operations": {}
+    "shared_operations": {},
+    "tools": {
+      "chrono-diagnostics": ".chrono-harness/bin/chrono-diagnostics"
+    }
   }
 }
