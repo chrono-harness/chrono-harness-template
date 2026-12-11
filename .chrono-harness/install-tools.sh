@@ -225,7 +225,7 @@ chrono-inputs chrono-harness/chrono-harness-inputs v0.1.11-alpha.5
 chrono-instructions chrono-harness/chrono-harness-instructions preview
 chrono-judge-ci chrono-harness/chrono-harness-judge-ci v0.1.21-alpha.2
 chrono-judge-cost chrono-harness/chrono-harness-judge-cost v0.1.8-alpha.1
-chrono-judge-filemap chrono-harness/chrono-harness-judge-filemap v0.1.15-alpha.1
+chrono-judge-filemap chrono-harness/chrono-harness-judge-filemap v0.1.18-alpha.1
 chrono-judge-mixed chrono-harness/chrono-harness-judge-mixed v0.1.11-alpha.1
 chrono-judge-projects chrono-harness/chrono-harness-judge-projects v0.1.19-alpha.3
 chrono-judge-registration chrono-harness/chrono-harness-judge-registration v0.1.43
