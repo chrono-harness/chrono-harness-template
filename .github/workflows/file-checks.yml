@@ -51,7 +51,7 @@ jobs:
       - name: Bootstrap registered detector tools
         shell: bash
         run: |
-          'sh' '.chrono-harness/ci/bootstrap.sh'
+          'sh' '.chrono-harness/ci/bootstrap.sh' '--ci-tools' 'http:chrono-ci' 'http:chrono-harness' 'http:chrono-judge-ci' 'http:chrono-inputs' 'http:chrono-judge-registration' 'http:chrono-judge-filemap' 'http:chrono-judge-projects' 'http:chrono-judge-routes'
       - name: Detect required units from fixed Git endpoints
         id: detect
         shell: bash
@@ -88,7 +88,7 @@ jobs:
       - name: Bootstrap registered tools
         shell: bash
         run: |
-          'sh' '.chrono-harness/ci/bootstrap.sh'
+          'sh' '.chrono-harness/ci/bootstrap.sh' '--ci-tools' 'http:chrono-ci' 'http:chrono-harness' 'http:chrono-judge-ci' 'http:chrono-inputs' 'http:chrono-judge-registration' 'http:chrono-judge-filemap' 'http:chrono-judge-projects' 'http:chrono-judge-routes' 'http:chrono-judge-mixed' 'http:chrono-judge-cost' 'http:chrono-judge-workflow'
       - name: Canonical harness check
         shell: bash
         env:
@@ -128,7 +128,7 @@ jobs:
       - name: Bootstrap registered tools
         shell: bash
         run: |
-          'sh' '.chrono-harness/ci/bootstrap.sh'
+          'sh' '.chrono-harness/ci/bootstrap.sh' '--ci-tools' 'http:chrono-ci' 'http:chrono-harness' 'http:chrono-judge-ci' 'http:chrono-inputs' 'http:chrono-judge-registration' 'http:chrono-judge-filemap' 'http:chrono-judge-projects' 'http:chrono-judge-routes' 'http:chrono-judge-mixed' 'http:chrono-judge-cost' 'http:chrono-judge-workflow'
       - name: Canonical harness check
         shell: bash
         env:
@@ -161,7 +161,7 @@ jobs:
       - name: Bootstrap registered tools
         shell: bash
         run: |
-          'sh' '.chrono-harness/ci/bootstrap.sh'
+          'sh' '.chrono-harness/ci/bootstrap.sh' '--ci-tools' 'http:chrono-ci' 'http:chrono-harness' 'http:chrono-judge-ci' 'http:chrono-inputs' 'http:chrono-judge-registration' 'http:chrono-judge-filemap' 'http:chrono-judge-projects' 'http:chrono-judge-routes' 'http:chrono-judge-mixed' 'http:chrono-judge-cost' 'http:chrono-judge-workflow'
       - name: Canonical harness check
         shell: bash
         env:
