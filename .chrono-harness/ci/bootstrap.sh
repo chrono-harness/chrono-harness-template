@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 
+if [ "${1:-}" = --ci-tools ] && [ "$#" -eq 1 ]; then
+    echo "Missing the registered CI tool list." >&2
+    exit 2
+fi
+
 # The generated workflow runs on ubuntu-24.04. Local setup already provides mise.
 if ! command -v mise >/dev/null 2>&1; then
     : "${RUNNER_TEMP:?install mise to use the checks locally}"
