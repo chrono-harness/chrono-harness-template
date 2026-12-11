@@ -24,7 +24,9 @@ case "$(uname -s)-$(uname -m)" in
     *) echo 'Unsupported installation platform.' >&2; exit 1 ;;
 esac
 config=$(jq -er --arg platform "$platform" '.platforms[$platform]' .chrono-harness/config.json)
-programs=$(jq -er '.tools[].program | select(startswith(".chrono-harness/bin/"))' "$config")
+programs=$(jq -r '.tools[].program | select(startswith(".chrono-harness/bin/"))' "$config")
+[ -n "$programs" ] || { echo 'Missing registered host tools.' >&2; exit 2; }
+
 # Both native unit checks and zero-unit detection capture registered executable inputs.
 hosted=false
 if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
@@ -36,7 +38,6 @@ if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
     done <<EOF
 $programs
 EOF
-    [ "$#" -gt 0 ] || { echo 'Missing registered CI tools.' >&2; exit 2; }
     mise trust
     mise install "$@"
 fi
