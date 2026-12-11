@@ -15,13 +15,6 @@ if ! command -v mise >/dev/null 2>&1; then
     printf '%s\n' "$manager_dir" >> "${GITHUB_PATH:?missing Actions path file}"
 fi
 
-if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
-    mise trust
-    # CI checks the event's committed tree. Contributor setup also rewrites its host answers.
-    sh .chrono-harness/install-tools.sh
-    set -- --installed
-fi
-
 bin=.chrono-harness/bin
 mkdir -p "$bin"
 # Only the executables declared as host-local entry points need links.
@@ -31,7 +24,33 @@ case "$(uname -s)-$(uname -m)" in
     *) echo 'Unsupported installation platform.' >&2; exit 1 ;;
 esac
 config=$(jq -er --arg platform "$platform" '.platforms[$platform]' .chrono-harness/config.json)
-programs=$(jq -er '.tools[].program | select(startswith(".chrono-harness/bin/"))' "$config")
+programs=$(jq -r '.tools[].program | select(startswith(".chrono-harness/bin/"))' "$config")
+[ -n "$programs" ] || { echo 'Missing registered host tools.' >&2; exit 2; }
+
+if [ "${GITHUB_ACTIONS:-}" = true ] && [ "${GITHUB_JOB:-}" = standalone ]; then
+    profile=$(jq -er '.standalone_profile' .chrono-harness/ci/github.json)
+    profile_programs=$(jq -r '.policy.tools[]? | select(startswith(".chrono-harness/bin/"))' "$profile")
+    if [ -n "$profile_programs" ]; then
+        programs="$programs
+$profile_programs"
+    fi
+fi
+
+# Both native unit checks and zero-unit detection capture registered executable inputs.
+hosted=false
+if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
+    hosted=true
+    while IFS= read -r program; do
+        name=${program#"$bin"/}
+        case "$name" in */*|""|.|..) echo "Invalid registered tool path: $program" >&2; exit 1 ;; esac
+        set -- "$@" "http:$name"
+    done <<EOF
+$programs
+EOF
+    mise trust
+    mise install "$@"
+fi
+
 ci_selected=false
 runner_selected=false
 while IFS= read -r program; do
@@ -55,7 +74,11 @@ done <<EOF
 $programs
 EOF
 if [ -n "${GITHUB_PATH:-}" ]; then
-    mise bin-paths >> "$GITHUB_PATH"
+    if "$hosted"; then
+        printf '%s\n' "$PWD/$bin" >> "$GITHUB_PATH"
+    else
+        mise bin-paths >> "$GITHUB_PATH"
+    fi
 fi
 
 # Local template setup has now bound the host answers and linked the selected generator and runner.
