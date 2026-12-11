@@ -24,7 +24,19 @@
     "timeout_minutes": 45,
     "bootstrap": [
       "sh",
-      ".chrono-harness/ci/bootstrap.sh"
+      ".chrono-harness/ci/bootstrap.sh",
+      "--ci-tools",
+      "http:chrono-ci",
+      "http:chrono-harness",
+      "http:chrono-judge-ci",
+      "http:chrono-inputs",
+      "http:chrono-judge-registration",
+      "http:chrono-judge-filemap",
+      "http:chrono-judge-projects",
+      "http:chrono-judge-routes",
+      "http:chrono-judge-mixed",
+      "http:chrono-judge-cost",
+      "http:chrono-judge-workflow"
     ],
     "runner": ".chrono-harness/bin/chrono-harness",
     "generator": ".chrono-harness/bin/chrono-ci",
@@ -43,7 +55,19 @@
       "timeout_minutes": 45,
       "bootstrap": [
         "sh",
-        ".chrono-harness/ci/bootstrap.sh"
+        ".chrono-harness/ci/bootstrap.sh",
+        "--ci-tools",
+        "http:chrono-ci",
+        "http:chrono-harness",
+        "http:chrono-judge-ci",
+        "http:chrono-inputs",
+        "http:chrono-judge-registration",
+        "http:chrono-judge-filemap",
+        "http:chrono-judge-projects",
+        "http:chrono-judge-routes",
+        "http:chrono-judge-mixed",
+        "http:chrono-judge-cost",
+        "http:chrono-judge-workflow"
       ],
       "context_path": ".chrono-harness/state/rust-proof-policy/event.json",
       "artifact_directory": ".chrono-harness/state/rust-proof-policy/"
@@ -74,7 +98,17 @@
       "timeout_minutes": 45,
       "bootstrap": [
         "sh",
-        ".chrono-harness/ci/bootstrap.sh"
+        ".chrono-harness/ci/bootstrap.sh",
+        "--ci-tools",
+        "http:chrono-ci",
+        "http:chrono-harness",
+        "http:chrono-judge-ci",
+        "http:chrono-inputs",
+        "http:chrono-judge-registration",
+        "http:chrono-judge-filemap",
+        "http:chrono-judge-projects",
+        "http:chrono-judge-routes",
+        "http:chrono-judge-mixed"
       ],
       "sparse_checkout": [
         ".chrono-harness/",

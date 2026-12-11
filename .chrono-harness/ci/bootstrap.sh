@@ -15,15 +15,28 @@ if ! command -v mise >/dev/null 2>&1; then
     printf '%s\n' "$manager_dir" >> "${GITHUB_PATH:?missing Actions path file}"
 fi
 
-if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
-    mise trust
-    # CI checks the event's committed tree. Contributor setup also rewrites its host answers.
-    sh .chrono-harness/install-tools.sh
-    set -- --installed
-fi
-
 bin=.chrono-harness/bin
 mkdir -p "$bin"
+link_program() {
+    program=$bin/$1
+    if [ -e "$program" ] && [ ! -L "$program" ]; then
+        echo "A file already occupies the registered tool path: $program" >&2
+        exit 1
+    fi
+    installed=$(mise which "$1")
+    ln -sfn "$installed" "$program"
+}
+
+# Install only this job's declared, checksum-pinned assets.
+if [ "${1:-}" = --ci-tools ]; then
+    shift
+    mise trust
+    mise install "$@"
+    for tool do link_program "${tool#http:}"; done
+    printf '%s\n' "$PWD/$bin" >> "${GITHUB_PATH:?missing Actions path file}"
+    exit 0
+fi
+
 # Only the executables declared as host-local entry points need links.
 case "$(uname -s)-$(uname -m)" in
     Linux-x86_64) platform=linux-x86_64 ;;
@@ -41,12 +54,7 @@ while IFS= read -r program; do
         selected=$(mise ls --current --json "http:$name")
         if [ "$(printf '%s\n' "$selected" | jq -er 'length')" = 0 ]; then continue; fi
     fi
-    installed=$(mise which "$name")
-    if [ -e "$program" ] && [ ! -L "$program" ]; then
-        echo "A file already occupies the registered tool path: $program" >&2
-        exit 1
-    fi
-    ln -sfn "$installed" "$program"
+    link_program "$name"
     case "$name" in
         chrono-ci) ci_selected=true ;;
         chrono-harness) runner_selected=true ;;
