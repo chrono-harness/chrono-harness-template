@@ -36,7 +36,9 @@
       "http:chrono-judge-routes",
       "http:chrono-judge-mixed",
       "http:chrono-judge-cost",
-      "http:chrono-judge-workflow"
+      "http:chrono-judge-workflow",
+      "http:chrono-worktree",
+      "http:verus"
     ],
     "runner": ".chrono-harness/bin/chrono-harness",
     "generator": ".chrono-harness/bin/chrono-ci",
@@ -67,7 +69,9 @@
         "http:chrono-judge-routes",
         "http:chrono-judge-mixed",
         "http:chrono-judge-cost",
-        "http:chrono-judge-workflow"
+        "http:chrono-judge-workflow",
+        "http:chrono-worktree",
+        "http:verus"
       ],
       "context_path": ".chrono-harness/state/rust-proof-policy/event.json",
       "artifact_directory": ".chrono-harness/state/rust-proof-policy/"
