@@ -112,7 +112,7 @@ jobs:
           retention-days: 1
           include-hidden-files: true
   aggregate:
-    name: "check"
+    name: "check / ${{ github.event_name }}"
     needs: ["detect","unit_rust-proof-policy"]
     if: ${{ always() && needs.detect.result != 'skipped' }}
     runs-on: "ubuntu-24.04"
