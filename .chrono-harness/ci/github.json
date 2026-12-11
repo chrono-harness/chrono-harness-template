@@ -68,6 +68,7 @@
   },
   "job_gating": {
     "schema": "chrono-job-gating/v1",
+    "aggregate_name_by_event": true,
     "detector": {
       "runs_on": "ubuntu-24.04",
       "timeout_minutes": 45,
