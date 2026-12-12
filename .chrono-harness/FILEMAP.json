@@ -156,7 +156,52 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:.config/mise/conf.d/chrono-harness.toml"
+        },
+        {
+          "kind": "runtime-input",
+          "to": "file:.config/mise/conf.d/template-bootstrap.toml"
+        }
+      ]
+    },
+    {
+      "path": ".chrono-harness/installer/request.json",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/install-tools.sh"
+        }
+      ]
+    },
+    {
+      "path": ".chrono-harness/installer/darwin/chrono-distribution",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/install-tools.sh"
+        }
+      ]
+    },
+    {
+      "path": ".chrono-harness/installer/linux/chrono-distribution",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/install-tools.sh"
+        }
+      ]
     },
     {
       "path": ".chrono-harness/judges-linux-x86_64.json",
