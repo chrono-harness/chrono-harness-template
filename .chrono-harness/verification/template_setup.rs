@@ -1,4 +1,8 @@
-#[cfg(template_host)]
+mod ci_bootstrap;
+#[cfg(template_ci_bootstrap)]
+#[verifier::external]
+mod ci_bootstrap_io;
+#[cfg(any(template_host, template_ci_bootstrap))]
 #[verifier::external]
 mod host_io;
 #[allow(dead_code)]
@@ -287,7 +291,11 @@ fn compare_projections(stage: &std::path::Path) {
 #[verifier::external]
 fn main() { std::process::exit(host_io::check()); }
 
-#[cfg(not(template_host))]
+#[cfg(template_ci_bootstrap)]
+#[verifier::external]
+fn main() { std::process::exit(ci_bootstrap_io::check()); }
+
+#[cfg(not(any(template_host, template_ci_bootstrap)))]
 #[verifier::external]
 fn main() {
     boundary_expectations();
