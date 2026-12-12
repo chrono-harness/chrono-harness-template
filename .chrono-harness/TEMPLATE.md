@@ -2,7 +2,7 @@
 
 [简体中文](TEMPLATE.zh-CN.md)
 
-Run `mise trust` and `mise run harness-setup` at the repository root. New repositories created from `main` install stable tools. The template's `dev` branch uses previews. Setup resolves the newest public release in the configured channel and verifies its SHA-256 for your platform. Rust and Verus use the paired versions in the recipe. See `.chrono-harness/state/tool-selection/versions.toml` for the installed versions and digests. If a GitHub page cannot be read, setup reports the error and preserves the last successful selection.
+Run `mise trust` and `mise run harness-setup` at the repository root. New repositories created from `main` install the exact stable releases recorded in `.chrono-harness/installer/request.json`. The template's `dev` branch uses previews. If you select a channel such as `stable`, setup resolves its newest public release. Setup verifies the SHA-256 of each download for your platform. Rust and Verus use the paired versions in the recipe. See `.chrono-harness/state/tool-selection/versions.toml` for the installed versions and digests. If a GitHub page cannot be read, setup reports the error and preserves the last successful selection.
 
 The first setup uses Git, mise and system commands. It identifies the GitHub repository and default branch from origin, verifies `chrono-host-bootstrap` and runs `prepare-template`. If that tool is disabled, setup installs a verified temporary copy from the recipe and removes it afterwards.
 
