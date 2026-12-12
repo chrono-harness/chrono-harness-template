@@ -65,7 +65,7 @@
     {
       "path": ".chrono-harness/check-template-host.sh",
       "owner": "host",
-      "surface": "product",
+      "surface": "test",
       "cost": "unmeasured",
       "edges": []
     },
@@ -399,6 +399,27 @@
     },
     {
       "path": ".chrono-harness/verification/link-observer/src/trace.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/host_io.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/host/darwin/template-host",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/host/linux/template-host",
       "owner": "host",
       "surface": "test",
       "cost": "unmeasured",
