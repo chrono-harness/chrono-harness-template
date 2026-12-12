@@ -30,14 +30,22 @@ fn write_json(path: &Path, value: &impl Serialize) -> Result<()> {
 
 #[derive(Serialize)]
 struct Observer {
-    version: &'static str,
+    version: String,
     executable: Identity,
 }
+#[derive(Serialize)]
+#[serde(rename_all = "lowercase")]
+enum Reporter {
+    Observer(Observer),
+    Python(Observer),
+}
+
 #[derive(Serialize)]
 struct Observation<'a> {
     commit: &'a str,
     runner_image: Option<String>,
-    observer: Observer,
+    #[serde(flatten)]
+    reporter: Reporter,
     toolchain: &'a str,
     target: &'a str,
     verus: Identity,
@@ -67,6 +75,7 @@ fn observe(
     commit: &str,
     config_path: &Path,
     find_verus: impl FnOnce() -> Result<PathBuf>,
+    python: Option<(&str, &OsStr)>,
 ) -> Result<()> {
     let output = cmd.output;
     if let Some(parent) = output.parent() {
@@ -193,9 +202,15 @@ fn observe(
         &Observation {
             commit,
             runner_image: env::var("ImageVersion").ok(),
-            observer: Observer {
-                version: env!("CARGO_PKG_VERSION"),
-                executable: identity(env::current_exe()?.as_os_str())?,
+            reporter: match python {
+                Some((version, path)) => Reporter::Python(Observer {
+                    version: version.to_owned(),
+                    executable: identity(path)?,
+                }),
+                None => Reporter::Observer(Observer {
+                    version: env!("CARGO_PKG_VERSION").to_owned(),
+                    executable: identity(env::current_exe()?.as_os_str())?,
+                }),
             },
             toolchain,
             target: toolchain
@@ -220,6 +235,17 @@ fn entry() -> Result<()> {
         let name = args.next().ok_or("missing unittest selector")?;
         return tests::run_named(name.to_str().ok_or("invalid unittest selector")?);
     }
+    let python = if args.next_if(|value| value == "--python-command").is_some() {
+        let version = args
+            .next()
+            .ok_or("missing interpreter version")?
+            .into_string()
+            .map_err(|_| "invalid interpreter version")?;
+        let executable = args.next().ok_or("missing interpreter path")?;
+        Some((version, executable))
+    } else {
+        None
+    };
     let output = PathBuf::from(args.next().ok_or("missing observation directory")?);
     let stage = PathBuf::from(args.next().ok_or("missing stage")?);
     let commit = origin::checkout(&Native, env::var("TEMPLATE_COMMIT").ok().as_deref())?;
@@ -236,6 +262,9 @@ fn entry() -> Result<()> {
         &commit,
         Path::new(".chrono-harness/config-linux-x86_64.json"),
         selected_verus,
+        python
+            .as_ref()
+            .map(|(version, path)| (version.as_str(), path.as_os_str())),
     )?;
     origin::check(&Native, &output, origin::snapshot(&Native, &commit)?)
 }

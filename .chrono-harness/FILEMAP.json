@@ -356,6 +356,13 @@
       "edges": []
     },
     {
+      "path": ".chrono-harness/verification/observe_linux_link.py",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
       "path": ".chrono-harness/verification/test_observe_linux_link.py",
       "owner": "host",
       "surface": "test",
