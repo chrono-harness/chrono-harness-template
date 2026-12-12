@@ -116,6 +116,12 @@ pub fn execution_role(zero: bool, wrapped: bool, raw: bool, helper: bool) -> (ro
     else { Role::Linker }
 }
 
+pub fn exactly_one(observed: usize) -> (accepted: bool)
+    ensures accepted == (observed == 1),
+{
+    observed == 1
+}
+
 pub fn retained_missing(not_found: bool, in_stage: bool) -> (ok: bool)
     ensures ok == (not_found && in_stage),
 {

@@ -11,6 +11,10 @@ use std::process::{Command, Stdio};
 /// Native execution is the single mockable boundary. Named output streams go
 /// directly into their artifact files, including when a command fails.
 pub trait Runner {
+    fn linker_inputs(&self, depfile: &Path, stage: &Path) -> Result<Vec<crate::files::Input>> {
+        crate::files::linker_inputs(depfile, &stage.canonicalize()?)
+    }
+
     fn json_bytes(&self, raw: String, pretty: bool) -> Result<Vec<u8>> {
         if pretty {
             Ok(format!("{raw}\n").into_bytes())

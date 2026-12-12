@@ -9,6 +9,10 @@ use std::path::Path;
 pub struct Interpreter<'py>(pub Python<'py>);
 
 impl Runner for Interpreter<'_> {
+    fn linker_inputs(&self, depfile: &Path, stage: &Path) -> Result<Vec<crate::files::Input>> {
+        Ok(crate::python_files::inputs(self.0, depfile, stage)?)
+    }
+
     fn json_bytes(&self, raw: String, pretty: bool) -> Result<Vec<u8>> {
         let py = self.0;
         let json = py.import("json")?;
