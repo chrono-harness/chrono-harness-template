@@ -79,8 +79,8 @@ fn redirect_error(entry: &Entry, line: u32, path: &Path, error: io::Error, writi
         entry.diagnostic(
             line,
             &target,
-            if !writing && error.kind() == io::ErrorKind::NotFound {
-                "No such file"
+            if error.kind() == io::ErrorKind::NotFound {
+                if writing { "Directory nonexistent" } else { "No such file" }
             } else {
                 description
             },
