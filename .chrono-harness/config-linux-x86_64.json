@@ -150,7 +150,7 @@
         "id": "proof-verus-launcher",
         "location": ".chrono-harness/bin/verus",
         "presence": "present",
-        "sha256": "c5911ee43c7a92c49a48d2c8646c604d252a38c71c87bda88ad4d33eb9e7e0fc"
+        "sha256": "e3ae645e2621ca57ad29425dbd440fde8ea6e9616b051daf8d08951849530cb8"
       }
     ],
     "credential_environment": [
@@ -433,7 +433,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "Verus\n  Version: 0.2026.04.24.f8e1704\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.95.0-x86_64-unknown-linux-gnu"
+      "expected_version": "Verus\n  Version: 0.2026.12.06.d8ac11a\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.100.1-x86_64-unknown-linux-gnu"
     }
   ],
   "semantic_fields": [],

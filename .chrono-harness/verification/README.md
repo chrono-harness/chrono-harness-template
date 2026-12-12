@@ -17,7 +17,7 @@
 | `link-observer/src/policy.rs`、`tests.rs` | 绿色模板。生产代码与 Verus 共用转义字节解码和选择规则，Rust 测试模拟外部程序 | `template_setup.rs` 验证同源函数，Ubuntu 验收先运行 Rust 契约测试再采集 | 未测 |
 | [专用仓验收工作流](https://github.com/chrono-harness/chrono-harness-green-dependency-acceptance/blob/dev/.github/workflows/check.yml) | 绿色模板专用验收仓。固定模板提交、GitHub origin 和默认分支 | 执行两平台首次设置，在 Ubuntu 上采集证明链接输入 | 未测 |
 
-模板检出完成 `mise run harness-setup` 后，用 `sh .chrono-harness/verification/check.sh` 运行首次设置的证明和投影核对。证明根在编译时读入检出中的三份投影，投影器将这些字节与新生成的文件逐一比较。修改证明定义后给该命令加 `--write` 刷新三份投影。证明使用固定配方中的 Verus `0.2026.04.24.f8e1704`、同发行 vstd 与 Rust `1.95.0`，参数为 `--no-cheating --no-external-by-default --compile --edition=2021`，证明根为 `template_setup.rs`。运行输出由 Verus 和比较命令直接提供。临时编译物由命令退出时清理。
+模板检出完成 `mise run harness-setup` 后，用 `sh .chrono-harness/verification/check.sh` 运行首次设置的证明和投影核对。证明根在编译时读入检出中的三份投影，投影器将这些字节与新生成的文件逐一比较。修改证明定义后给该命令加 `--write` 刷新三份投影。证明使用固定配方中的 Verus `0.2026.12.06.d8ac11a`、同发行 vstd 与 Rust `1.100.1`，参数为 `--no-cheating --no-external-by-default --compile --edition=2021`，证明根为 `template_setup.rs`。运行输出由 Verus 和比较命令直接提供。临时编译物由命令退出时清理。
 
 专用验收仓的 Ubuntu 作业在同一次证明编译中请求链接依赖文件，并用镜像提供的 strace 记录进程执行和 Rust 编译器库的实际打开路径。`observation.json` 保存经检出核对的模板提交、工具链、目标、各文件的原路径、逐跳符号链接、摘要和长度。作业在 `chrono-setup-linux-link` 制品中保留原始 trace、依赖文件、命令、退出状态和 stdout／stderr 一天，供 #151 核对 Linux 输入。报告的 `observer.version` 与 `observer.executable` 记录正在运行的 Rust 观察器。旧报告的 `python` 字段记录其解释器。观测失败会使该步骤失败，并保留已有输出。维护者可直接运行无参数的 `check.sh` 核对投影。
 
