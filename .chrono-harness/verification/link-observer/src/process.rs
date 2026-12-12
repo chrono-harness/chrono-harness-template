@@ -1,5 +1,5 @@
+use crate::Result;
 use crate::files::Name;
-use crate::{Result, write_json};
 use serde::Serialize;
 use std::ffi::{OsStr, OsString};
 use std::fs;
@@ -11,6 +11,18 @@ use std::process::{Command, Stdio};
 /// Native execution is the single mockable boundary. Named output streams go
 /// directly into their artifact files, including when a command fails.
 pub trait Runner {
+    fn linker_inputs(&self, depfile: &Path, stage: &Path) -> Result<Vec<crate::files::Input>> {
+        crate::files::linker_inputs(depfile, &stage.canonicalize()?)
+    }
+
+    fn json_bytes(&self, raw: String, pretty: bool) -> Result<Vec<u8>> {
+        if pretty {
+            Ok(format!("{raw}\n").into_bytes())
+        } else {
+            Ok(raw.into_bytes())
+        }
+    }
+
     fn invoke(
         &self,
         args: &[OsString],
@@ -18,6 +30,20 @@ pub trait Runner {
         input: Option<&[u8]>,
         outputs: Option<(&Path, &Path)>,
     ) -> Result<(i32, Vec<u8>)>;
+}
+
+pub fn encoded(runner: &dyn Runner, value: &impl Serialize, pretty: bool) -> Result<Vec<u8>> {
+    let raw = if pretty {
+        serde_json::to_string_pretty(value)?
+    } else {
+        serde_json::to_string(value)?
+    };
+    runner.json_bytes(raw, pretty)
+}
+
+pub fn write_record(runner: &dyn Runner, path: &Path, value: &impl Serialize) -> Result<()> {
+    fs::write(path, encoded(runner, value, true)?)?;
+    Ok(())
 }
 
 pub struct Native;
@@ -91,7 +117,8 @@ impl Commands<'_> {
             executable: Option<Name>,
             returncode: i32,
         }
-        write_json(
+        write_record(
+            self.runner,
             &self.output.join(format!("{name}.json")),
             &Receipt {
                 argv: argv.iter().cloned().map(Name).collect(),
