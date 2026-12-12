@@ -74,9 +74,9 @@ tool_versions:
     chrono-judge-mixed: v0.1.12
     chrono-judge-projects: v0.1.26
     chrono-judge-registration: v0.1.44
-    chrono-judge-routes: v0.1.14
+    chrono-judge-routes: v0.1.15-alpha.2
     chrono-judge-workflow: v0.1.16
-    chrono-pr: v0.1.32
+    chrono-pr: v0.1.33-alpha.408
     chrono-test-git: v0.1.8
     chrono-test-git-profile: v0.1.8
     chrono-worktree: v0.1.29

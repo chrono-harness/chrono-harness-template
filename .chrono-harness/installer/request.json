@@ -78,7 +78,7 @@
     {
       "command": "chrono-judge-routes",
       "repository": "chrono-harness/chrono-harness-judge-routes",
-      "selector": "v0.1.14"
+      "selector": "v0.1.15-alpha.2"
     },
     {
       "command": "chrono-judge-workflow",
@@ -88,7 +88,7 @@
     {
       "command": "chrono-pr",
       "repository": "chrono-harness/chrono-harness-pr",
-      "selector": "v0.1.32"
+      "selector": "v0.1.33-alpha.408"
     },
     {
       "command": "chrono-test-git",
