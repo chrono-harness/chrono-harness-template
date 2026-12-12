@@ -42,9 +42,9 @@ pub struct Link {
 #[derive(Serialize)]
 pub struct Identity {
     pub path: Name,
-    links: Vec<Link>,
-    resolved: Name,
-    length: u64,
+    pub(crate) links: Vec<Link>,
+    pub(crate) resolved: Name,
+    pub(crate) length: u64,
     pub sha256: String,
 }
 
@@ -58,7 +58,7 @@ fn parts(path: &Path) -> VecDeque<OsString> {
         .collect()
 }
 
-pub fn identity(name: &OsStr) -> io::Result<Identity> {
+pub fn resolve(name: &OsStr) -> io::Result<(PathBuf, Vec<Link>)> {
     let abs = std::env::current_dir()?.join(name);
     let mut pending = parts(&abs);
     let mut terminal = PathBuf::from("/");
@@ -88,6 +88,11 @@ pub fn identity(name: &OsStr) -> io::Result<Identity> {
             terminal = entry;
         }
     }
+    Ok((terminal, links))
+}
+
+pub fn identity(name: &OsStr) -> io::Result<Identity> {
+    let (terminal, links) = resolve(name)?;
     let metadata = fs::metadata(&terminal)?;
     if !metadata.is_file() {
         return Err(io::Error::other(format!(

@@ -7,6 +7,8 @@ mod public_case;
 #[cfg(feature = "python")]
 mod python_entry;
 #[cfg(feature = "python")]
+mod python_files;
+#[cfg(feature = "python")]
 mod python_process;
 #[cfg(feature = "python")]
 mod python_trace;
@@ -178,7 +180,7 @@ fn collect(
     args.push(flag);
     cmd.run("proof", &args, None, true)?;
     let selected_commands = trace::commands(output, &marker)?;
-    let files = files::linker_inputs(&depfile, &stage.canonicalize()?)?;
+    let files = cmd.runner.linker_inputs(&depfile, stage)?;
     let driver = selected_commands.driver.path;
     let linker = selected_commands.linker.path;
     let linker_args = selected_commands.linker.argv;
