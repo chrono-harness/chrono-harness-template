@@ -407,14 +407,14 @@
     {
       "path": ".chrono-harness/verification/ci_bootstrap.rs",
       "owner": "host",
-      "surface": "product",
+      "surface": "judge-policy",
       "cost": "unmeasured",
       "edges": []
     },
     {
       "path": ".chrono-harness/verification/ci_bootstrap_io.rs",
       "owner": "host",
-      "surface": "product",
+      "surface": "judge-implementation",
       "cost": "unmeasured",
       "edges": []
     },
@@ -440,16 +440,23 @@
       "edges": []
     },
     {
+      "path": ".chrono-harness/verification/setup_io.rs",
+      "owner": "host",
+      "surface": "judge-implementation",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
       "path": ".chrono-harness/verification/host/darwin/template-host",
       "owner": "host",
-      "surface": "test",
+      "surface": "product",
       "cost": "unmeasured",
       "edges": []
     },
     {
       "path": ".chrono-harness/verification/host/linux/template-host",
       "owner": "host",
-      "surface": "test",
+      "surface": "product",
       "cost": "unmeasured",
       "edges": []
     },
