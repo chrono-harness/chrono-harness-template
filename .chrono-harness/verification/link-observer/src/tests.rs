@@ -70,7 +70,7 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
     fs::write(tools.join("gcc-ld/ld"), b"wrapper")?;
     symlink("gcc", tools.join("cc"))?;
     let verus = tools.join("verus");
-    let version = "Verus\n  Toolchain: 1.100.1-x86_64-unknown-linux-gnu";
+    let version = "Verus\n  Toolchain: 1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)";
     let cfg = root.join("cfg");
     write_json(
         &cfg,
@@ -212,6 +212,7 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
     assert_eq!(stdout, b"3 verified\n");
     assert_eq!(stderr, fs::read(output.join("proof.stderr"))?);
     let report = read(&output.join("observation.json"));
+    assert_eq!(report["toolchain"], "1.100.1-x86_64-unknown-linux-gnu");
     assert_eq!(report["target"], "x86_64-unknown-linux-gnu");
     assert_eq!(
         report["observer"]["executable"]["resolved"],
