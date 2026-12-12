@@ -118,3 +118,49 @@ jobs:
             ${{ runner.temp }}/host-proof.json
           retention-days: 2
           if-no-files-found: error
+  bootstrap:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca
+        with:
+          version: 2026.11.12
+          cache: false
+          install: false
+      - name: Build and verify the Rust executable from the fixed host proof
+        shell: bash
+        run: |
+          set -eu
+          rustup toolchain install 1.100.1 --profile minimal --no-self-update
+          mise trust
+          mise install http:verus
+          verus=$(mise which verus)
+          "$verus" --no-cheating --no-external-by-default --compile --edition=2021 \
+            --cfg template_ci_bootstrap --output-json -o "$RUNNER_TEMP/ci-bootstrap" \
+            .chrono-harness/verification/template_setup.rs > "$RUNNER_TEMP/bootstrap-proof.json"
+      - name: Compare the original command, command streams and first failure
+        shell: bash
+        run: |
+          git show 3b28e21bf32c009ece7adadff69f4d5adf100a79:.chrono-harness/ci/bootstrap.sh > "$RUNNER_TEMP/original.sh"
+          rustc +1.100.1 --edition 2021 fixture/219/replay.rs -o "$RUNNER_TEMP/replay"
+          "$RUNNER_TEMP/replay" "$RUNNER_TEMP/original.sh" .chrono-harness/ci/bootstrap.sh \
+            "$RUNNER_TEMP/ci-bootstrap" "$RUNNER_TEMP/replay-root" > "$RUNNER_TEMP/result.txt" 2> "$RUNNER_TEMP/differences.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: ci-bootstrap-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/ci-bootstrap
+            ${{ runner.temp }}/result.txt
+            ${{ runner.temp }}/differences.txt
+            ${{ runner.temp }}/bootstrap-proof.json
+          retention-days: 2
+          if-no-files-found: error
