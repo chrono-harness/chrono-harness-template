@@ -1,0 +1,177 @@
+use super::{binding_action, link_action, request_action, HostCheck};
+use std::ffi::{OsStr, OsString};
+use std::io::{self, Write};
+use std::os::unix::ffi::OsStrExt;
+use std::os::unix::process::ExitStatusExt;
+use std::process::{Command, ExitStatus, Stdio};
+
+const REQUESTS: &str = r#"
+    if length == 1 and (.[0] | type == "array")
+    then .[0]
+    else error("expected one mise tool request array")
+    end"#;
+const BINDING: &str = r#"
+    if length == 1 and (.[0] | type == "object")
+    then .[0] | [.repository, .base]
+    else error("expected one chrono-pr configuration object")
+    end"#;
+
+struct Entry {
+    script: OsString,
+    args: Vec<OsString>,
+}
+
+fn code(status: ExitStatus) -> i32 {
+    status
+        .code()
+        .unwrap_or_else(|| 128 + status.signal().unwrap_or(0))
+}
+
+impl Entry {
+    fn diagnostic(&self, line: u32, name: &OsStr, reason: &str) {
+        let mut stderr = io::stderr().lock();
+        let _ = stderr.write_all(self.script.as_bytes());
+        let _ = if cfg!(target_os = "macos") {
+            write!(stderr, ": line {line}: ")
+        } else {
+            write!(stderr, ": {line}: ")
+        };
+        let _ = stderr.write_all(name.as_bytes());
+        let _ = writeln!(stderr, ": {reason}");
+    }
+
+    fn argument(
+        &self,
+        n: usize,
+        message: &str,
+        require_nonempty: bool,
+        line: u32,
+    ) -> Result<&OsStr, i32> {
+        if let Some(value) = self.args.get(n - 1) {
+            if !require_nonempty || !value.is_empty() {
+                return Ok(value);
+            }
+        }
+        self.diagnostic(line, OsStr::new(&n.to_string()), message);
+        Err(if cfg!(target_os = "macos") { 1 } else { 2 })
+    }
+
+    fn failed_launch(&self, line: u32, program: &OsStr, error: io::Error) -> i32 {
+        let (status, reason) = match error.kind() {
+            io::ErrorKind::NotFound
+                if cfg!(target_os = "macos") && program.as_bytes().contains(&b'/') =>
+            {
+                (1, "No such file or directory")
+            }
+            io::ErrorKind::NotFound if cfg!(target_os = "macos") => (127, "command not found"),
+            io::ErrorKind::NotFound => (127, "not found"),
+            io::ErrorKind::PermissionDenied => (126, "Permission denied"),
+            _ => {
+                self.diagnostic(line, program, &error.to_string());
+                return 1;
+            }
+        };
+        self.diagnostic(line, program, reason);
+        status
+    }
+
+    fn capture(
+        &self,
+        mut command: Command,
+        line: u32,
+        input: Option<&[u8]>,
+    ) -> Result<Vec<u8>, i32> {
+        if input.is_some() {
+            command.stdin(Stdio::piped());
+        }
+        command.stdout(Stdio::piped());
+        let mut child = command
+            .spawn()
+            .map_err(|e| self.failed_launch(line, command.get_program(), e))?;
+        let mut pipe = child.stdin.take();
+        let (output, written) = std::thread::scope(|scope| {
+            let writer = scope.spawn(move || match (pipe.as_mut(), input) {
+                (Some(stdin), Some(bytes)) => stdin.write_all(bytes),
+                _ => Ok(()),
+            });
+            (child.wait_with_output(), writer.join().unwrap())
+        });
+        if let Err(e) = written {
+            if e.kind() != io::ErrorKind::BrokenPipe {
+                eprintln!("{e}");
+                return Err(1);
+            }
+        }
+        let output = output.map_err(|e| {
+            eprintln!("{e}");
+            1
+        })?;
+        if !output.status.success() {
+            return Err(code(output.status));
+        }
+        Ok(output.stdout)
+    }
+
+    fn run(&self) -> Result<i32, i32> {
+        let mut readlink = Command::new("readlink");
+        readlink.args(["-n", "AGENTS.md"]);
+        let link = self.capture(readlink, 6, None).unwrap_or_default();
+        if link_action(&link) == HostCheck::RejectLink {
+            eprintln!("AGENTS.md must be a symbolic link to CLAUDE.md");
+            return Ok(1);
+        }
+
+        let mut mise = Command::new("mise");
+        mise.args(["ls", "--current", "--json", "http:chrono-pr"]);
+        let mut requests = self.capture(mise, 12, None)?;
+        trim_newlines(&mut requests);
+        requests.push(b'\n');
+        let mut selection = Command::new("jq");
+        selection.args(["-cs", REQUESTS]);
+        let mut selected = self.capture(selection, 17, Some(&requests))?;
+        trim_newlines(&mut selected);
+        if request_action(&selected) == HostCheck::SkipPr {
+            return Ok(0);
+        }
+
+        let mut jq = Command::new("jq");
+        jq.args(["-cs", BINDING, ".chrono-harness/pr.json"]);
+        let mut binding = self.capture(jq, 26, None)?;
+        trim_newlines(&mut binding);
+        let repo = self.argument(1, "missing host repository", false, 27)?;
+        let base = self.argument(2, "missing host default branch", false, 27)?;
+        let mut jq = Command::new("jq");
+        jq.args(["-cn", "--arg", "repo"])
+            .arg(repo)
+            .args(["--arg", "base"])
+            .arg(base)
+            .arg("[$repo, $base]");
+        let mut expected = self.capture(jq, 27, None)?;
+        trim_newlines(&mut expected);
+        if binding_action(&binding, &expected) == HostCheck::RejectBinding {
+            eprintln!("chrono-pr repository or base differs from this GitHub host");
+            return Ok(1);
+        }
+        let program = self.argument(3, "missing verified chrono-pr executable", true, 32)?;
+        let status = Command::new(program)
+            .arg("pr-reminders")
+            .status()
+            .map_err(|e| self.failed_launch(32, program, e))?;
+        Ok(code(status))
+    }
+}
+
+fn trim_newlines(bytes: &mut Vec<u8>) {
+    while bytes.last() == Some(&b'\n') {
+        bytes.pop();
+    }
+}
+
+pub(super) fn check() -> i32 {
+    let mut args = std::env::args_os().skip(1);
+    let entry = Entry {
+        script: args.next().unwrap_or_default(),
+        args: args.collect(),
+    };
+    entry.run().unwrap_or_else(|code| code)
+}
