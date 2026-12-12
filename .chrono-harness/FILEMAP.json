@@ -342,6 +342,13 @@
       "edges": []
     },
     {
+      "path": ".chrono-harness/verification/link-observer/python/linux/link_observer.abi3.so",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
       "path": ".chrono-harness/verification/link-observer/src/main.rs",
       "owner": "host",
       "surface": "test",
