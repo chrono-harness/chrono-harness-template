@@ -70,7 +70,8 @@
       "GITHUB_RUN_ID",
       "GITHUB_RUN_ATTEMPT",
       "GITHUB_JOB",
-      "GH_TOKEN"
+      "GH_TOKEN",
+      "RUNNER_TEMP"
     ],
     "values": {},
     "inputs": [
@@ -138,7 +139,7 @@
         "id": "installed-ci",
         "location": ".chrono-harness/bin/chrono-ci",
         "presence": "present",
-        "sha256": "0bf00e297a52d8dba0f698861cc44e44953e8a73b96a7c9ff925c9452e7c00cb"
+        "sha256": "c30767e319f974c1eaed5febb2fc7fbe110556c658049a18630abcb649e18396"
       },
       {
         "id": "installed-judge-ci",
@@ -276,7 +277,8 @@
           "environment:GITHUB_RUN_ID",
           "environment:GITHUB_RUN_ATTEMPT",
           "environment:GITHUB_JOB",
-          "environment:GH_TOKEN"
+          "environment:GH_TOKEN",
+          "environment:RUNNER_TEMP"
         ]
       },
       {
@@ -397,7 +399,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-ci 0.1.23"
+      "expected_version": "chrono-ci 0.1.29"
     },
     {
       "id": "chrono-judge-cost",
