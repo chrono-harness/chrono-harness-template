@@ -1,3 +1,5 @@
+#[path = "setup_io.rs"]
+mod setup_io;
 use super::{binding_action, link_action, request_action, HostCheck};
 use std::ffi::{OsStr, OsString};
 use std::io::{self, Write};
@@ -173,9 +175,20 @@ fn trim_newlines(bytes: &mut Vec<u8>) {
 
 pub(super) fn check() -> i32 {
     let mut args = std::env::args_os().skip(1);
+    let first = args.next().unwrap_or_default();
+    let setup = first == "--setup";
     let entry = Entry {
-        script: args.next().unwrap_or_default(),
+        script: if setup {
+            args.next().unwrap_or_default()
+        } else {
+            first
+        },
         args: args.collect(),
     };
-    entry.run().unwrap_or_else(|code| code)
+    (if setup {
+        setup_io::run(&entry)
+    } else {
+        entry.run()
+    })
+    .unwrap_or_else(|code| code)
 }
