@@ -71,8 +71,8 @@ pub struct Linked { pub ci: bool, pub runner: bool }
 impl Linked {
     pub fn record(&mut self, name: &[u8])
         ensures
-            self.ci == (old(self).ci || name@ == vstd::utf8::encode_utf8("chrono-ci"@)),
-            self.runner == (old(self).runner || name@ == vstd::utf8::encode_utf8("chrono-harness"@)),
+            final(self).ci == (old(self).ci || name@ == vstd::utf8::encode_utf8("chrono-ci"@)),
+            final(self).runner == (old(self).runner || name@ == vstd::utf8::encode_utf8("chrono-harness"@)),
     {
         self.ci = self.ci || same_bytes(name, "chrono-ci".as_bytes());
         self.runner = self.runner || same_bytes(name, "chrono-harness".as_bytes());
