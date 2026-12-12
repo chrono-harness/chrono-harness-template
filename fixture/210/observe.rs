@@ -60,6 +60,14 @@ fn mock(name: &str, args: &[String]) {
                 ),
             )
             .unwrap();
+            match env::var("PROBE_CASE").unwrap().as_str() {
+                "no traces" => {fs::remove_file(output.join("trace.5")).unwrap();}
+                "missing link.d" => {fs::remove_file(output.join("link.d")).unwrap();}
+                "missing link input" => {fs::write(output.join("link.d"),"result: /missing-library.so\n").unwrap();}
+                "empty link.d" => {fs::write(output.join("link.d"),"").unwrap();}
+                "bad link.d" => {fs::write(output.join("link.d"),"no colon\n").unwrap();}
+                _=>{}
+            }
             println!("proof ok");
         }
         "cc" | "ld.lld" => println!("{name} version"),
@@ -188,8 +196,10 @@ fn main() {
         "failed proof",
         "missing strace",
         "missing snapshot",
+        "no traces", "missing link.d", "missing link input", "empty link.d", "bad link.d","missing judge",
     ] {
         let missing = match case {
+            "missing judge" => Some("chrono-judge-registration"),
             "missing strace" => Some("strace"),
             "missing snapshot" => Some("chrono-harness"),
             _ => None,

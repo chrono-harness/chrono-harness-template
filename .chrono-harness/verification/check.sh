@@ -14,7 +14,11 @@ case "$mode" in
         mise exec -- verus "$@"
         ;;
     --observe-linux)
-        mise exec -- python3 -B .chrono-harness/verification/observe_linux_link.py \
+        manifest=.chrono-harness/verification/link-observer/Cargo.toml
+        export CARGO_TARGET_DIR="$stage/observer-target"
+        mise exec -- cargo +1.95.0 test --locked --manifest-path "$manifest"
+        mise exec -- cargo +1.95.0 build --locked --manifest-path "$manifest"
+        mise exec -- "$CARGO_TARGET_DIR/debug/observe-linux-link" \
             "${output:?missing Linux observation directory}" "$stage" "$@"
         ;;
     *)
