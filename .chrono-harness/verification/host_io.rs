@@ -88,20 +88,20 @@ impl Entry {
         let mut child = command
             .spawn()
             .map_err(|e| self.failed_launch(line, command.get_program(), e))?;
-        let mut pipe = child.stdin.take();
-        let (output, written) = std::thread::scope(|scope| {
-            let writer = scope.spawn(move || match (pipe.as_mut(), input) {
-                (Some(stdin), Some(bytes)) => stdin.write_all(bytes),
-                _ => Ok(()),
-            });
-            (child.wait_with_output(), writer.join().unwrap())
-        });
-        if let Err(e) = written {
-            if e.kind() != io::ErrorKind::BrokenPipe {
-                eprintln!("{e}");
-                return Err(1);
-            }
-        }
+        let output = if let (Some(mut pipe), Some(bytes)) = (child.stdin.take(), input) {
+            std::thread::scope(|scope| {
+                let writer = scope.spawn(move || pipe.write_all(bytes));
+                let output = child.wait_with_output();
+                if let Err(e) = writer.join().unwrap() {
+                    if e.kind() != io::ErrorKind::BrokenPipe {
+                        return Err(e);
+                    }
+                }
+                output
+            })
+        } else {
+            child.wait_with_output()
+        };
         let output = output.map_err(|e| {
             eprintln!("{e}");
             1
@@ -128,7 +128,10 @@ impl Entry {
         requests.push(b'\n');
         let mut selection = Command::new("jq");
         selection.args(["-cs", REQUESTS]);
-        let mut selected = self.capture(selection, 17, Some(&requests))?;
+        // The original multiline substitution is reported at its opening line by
+        // dash and its closing line by the macOS sh.
+        let selection_line = if cfg!(target_os = "macos") { 17 } else { 13 };
+        let mut selected = self.capture(selection, selection_line, Some(&requests))?;
         trim_newlines(&mut selected);
         if request_action(&selected) == HostCheck::SkipPr {
             return Ok(0);
@@ -136,7 +139,8 @@ impl Entry {
 
         let mut jq = Command::new("jq");
         jq.args(["-cs", BINDING, ".chrono-harness/pr.json"]);
-        let mut binding = self.capture(jq, 26, None)?;
+        let binding_line = if cfg!(target_os = "macos") { 26 } else { 22 };
+        let mut binding = self.capture(jq, binding_line, None)?;
         trim_newlines(&mut binding);
         let repo = self.argument(1, "missing host repository", false, 27)?;
         let base = self.argument(2, "missing host default branch", false, 27)?;
