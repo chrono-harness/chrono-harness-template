@@ -199,9 +199,15 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
         stdout: &mut stdout,
         stderr: &mut stderr,
     };
-    observe(&mut cmd, &stage, &proof_args, &"a".repeat(40), &cfg, || {
-        Ok(verus.clone())
-    })?;
+    observe(
+        &mut cmd,
+        &stage,
+        &proof_args,
+        &"a".repeat(40),
+        &cfg,
+        || Ok(verus.clone()),
+        None,
+    )?;
     assert_eq!(count.get(), 6);
     assert_eq!(stdout, b"3 verified\n");
     assert_eq!(stderr, fs::read(output.join("proof.stderr"))?);
@@ -259,7 +265,7 @@ fn rejects_a_different_selection() -> Result<()> {
         stdout: &mut Vec::new(),
         stderr: &mut Vec::new(),
     };
-    let error = observe(&mut cmd, root.path(), &[], "a", &cfg, || Ok(other)).unwrap_err();
+    let error = observe(&mut cmd, root.path(), &[], "a", &cfg, || Ok(other), None).unwrap_err();
     assert!(
         error
             .to_string()
