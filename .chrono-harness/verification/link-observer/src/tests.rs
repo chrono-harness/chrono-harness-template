@@ -70,7 +70,7 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
     fs::write(tools.join("gcc-ld/ld"), b"wrapper")?;
     symlink("gcc", tools.join("cc"))?;
     let verus = tools.join("verus");
-    let version = "Verus\n  Toolchain: 1.95.0-x86_64-unknown-linux-gnu";
+    let version = "Verus\n  Toolchain: 1.100.1-x86_64-unknown-linux-gnu";
     let cfg = root.join("cfg");
     write_json(
         &cfg,

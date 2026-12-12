@@ -79,7 +79,7 @@ impl Driver<'_> {
                             "exec",
                             "--",
                             "cargo",
-                            "+1.95.0",
+                            "+1.100.1",
                             operation,
                             "--locked",
                             "--manifest-path",
