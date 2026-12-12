@@ -147,6 +147,7 @@ fn collect(
     let toolchain = version
         .lines()
         .find_map(|l| l.strip_prefix("  Toolchain: "))
+        .and_then(|line| line.split_ascii_whitespace().next())
         .ok_or("missing Verus toolchain")?;
     cmd.run(
         "strace-version",

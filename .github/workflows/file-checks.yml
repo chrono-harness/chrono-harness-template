@@ -89,6 +89,16 @@ jobs:
         shell: bash
         run: |
           'sh' '.chrono-harness/ci/bootstrap.sh'
+      - name: Download measured rust-proof-policy baseline inputs
+        if: ${{ fromJSON(needs.detect.outputs.detection).base == 'ecff899f7b86e63c2c3497c8fea0eb10f0a69960' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: 16597459044
+          merge-multiple: true
+          run-id: 48931185914
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/chrono-baseline-16597459044
+          digest-mismatch: error
       - name: Canonical harness check
         shell: bash
         env:

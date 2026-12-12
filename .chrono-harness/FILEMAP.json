@@ -104,6 +104,17 @@
       }
     },
     {
+      "path": ".chrono-harness/ci/main-verus-baseline.json",
+      "owner": "host",
+      "surface": "judge-policy",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": ".chrono-harness/config-linux-x86_64.json",
       "owner": "host",
       "surface": "judge-policy",
@@ -961,6 +972,11 @@
     },
     {
       "from": "environment:GH_TOKEN",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "environment:RUNNER_TEMP",
       "kind": "runtime-input",
       "to": "operation:prepare.check.ci"
     },

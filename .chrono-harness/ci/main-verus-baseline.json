@@ -1,0 +1,12 @@
+{
+  "schema": "chrono-ci-default-branch-baseline/v1",
+  "repository": "chrono-harness/chrono-harness-template",
+  "workflow": ".github/workflows/file-checks.yml",
+  "unit": "rust-proof-policy",
+  "branch": "main",
+  "commit": "89253c92663bef51485ce1da0fd68d27f631912d",
+  "run": 48938575788,
+  "attempt": 1,
+  "artifact_id": 16601431755,
+  "archive_sha256": "07e8c1c1b71ab0c5f984b77690be683a5915a5ff64bcbae85555d9b268228392"
+}
