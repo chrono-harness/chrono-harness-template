@@ -100,14 +100,14 @@ pub fn identity(name: &OsStr) -> io::Result<Identity> {
             terminal.display()
         )));
     }
-    let mut hash = Sha256::new();
+    let mut hash = digest_io::IoWrapper(Sha256::new());
     io::copy(&mut fs::File::open(&terminal)?, &mut hash)?;
     Ok(Identity {
         path: Name(name.to_owned()),
         links,
         resolved: Name(terminal.into()),
         length: metadata.len(),
-        sha256: format!("{:x}", hash.finalize()),
+        sha256: hex::encode(hash.0.finalize()),
     })
 }
 

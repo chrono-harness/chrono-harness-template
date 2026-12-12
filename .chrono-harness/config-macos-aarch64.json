@@ -70,7 +70,8 @@
       "GITHUB_RUN_ID",
       "GITHUB_RUN_ATTEMPT",
       "GITHUB_JOB",
-      "GH_TOKEN"
+      "GH_TOKEN",
+      "RUNNER_TEMP"
     ],
     "values": {},
     "inputs": [
@@ -138,7 +139,7 @@
         "id": "installed-ci",
         "location": ".chrono-harness/bin/chrono-ci",
         "presence": "present",
-        "sha256": "7147abf3bda5fa0cffaede523c8e535b89428f5ecc1b069b96e69798e04f9b8d"
+        "sha256": "389c3e2f3daf8b99a2e8ef4964cce553d1ffa2bbd33f76576b5f719272f306c9"
       },
       {
         "id": "installed-judge-ci",
@@ -150,7 +151,7 @@
         "id": "proof-verus-launcher",
         "location": ".chrono-harness/bin/verus",
         "presence": "present",
-        "sha256": "f11f8a863103a3c8fcaf27e6189edfdba31081516591365b5e29b0a66f570451"
+        "sha256": "f354b71ad913747eb83da0667957e92d406c9e8ad89e3de934403bf5702c49b3"
       }
     ],
     "credential_environment": [
@@ -276,7 +277,8 @@
           "environment:GITHUB_RUN_ID",
           "environment:GITHUB_RUN_ATTEMPT",
           "environment:GITHUB_JOB",
-          "environment:GH_TOKEN"
+          "environment:GH_TOKEN",
+          "environment:RUNNER_TEMP"
         ]
       },
       {
@@ -397,7 +399,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-ci 0.1.23"
+      "expected_version": "chrono-ci 0.1.29"
     },
     {
       "id": "chrono-judge-cost",
@@ -433,7 +435,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "Verus\n  Version: 0.2026.04.24.f8e1704\n  Profile: release\n  Platform: macos_aarch64\n  Toolchain: 1.95.0-aarch64-apple-darwin"
+      "expected_version": "Verus\n  Version: 0.2026.12.06.d8ac11a\n  Profile: release\n  Platform: macos_aarch64\n  Toolchain: 1.100.1-aarch64-apple-darwin (overridden by environment variable RUSTUP_TOOLCHAIN)"
     }
   ],
   "semantic_fields": [],

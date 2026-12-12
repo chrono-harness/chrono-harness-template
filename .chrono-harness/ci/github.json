@@ -92,7 +92,23 @@
     },
     "worktree_origin": {
       "retained_inputs": ".chrono-harness/state/inputs/retained.json",
-      "baseline_tool_recipe": ".config/mise/conf.d/chrono-harness.toml"
+      "baseline_tool_recipe": ".config/mise/conf.d/chrono-harness.toml",
+      "baseline_unit_originals": {
+        "rust-proof-policy": {
+          "branch": "main",
+          "commit": "89253c92663bef51485ce1da0fd68d27f631912d",
+          "run": 48938575788,
+          "attempt": 1,
+          "artifact_id": 16601431755,
+          "archive_sha256": "07e8c1c1b71ab0c5f984b77690be683a5915a5ff64bcbae85555d9b268228392",
+          "download_action": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "protected_registration": {
+            "branch": "dev",
+            "commit": "57df3b3286bc1b71e1472151a6246692ed0369b4",
+            "path": ".chrono-harness/ci/main-verus-baseline.json"
+          }
+        }
+      }
     }
   }
 }

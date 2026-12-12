@@ -965,6 +965,11 @@
       "to": "operation:prepare.check.ci"
     },
     {
+      "from": "environment:RUNNER_TEMP",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
       "from": "tool:verus",
       "kind": "runtime-input",
       "to": "operation:prepare.check.local"
