@@ -1,6 +1,8 @@
 #[allow(dead_code)]
 #[path = "link-observer/src/policy.rs"]
 mod link_observation_policy;
+#[path = "link-observer/src/public_case.rs"]
+mod public_case;
 
 use vstd::prelude::*;
 

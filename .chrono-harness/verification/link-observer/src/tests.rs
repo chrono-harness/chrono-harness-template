@@ -2,6 +2,7 @@ use super::*;
 use process::Runner;
 use serde_json::json;
 use std::cell::Cell;
+#[cfg(test)]
 use std::os::unix::ffi::OsStringExt;
 use std::os::unix::fs::symlink;
 
@@ -45,7 +46,7 @@ fn exec(path: &Path, args: &[&OsStr], rc: &str) -> String {
     )
 }
 
-#[test]
+#[cfg_attr(test, test)]
 fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
     let temp = tempfile::tempdir()?;
     let root = temp.path().canonicalize()?;
@@ -198,9 +199,15 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
         stdout: &mut stdout,
         stderr: &mut stderr,
     };
-    observe(&mut cmd, &stage, &proof_args, &"a".repeat(40), &cfg, || {
-        Ok(verus.clone())
-    })?;
+    observe(
+        &mut cmd,
+        &stage,
+        &proof_args,
+        &"a".repeat(40),
+        &cfg,
+        || Ok(verus.clone()),
+        None,
+    )?;
     assert_eq!(count.get(), 6);
     assert_eq!(stdout, b"3 verified\n");
     assert_eq!(stderr, fs::read(output.join("proof.stderr"))?);
@@ -233,28 +240,55 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
         report["linker_inputs"][1]["state"],
         "temporary input removed after compilation"
     );
-    let mut stdout = Vec::new();
-    let mut stderr = Vec::new();
-    let wrong = root.join("mismatch");
-    let mut cmd = Commands {
-        runner: &runner,
-        output: &wrong,
-        stdout: &mut stdout,
-        stderr: &mut stderr,
-    };
-    assert!(
-        observe(&mut cmd, &stage, &proof_args, "a", &cfg, || Ok(
-            tools.join("gcc")
-        ))
-        .unwrap_err()
-        .to_string()
-        .contains("different")
-    );
-    assert_eq!(count.get(), 6);
     Ok(())
 }
 
-#[test]
+#[cfg_attr(test, test)]
+fn rejects_a_different_selection() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    let cfg = root.path().join("cfg");
+    let registered = root.path().join("registered");
+    let other = root.path().join("other");
+    fs::write(&registered, b"registered")?;
+    fs::write(&other, b"other")?;
+    write_json(
+        &cfg,
+        &json!({
+            "tools":[{"id":"verus","program":registered}],
+            "environment":{"inputs":[{"location":registered,"sha256":identity(registered.as_os_str())?.sha256}]}
+        }),
+    )?;
+    let output = root.path().join("result");
+    let mut cmd = Commands {
+        runner: &NoCommands,
+        output: &output,
+        stdout: &mut Vec::new(),
+        stderr: &mut Vec::new(),
+    };
+    let error = observe(&mut cmd, root.path(), &[], "a", &cfg, || Ok(other), None).unwrap_err();
+    assert!(
+        error
+            .to_string()
+            .contains("different from the Linux registration")
+    );
+    assert!(!output.join("observation.json").exists());
+    Ok(())
+}
+
+struct NoCommands;
+impl Runner for NoCommands {
+    fn invoke(
+        &self,
+        args: &[OsString],
+        _: Option<&OsStr>,
+        _: Option<&[u8]>,
+        _: Option<(&Path, &Path)>,
+    ) -> Result<(i32, Vec<u8>)> {
+        panic!("unexpected external command: {args:?}")
+    }
+}
+
+#[cfg_attr(test, test)]
 fn failed_and_signalled_commands_keep_raw_output() -> Result<()> {
     for code in [7, -15] {
         let tmp = tempfile::tempdir()?;
@@ -285,7 +319,37 @@ fn failed_and_signalled_commands_keep_raw_output() -> Result<()> {
     Ok(())
 }
 
-#[test]
+#[cfg_attr(test, test)]
+fn checkout_commit_matches_the_release_request() -> Result<()> {
+    let commit = "b".repeat(40);
+    let runner = Mock(
+        |args: &[OsString], _: Option<&OsStr>, _: Option<&[u8]>, _: Option<(&Path, &Path)>| {
+            assert_eq!(args, argv(&["git", "rev-parse", "--verify", "HEAD"]));
+            Ok((0, format!("{commit}\n").into_bytes()))
+        },
+    );
+    assert_eq!(origin::checkout(&runner, None)?, commit);
+    assert_eq!(origin::checkout(&runner, Some(&commit))?, commit);
+    assert!(origin::checkout(&runner, Some("bad")).is_err());
+    Ok(())
+}
+
+#[cfg_attr(test, test)]
+fn missing_compiler_alias() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    origin::check(
+        &NoCommands,
+        root.path(),
+        json!({"effective_path":"empty","values":{"empty":{"environment":{"inputs":[]}}}}),
+    )?;
+    assert_eq!(
+        read(&root.path().join("compiler-origin.json")),
+        json!({"registered":false})
+    );
+    Ok(())
+}
+
+#[cfg_attr(test, test)]
 fn snapshot_and_compiler_alias_queries() -> Result<()> {
     let root = tempfile::tempdir()?;
     let rows = json!({"id":"proof-link-cc","location":"/usr/bin/cc","sha256":"a".repeat(64),"length":50,"system_alias":{"platform":"linux-x86_64"}});
@@ -299,9 +363,6 @@ fn snapshot_and_compiler_alias_queries() -> Result<()> {
          input: Option<&[u8]>,
          paths: Option<(&Path, &Path)>| {
             assert!(exe.is_none());
-            if args == argv(&["git", "rev-parse", "--verify", "HEAD"]) {
-                return Ok((0, format!("{commit}\n").into_bytes()));
-            }
             if args == argv(&["chrono-harness", "git-facts-v1"]) {
                 let lines: Vec<Value> = std::str::from_utf8(input.unwrap())?
                     .lines()
@@ -348,17 +409,6 @@ fn snapshot_and_compiler_alias_queries() -> Result<()> {
             }
         },
     );
-    assert_eq!(origin::checkout(&runner, Some(&commit))?, commit);
-    assert!(origin::checkout(&runner, Some("bad")).is_err());
-    origin::check(
-        &runner,
-        root.path(),
-        json!({"effective_path":"empty","values":{"empty":{"environment":{"inputs":[]}}}}),
-    )?;
-    assert_eq!(
-        read(&root.path().join("compiler-origin.json")),
-        json!({"registered":false})
-    );
     origin::check(&runner, root.path(), origin::snapshot(&runner, &commit)?)?;
     assert_eq!(count.get(), 2);
     assert_eq!(
@@ -368,12 +418,17 @@ fn snapshot_and_compiler_alias_queries() -> Result<()> {
     Ok(())
 }
 
-#[test]
-fn dependency_boundaries_and_non_utf8_paths() -> Result<()> {
+#[cfg_attr(test, test)]
+fn missing_external_dependency() -> Result<()> {
     let root = tempfile::tempdir()?;
     let dep = root.path().join("link.d");
     fs::write(&dep, format!("target: {}/absent\n", root.path().display()))?;
     assert!(files::linker_inputs(&dep, &root.path().join("stage")).is_err());
+    Ok(())
+}
+
+#[test]
+fn dependency_boundaries_and_non_utf8_paths() -> Result<()> {
     assert_eq!(
         trace::prerequisites("a: 'x y' x\\ y \"a\\$b\" #literal\nphony:\n")?,
         ["x y", "a\\$b", "#literal"]
@@ -395,4 +450,19 @@ fn dependency_boundaries_and_non_utf8_paths() -> Result<()> {
         assert!(policy::decode_escapes(bad).is_none());
     }
     Ok(())
+}
+
+#[cfg(feature = "public-tests")]
+pub(super) fn run_named(name: &str) -> Result<()> {
+    use public_case::PublicCase::*;
+    match public_case::select(name) {
+        Some(LinkTrace) => observes_link_trace_and_forwards_proof_streams(),
+        Some(Checkout) => checkout_commit_matches_the_release_request(),
+        Some(MissingAlias) => missing_compiler_alias(),
+        Some(DigestDrift) => snapshot_and_compiler_alias_queries(),
+        Some(Selection) => rejects_a_different_selection(),
+        Some(ProofFailure) => failed_and_signalled_commands_keep_raw_output(),
+        Some(Dependency) => missing_external_dependency(),
+        None => Err(format!("unknown observer test: {name}").into()),
+    }
 }
