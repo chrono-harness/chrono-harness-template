@@ -8,6 +8,7 @@
 | `../setup.sh` | 绿色模板。从 `template_setup.rs` 投影，读取 mise 设置、配置与实际工具文件，也接收 CI 的固定安装 Action 输出 | `harness-setup` 和 Harness setup 工作流执行 `prepare-template` 并处理可选的宿主保留脚本 | CI 增加一次已安装程序的摘要核对 |
 | `../../.config/mise/conf.d/template-bootstrap.toml` | 绿色模板。从同一根投影，读取 mise 平台及安装器选择回执或固定配方 | mise 注册 `harness-setup` 并提供实际平台摘要 | 未测 |
 | `../check-template-host.sh`、`host/{linux,darwin}/template-host`、`host_io.rs` | 绿色模板。启动器选择平台程序，Rust 读取首次设置后的链接、mise 工具请求和 PR 配置 | Harness setup 工作流在真实模板仓与派生仓核对当前 GitHub 宿主并读取提醒 | 未测 |
+| `../ci/bootstrap.sh`、`host/{linux,darwin}/ci-bootstrap`、`ci_bootstrap.rs`、`ci_bootstrap_io.rs` | 绿色模板。Rust 读取平台配置、standalone profile、mise 已安装项及目标路径类型 | 工作流无参安装全部登记工具。本地 `--installed` 链接已选项，按实际链接结果调用生成器 | 两个平台程序随模板检出，各自运行时无需编译 |
 | `../install-tools.sh` 与 `../template-answers.yml` | Copier 发行及本模板工具选项 | `harness-setup` 安装所选工具和产生回执 | 未测 |
 | `../../.config/mise/conf.d/chrono-harness.toml` 与 `../../.config/mise/conf.d/selected-chrono-harness.toml` | 固定工具、摘要及 Copier 投影的动态覆盖 | mise 安装工具，`template-bootstrap.toml` 读取对应平台摘要 | 未测 |
 | `check.sh` | 绿色模板。使用固定工具、同一源码及三份跟踪的投影 | 专用验收仓的 Harness setup 作业在实际首次设置与宿主绑定检查成功后，执行整 crate 证明及逐字比较 | 未测 |
@@ -27,3 +28,6 @@ mise 提供平台、禁用工具的引号列表、安装路径与固定配置。
 工作流在检出根运行 `sh .chrono-harness/check-template-host.sh "$GITHUB_REPOSITORY" "$HOST_BRANCH" "$CHRONO_PR"`。前两个参数来自当前 GitHub 事件，第三个是按工作流固定 Action 核对 SHA-256 后的程序路径。系统 `readlink -n` 返回链接的目标字节，命令替换使用后缀保留目标内的末尾换行。mise 的 `ls --current --json http:chrono-pr` 返回有效配置所请求的版本，包含已选但缺失的版本，关闭或未选装时返回空数组。jq 解码数组和宿主配置，并用同一种紧凑 JSON 编码比较仓库与分支。固定 Verus 在上述编译参数中加入 `--cfg template_host`，从同一证明根构建两个平台的宿主检查程序。Rust 比较实际链接、选装结果和宿主绑定字节。链接或宿主绑定不符时退出 1。成功时退出 0。读取选择、定位工具、解析 JSON 或读取提醒失败时，保留对应命令的诊断及退出值。派生仓使用随源码发行的投影，模板仓负责 Verus 证明和生成核对。
 
 发布人先核对稳定 PR 最后一个提交的项目检查与来源制品。合并后核对该提交所在的 main 推送检查成功，再在落地提交上发布正式标签。专用仓输入标签解析出的完整提交，Linux 观测器从实际检出读取 HEAD 并核对请求；本地运行时直接读取当前检出。
+
+
+CI 启动器随同模板交付，以便从尚未安装 mise 的干净宿主运行。它将原脚本路径和参数交给本机程序。Rust 保留固定 mise 的下载、SHA-256 校验、工具链接的声明顺序和错误退出。独立运行时只要已链接 `chrono-ci` 和 `chrono-harness`，本地 `--installed` 就会通过该链接生成工作流。Verus 的 `--cfg template_ci_bootstrap` 从同一证明根构建 Linux x86-64 和 macOS arm64 原生程序，验证平台、模式、工具名、已有目标保护、选装和生成条件。下载、命令退出及真实文件变化通过原启动器和两平台程序对照。
