@@ -2,6 +2,8 @@ mod files;
 mod origin;
 mod policy;
 mod process;
+#[cfg(feature = "public-tests")]
+mod public_case;
 mod trace;
 
 use files::{Identity, Input, identity};
@@ -212,7 +214,12 @@ fn observe(
 }
 
 fn entry() -> Result<()> {
-    let mut args = env::args_os().skip(1);
+    let mut args = env::args_os().skip(1).peekable();
+    #[cfg(feature = "public-tests")]
+    if args.next_if(|value| value == "--unittest").is_some() {
+        let name = args.next().ok_or("missing unittest selector")?;
+        return tests::run_named(name.to_str().ok_or("invalid unittest selector")?);
+    }
     let output = PathBuf::from(args.next().ok_or("missing observation directory")?);
     let stage = PathBuf::from(args.next().ok_or("missing stage")?);
     let commit = origin::checkout(&Native, env::var("TEMPLATE_COMMIT").ok().as_deref())?;
@@ -243,5 +250,5 @@ fn main() {
     }
 }
 
-#[cfg(test)]
+#[cfg(any(test, feature = "public-tests"))]
 mod tests;

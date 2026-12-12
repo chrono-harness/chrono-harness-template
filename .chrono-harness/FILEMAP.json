@@ -279,6 +279,20 @@
       "edges": []
     },
     {
+      "path": ".chrono-harness/verification/link-observer/bin/darwin/observe-linux-link",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/bin/linux/observe-linux-link",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
       "path": ".chrono-harness/verification/link-observer/src/files.rs",
       "owner": "host",
       "surface": "test",
@@ -314,6 +328,13 @@
       "edges": []
     },
     {
+      "path": ".chrono-harness/verification/link-observer/src/public_case.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
       "path": ".chrono-harness/verification/link-observer/src/tests.rs",
       "owner": "host",
       "surface": "test",
@@ -331,6 +352,13 @@
       "path": ".chrono-harness/verification/template_setup.rs",
       "owner": "host",
       "surface": "judge-policy",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/test_observe_linux_link.py",
+      "owner": "host",
+      "surface": "test",
       "cost": "unmeasured",
       "edges": []
     },
