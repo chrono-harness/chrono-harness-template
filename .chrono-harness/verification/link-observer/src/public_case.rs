@@ -4,7 +4,7 @@ verus! {
 #[derive(Clone, Copy)]
 pub enum PublicCase { LinkTrace, Checkout, MissingAlias, DigestDrift, Selection, ProofFailure, Dependency }
 
-fn same_bytes(a: &[u8], b: &[u8]) -> (equal: bool)
+pub(crate) fn same_bytes(a: &[u8], b: &[u8]) -> (equal: bool)
     ensures equal == (a@ == b@),
 {
     if a.len() != b.len() { return false; }
