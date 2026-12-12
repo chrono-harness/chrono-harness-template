@@ -1,9 +1,9 @@
-"""Run the native link observer with the identity of the calling interpreter."""
-import os
-from pathlib import Path
-import platform
+"""Observe the native proof link through the calling interpreter."""
 import sys
+from pathlib import Path
 
 if __name__ == "__main__":
-    executable = Path(__file__).with_name("link-observer") / "bin" / sys.platform / "observe-linux-link"
-    os.execv(executable, [executable, "--python-command", platform.python_version(), sys.executable, *sys.argv[1:]])
+    sys.path.insert(0, str(Path(__file__).with_name("link-observer") / "python" / sys.platform))
+    from link_observer import run
+
+    raise SystemExit(run(__file__, sys.argv[1:]))
