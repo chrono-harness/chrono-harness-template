@@ -11,7 +11,7 @@
 | `../ci/bootstrap.sh`、`host/{linux,darwin}/ci-bootstrap`、`ci_bootstrap.rs`、`ci_bootstrap_io.rs` | 绿色模板。Rust 读取平台配置、standalone profile、mise 已安装项及目标路径类型 | 工作流无参安装全部登记工具。本地 `--installed` 链接已选项，按实际链接结果调用生成器 | 两个平台程序随模板检出，各自运行时无需编译 |
 | `../install-tools.sh` 与 `../template-answers.yml` | Copier 发行及本模板工具选项 | `harness-setup` 安装所选工具和产生回执 | 未测 |
 | `../../.config/mise/conf.d/chrono-harness.toml` 与 `../../.config/mise/conf.d/selected-chrono-harness.toml` | 固定工具、摘要及 Copier 投影的动态覆盖 | mise 安装工具，`template-bootstrap.toml` 读取对应平台摘要 | 未测 |
-| `check.sh` | 绿色模板。使用固定工具、同一源码及三份跟踪的投影 | 专用验收仓的 Harness setup 作业在实际首次设置与宿主绑定检查成功后，执行整 crate 证明及逐字比较 | 未测 |
+| `check.sh`、`proof_driver.rs`、`proof_io.rs` | 绿色模板。启动器选择模板自带的平台程序，Rust 调度固定工具、证明根及三份跟踪的投影 | 专用验收仓的 Harness setup 作业在实际首次设置与宿主绑定检查成功后，执行整 crate 证明及逐字比较 | 未测 |
 | `link-observer/Cargo.toml`、`Cargo.lock` 和 `src/main.rs` | 绿色模板。固定 Rust 构建输入并读取 Linux 的 Verus 登记和证明参数 | 专用验收仓用 `check.sh --observe-linux DIR` 启动观察器并生成报告 | 未测 |
 | `link-observer/src/trace.rs`、`files.rs`、`process.rs`、`origin.rs` | 绿色模板。处理 strace、依赖文件、逐跳路径、子进程原件和编译器来源查询 | 观察器写出相同名称的 trace、依赖文件、stdout、stderr、退出状态及报告 | 未测 |
 | `link-observer/src/policy.rs`、`tests.rs` | 绿色模板。生产代码与 Verus 共用转义字节解码和选择规则，Rust 测试模拟外部程序 | `template_setup.rs` 验证同源函数，Ubuntu 验收先运行 Rust 契约测试再采集 | 未测 |
@@ -33,3 +33,6 @@ mise 提供平台、禁用工具的引号列表、安装路径与固定配置。
 
 
 CI 启动器随同模板交付，以便从尚未安装 mise 的干净宿主运行。它将原脚本路径和参数交给本机程序。Rust 保留固定 mise 的下载、SHA-256 校验、工具链接的声明顺序和错误退出。独立运行时只要已链接 `chrono-ci` 和 `chrono-harness`，本地 `--installed` 就会通过该链接生成工作流。Verus 的 `--cfg template_ci_bootstrap` 从同一证明根构建 Linux x86-64 和 macOS arm64 原生程序，验证平台、模式、工具名、已有目标保护、选装和生成条件。下载、命令退出及真实文件变化通过原启动器和两平台程序对照。
+
+
+证明驱动随已有两平台 `template-host` 分发，从 `sh .chrono-harness/verification/check.sh` 进入。Verus 验证模式、首个操作、失败停止及后续操作顺序。无参模式先证明再比较，`--write` 按 setup、mise、宿主检查的顺序写入，`--observe-linux DIR` 在 Cargo test 和 build 成功后交给链接观察器。三个模式都使用同一私有目录并在退出时清理。Ubuntu 和 macOS 的原命令回放核对参数、工作目录、输出流、退出码、清理与中途失败留下的投影。

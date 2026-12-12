@@ -1,3 +1,5 @@
+#[path = "proof_io.rs"]
+mod proof_io;
 #[path = "setup_io.rs"]
 mod setup_io;
 use super::{binding_action, link_action, request_action, HostCheck};
@@ -188,15 +190,18 @@ pub(super) fn check() -> i32 {
     let mut args = std::env::args_os().skip(1);
     let first = args.next().unwrap_or_default();
     let setup = first == "--setup";
+    let proof = first == "--proof";
     let entry = Entry {
-        script: if setup {
+        script: if setup || proof {
             args.next().unwrap_or_default()
         } else {
             first
         },
         args: args.collect(),
     };
-    (if setup {
+    (if proof {
+        proof_io::run(&entry)
+    } else if setup {
         setup_io::run(&entry)
     } else {
         entry.run()
