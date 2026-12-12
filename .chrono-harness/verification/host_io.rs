@@ -18,19 +18,19 @@ const BINDING: &str = r#"
     else error("expected one chrono-pr configuration object")
     end"#;
 
-struct Entry {
-    script: OsString,
-    args: Vec<OsString>,
+pub(super) struct Entry {
+    pub(super) script: OsString,
+    pub(super) args: Vec<OsString>,
 }
 
-fn code(status: ExitStatus) -> i32 {
+pub(super) fn code(status: ExitStatus) -> i32 {
     status
         .code()
         .unwrap_or_else(|| 128 + status.signal().unwrap_or(0))
 }
 
 impl Entry {
-    fn diagnostic(&self, line: u32, name: &OsStr, reason: &str) {
+    pub(super) fn diagnostic(&self, line: u32, name: &OsStr, reason: &str) {
         let mut stderr = io::stderr().lock();
         let _ = stderr.write_all(self.script.as_bytes());
         let _ = if cfg!(target_os = "macos") {
@@ -58,7 +58,7 @@ impl Entry {
         Err(if cfg!(target_os = "macos") { 1 } else { 2 })
     }
 
-    fn failed_launch(&self, line: u32, program: &OsStr, error: io::Error) -> i32 {
+    pub(super) fn failed_launch(&self, line: u32, program: &OsStr, error: io::Error) -> i32 {
         let (status, reason) = match error.kind() {
             io::ErrorKind::NotFound
                 if cfg!(target_os = "macos") && program.as_bytes().contains(&b'/') =>
@@ -77,12 +77,12 @@ impl Entry {
         status
     }
 
-    fn capture(
+    pub(super) fn capture_status(
         &self,
-        mut command: Command,
+        command: &mut Command,
         line: u32,
         input: Option<&[u8]>,
-    ) -> Result<Vec<u8>, i32> {
+    ) -> Result<(ExitStatus, Vec<u8>), i32> {
         if input.is_some() {
             command.stdin(Stdio::piped());
         }
@@ -108,10 +108,21 @@ impl Entry {
             eprintln!("{e}");
             1
         })?;
-        if !output.status.success() {
-            return Err(code(output.status));
+        Ok((output.status, output.stdout))
+    }
+
+    fn capture(
+        &self,
+        mut command: Command,
+        line: u32,
+        input: Option<&[u8]>,
+    ) -> Result<Vec<u8>, i32> {
+        let (status, stdout) = self.capture_status(&mut command, line, input)?;
+        if status.success() {
+            Ok(stdout)
+        } else {
+            Err(code(status))
         }
-        Ok(output.stdout)
     }
 
     fn run(&self) -> Result<i32, i32> {
