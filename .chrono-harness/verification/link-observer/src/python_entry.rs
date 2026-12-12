@@ -1,8 +1,6 @@
 use super::python_trace::{Failure, Frame};
 use super::{
-    collect,
-    files::identity,
-    origin, policy,
+    collect, origin, policy,
     process::{ChildFailure, Commands},
 };
 use pyo3::{
@@ -47,7 +45,7 @@ const MISMATCH: Frame = Frame {
     source: "        raise ValueError(f\"template checkout is {commit}, expected {expected}\")",
     expression: "",
 };
-const OBSERVE: Frame = Frame {
+pub(super) const OBSERVE: Frame = Frame {
     line: 241,
     function: "<module>",
     source: "    observe(Path(results), Path(stage), proof_args, commit)",
@@ -117,12 +115,6 @@ const FILE_ID: Frame = Frame {
     source: "    verus = file_identity(launcher)",
     expression: "file_identity(launcher)",
 };
-const HASH: Frame = Frame {
-    line: 70,
-    function: "file_identity",
-    source: "        digest = hashlib.file_digest(source, \"sha256\").hexdigest()",
-    expression: "hashlib.file_digest",
-};
 const SAME_FILE: Frame = Frame {
     line: 154,
     function: "observe",
@@ -142,7 +134,38 @@ const WRONG_VERSION: Frame = Frame {
     expression: "",
 };
 
-trait At<T> {
+const TRACE: Frame = Frame {
+    line: 171,
+    function: "observe",
+    source: "    (driver, _), (linker, linker_argv), launchers, rust_driver = link_commands(\n        sorted(output.glob(\"trace.*\")), marker\n    )",
+    expression: "link_commands(\n        sorted(output.glob(\"trace.*\")), marker\n    )",
+};
+const DRIVER: Frame = Frame {
+    line: 109,
+    function: "link_commands",
+    source: "        one(drivers, \"compiler driver\"),",
+    expression: "one(drivers, \"compiler driver\")",
+};
+const LINKER: Frame = Frame {
+    line: 110,
+    function: "link_commands",
+    source: "        one(linkers, \"linker\"),",
+    expression: "one(linkers, \"linker\")",
+};
+const RUST_DRIVER: Frame = Frame {
+    line: 112,
+    function: "link_commands",
+    source: "        one(rust_drivers, \"Rust compiler driver library\"),",
+    expression: "one(rust_drivers, \"Rust compiler driver library\")",
+};
+const UNIQUE: Frame = Frame {
+    line: 85,
+    function: "one",
+    source: "        raise ValueError(f\"expected one {role} from the proof trace, observed {unique!r}\")",
+    expression: "",
+};
+
+pub(super) trait At<T> {
     fn at(self, frames: &[Frame]) -> Result<T, Failure>;
 }
 impl<T> At<T> for PyResult<T> {
@@ -154,7 +177,7 @@ impl<T> At<T> for PyResult<T> {
     }
 }
 
-fn reject(message: impl Into<String>, frames: &[Frame]) -> Failure {
+pub(super) fn reject(message: impl Into<String>, frames: &[Frame]) -> Failure {
     Failure {
         error: PyValueError::new_err(message.into()),
         frames: frames.to_vec(),
@@ -284,12 +307,7 @@ fn execute(py: Python<'_>, args: &[OsString]) -> Result<i32, Failure> {
         .and_then(|v| v.call_method0("absolute"))
         .at(&[OBSERVE, FILE_ID])?;
     let launcher: PathBuf = selected.extract().at(&[OBSERVE, FILE_ID])?;
-    py.import("hashlib")
-        .and_then(|m| m.getattr("file_digest"))
-        .at(&[OBSERVE, FILE_ID, HASH])?;
-    let verus = identity(launcher.as_os_str())
-        .map_err(PyErr::from)
-        .at(&[OBSERVE, FILE_ID])?;
+    let verus = crate::python_files::identify(py, launcher.as_os_str(), &[OBSERVE, FILE_ID])?;
     let registered = tool.get_item("program").at(&[OBSERVE, SAME_FILE])?;
     let same: bool = selected
         .call_method1("samefile", (registered,))
@@ -354,6 +372,9 @@ fn execute(py: Python<'_>, args: &[OsString]) -> Result<i32, Failure> {
             Ok(failure) => return Err(*failure),
             Err(other) => other,
         };
+        if let Some(failure) = trace_error(py, error.as_ref()) {
+            return Err(failure);
+        }
         let message = error.to_string();
         let frames = if message == "selected Verus version differs from the Linux registration" {
             vec![OBSERVE, WRONG_VERSION]
@@ -365,6 +386,48 @@ fn execute(py: Python<'_>, args: &[OsString]) -> Result<i32, Failure> {
     let endpoint = origin::snapshot(&runner, &commit).map_err(origin_error)?;
     origin::check(&runner, output, endpoint).map_err(origin_error)?;
     Ok(0)
+}
+
+fn trace_error(py: Python<'_>, error: &(dyn std::error::Error + 'static)) -> Option<Failure> {
+    use crate::trace::{Cardinality, Invocation};
+    use pyo3::types::PyTuple;
+    let observed = PyList::empty(py);
+    let (role, site, converted) = if let Some(e) = error.downcast_ref::<Cardinality<Invocation>>() {
+        let site = if e.role == "compiler driver" {
+            DRIVER
+        } else {
+            LINKER
+        };
+        let convert = || -> PyResult<()> {
+            for child in &e.items {
+                let args = PyTuple::new(py, &child.argv)?;
+                observed.append((&child.path, args))?;
+            }
+            Ok(())
+        };
+        (e.role, site, convert())
+    } else if let Some(e) = error.downcast_ref::<Cardinality<OsString>>() {
+        let convert = || -> PyResult<()> {
+            for path in &e.items {
+                observed.append(path)?;
+            }
+            Ok(())
+        };
+        (e.role, RUST_DRIVER, convert())
+    } else {
+        return None;
+    };
+    let frames = vec![OBSERVE, TRACE, site, UNIQUE];
+    let message = converted
+        .and_then(|_| observed.repr())
+        .and_then(|s| s.extract::<String>());
+    Some(match message {
+        Ok(items) => reject(
+            format!("expected one {role} from the proof trace, observed {items}"),
+            &frames,
+        ),
+        Err(error) => Failure { error, frames },
+    })
 }
 
 fn origin_error(error: Box<dyn std::error::Error>) -> Failure {

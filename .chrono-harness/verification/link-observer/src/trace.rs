@@ -26,9 +26,26 @@ fn unique<T: PartialEq>(items: &mut Vec<T>, value: T) {
     }
 }
 
-fn one<T: std::fmt::Debug>(mut items: Vec<T>, role: &str) -> Result<T> {
-    if items.len() != 1 {
-        return Err(format!("expected one {role} from the proof trace, observed {items:?}").into());
+#[derive(Debug)]
+pub struct Cardinality<T> {
+    pub items: Vec<T>,
+    pub role: &'static str,
+}
+
+impl<T: std::fmt::Debug> std::fmt::Display for Cardinality<T> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "expected one {} from the proof trace, observed {:?}",
+            self.role, self.items
+        )
+    }
+}
+impl<T: std::fmt::Debug> std::error::Error for Cardinality<T> {}
+
+fn one<T: std::fmt::Debug + 'static>(mut items: Vec<T>, role: &'static str) -> Result<T> {
+    if !policy::exactly_one(items.len()) {
+        return Err(Box::new(Cardinality { items, role }));
     }
     Ok(items.remove(0))
 }
