@@ -36,9 +36,9 @@ jobs:
       - name: Compare the original command, command streams and first failure
         shell: bash
         run: |
-          git show 3b28e21bf32c009ece7adadff69f4d5adf100a79:.chrono-harness/check-ci-bootstrap.sh > "$RUNNER_TEMP/original.sh"
+          git show 3b28e21bf32c009ece7adadff69f4d5adf100a79:.chrono-harness/ci/bootstrap.sh > "$RUNNER_TEMP/original.sh"
           rustc +1.95.0 --edition 2021 fixture/219/replay.rs -o "$RUNNER_TEMP/replay"
-          "$RUNNER_TEMP/replay" "$RUNNER_TEMP/original.sh" .chrono-harness/check-ci-bootstrap.sh \
+          "$RUNNER_TEMP/replay" "$RUNNER_TEMP/original.sh" .chrono-harness/ci/bootstrap.sh \
             "$RUNNER_TEMP/ci-bootstrap" "$RUNNER_TEMP/replay-root" > "$RUNNER_TEMP/result.txt" 2> "$RUNNER_TEMP/differences.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()

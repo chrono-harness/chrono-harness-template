@@ -1,11 +1,7 @@
 use std::env;
-use std::ffi::OsStr;
-use std::fs::{self, OpenOptions, Permissions};
+use std::fs::{self, OpenOptions};
 use std::io::{self, Read, Write};
-use std::os::unix::{
-    ffi::OsStrExt,
-    fs::{symlink, PermissionsExt},
-};
+use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 use std::process::{exit, Command};
 
