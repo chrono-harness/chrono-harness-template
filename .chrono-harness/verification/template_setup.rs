@@ -1,3 +1,4 @@
+mod proof_driver;
 mod ci_bootstrap;
 #[cfg(template_ci_bootstrap)]
 #[verifier::external]

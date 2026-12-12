@@ -18,7 +18,7 @@ extern "C" {
     fn signal(signum: i32, handler: usize) -> usize;
 }
 
-fn install_traps() {
+pub(super) fn install_traps() {
     // POSIX sh defers HUP, INT and TERM while the foreground command runs.
     // Signals ignored on entry to the shell stay ignored.
     for number in [1, 2, 15] {
@@ -30,7 +30,7 @@ fn install_traps() {
     }
 }
 
-fn interrupted() -> Result<(), i32> {
+pub(super) fn interrupted() -> Result<(), i32> {
     if INTERRUPTED.load(Ordering::Relaxed) {
         Err(1)
     } else {
@@ -38,13 +38,13 @@ fn interrupted() -> Result<(), i32> {
     }
 }
 
-fn command(program: &str, args: &[&str]) -> Command {
+pub(super) fn command(program: &str, args: &[&str]) -> Command {
     let mut cmd = Command::new(program);
     cmd.args(args);
     cmd
 }
 
-fn checked(entry: &Entry, cmd: &mut Command, line: u32) -> Result<(), i32> {
+pub(super) fn checked(entry: &Entry, cmd: &mut Command, line: u32) -> Result<(), i32> {
     let status = cmd
         .status()
         .map_err(|e| entry.failed_launch(line, cmd.get_program(), e))?;
@@ -56,14 +56,14 @@ fn checked(entry: &Entry, cmd: &mut Command, line: u32) -> Result<(), i32> {
     }
 }
 
-fn substitution(entry: &Entry, cmd: Command, line: u32) -> Result<OsString, i32> {
+pub(super) fn substitution(entry: &Entry, cmd: Command, line: u32) -> Result<OsString, i32> {
     let mut value = entry.capture(cmd, line, None)?;
     interrupted()?;
     trim_newlines(&mut value);
     Ok(OsString::from_vec(value))
 }
 
-fn redirect_error(entry: &Entry, line: u32, path: &Path, error: io::Error, writing: bool) -> i32 {
+pub(super) fn redirect_error(entry: &Entry, line: u32, path: &Path, error: io::Error, writing: bool) -> i32 {
     let message = error.to_string();
     let description = message.split(" (os error ").next().unwrap_or(&message);
     if cfg!(target_os = "macos") {
