@@ -1,5 +1,5 @@
-use crate::process::{Runner, argv};
-use crate::{Result, policy, write_json};
+use crate::process::{Runner, argv, encoded, write_record};
+use crate::{Result, policy};
 use serde_json::{Value, json};
 use std::fs;
 use std::path::Path;
@@ -15,11 +15,7 @@ pub fn checkout(runner: &dyn Runner, expected: Option<&str>) -> Result<String> {
         return Err(format!("git rev-parse --verify HEAD returned {rc}").into());
     }
     let commit = std::str::from_utf8(&stdout)?.trim();
-    if ![40, 64].contains(&commit.len())
-        || !commit
-            .bytes()
-            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
-    {
+    if !policy::checkout_oid(commit.as_bytes()) {
         return Err(format!("invalid template checkout commit: {commit:?}").into());
     }
     if let Some(requested) = expected {
@@ -34,11 +30,14 @@ pub fn snapshot(runner: &dyn Runner, commit: &str) -> Result<Value> {
     let entry = ".chrono-harness/config.json";
     let start = json!({"mode":"config","config":entry,"base":commit,"candidate":commit});
     let request = json!({"op":"registry-snapshot","endpoint":"candidate"});
-    let body = format!("{start}\n{request}\n");
+    let mut body = encoded(runner, &start, false)?;
+    body.push(b'\n');
+    body.extend(encoded(runner, &request, false)?);
+    body.push(b'\n');
     let (rc, stdout) = runner.invoke(
         &argv(&["chrono-harness", "git-facts-v1"]),
         None,
-        Some(body.as_bytes()),
+        Some(&body),
         None,
     )?;
     if rc != 0 {
@@ -65,7 +64,8 @@ pub fn check(runner: &dyn Runner, output: &Path, mut endpoint: Value) -> Result<
         .as_array()
         .ok_or("missing environment inputs")?;
     let Some(index) = rows.iter().position(|row| row["id"] == "proof-link-cc") else {
-        return write_json(
+        return write_record(
+            runner,
             &output.join("compiler-origin.json"),
             &json!({"registered":false}),
         );
@@ -79,17 +79,18 @@ pub fn check(runner: &dyn Runner, output: &Path, mut endpoint: Value) -> Result<
             row["sha256"] =
                 format!("{}{suffix}", char::from(policy::replacement_digit(first))).into();
         }
-        write_json(&output.join(format!("{name}.input.json")), row)?;
+        write_record(runner, &output.join(format!("{name}.input.json")), row)?;
         let request = json!({"config":entry,"documents":docs,"required":["proof-link-cc"]});
         let stdout = output.join(format!("{name}.stdout"));
         let stderr = output.join(format!("{name}.stderr"));
         let (rc, _) = runner.invoke(
             &argv(&["chrono-judge-registration", "capture-plan-v1"]),
             None,
-            Some(&serde_json::to_vec(&request)?),
+            Some(&encoded(runner, &request, false)?),
             Some((&stdout, &stderr)),
         )?;
-        write_json(
+        write_record(
+            runner,
             &output.join(format!("{name}.json")),
             &json!({"returncode":rc}),
         )?;

@@ -14,7 +14,20 @@ vstd = "=0.0.0-2026-04-20-1748"
 tempfile = { version = "3", optional = true }
 
 [features]
+python = ["dep:pyo3", "dep:pyo3-build-config", "serde_json/preserve_order"]
 public-tests = ["dep:tempfile"]
 
 [dev-dependencies]
 tempfile = "3"
+
+[lib]
+name = "link_observer"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies.pyo3]
+version = "=0.25.1"
+features = ["abi3-py39", "extension-module"]
+optional = true
+
+[build-dependencies]
+pyo3-build-config = { version = "=0.25.1", optional = true }

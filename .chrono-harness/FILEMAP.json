@@ -300,6 +300,55 @@
       "edges": []
     },
     {
+      "path": ".chrono-harness/verification/link-observer/build.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/src/lib.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/src/python_entry.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/src/python_process.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/src/python_trace.rs",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/python/darwin/link_observer.abi3.so",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/link-observer/python/linux/link_observer.abi3.so",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
       "path": ".chrono-harness/verification/link-observer/src/main.rs",
       "owner": "host",
       "surface": "test",
@@ -352,6 +401,13 @@
       "path": ".chrono-harness/verification/template_setup.rs",
       "owner": "host",
       "surface": "judge-policy",
+      "cost": "unmeasured",
+      "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/observe_linux_link.py",
+      "owner": "host",
+      "surface": "test",
       "cost": "unmeasured",
       "edges": []
     },

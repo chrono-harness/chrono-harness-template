@@ -6,6 +6,22 @@ pub open spec fn digit(b: u8) -> bool {
     48 <= b <= 57 || 97 <= b <= 102
 }
 
+pub fn checkout_oid(bytes: &[u8]) -> (ok: bool)
+    ensures ok == ((bytes.len() == 40 || bytes.len() == 64)
+        && forall|i: int| 0 <= i < bytes.len() ==> digit(#[trigger] bytes@[i])),
+{
+    if bytes.len() != 40 && bytes.len() != 64 { return false; }
+    let mut i = 0;
+    while i < bytes.len()
+        invariant i <= bytes.len(), forall|j: int| 0 <= j < i ==> digit(#[trigger] bytes@[j]),
+        decreases bytes.len() - i,
+    {
+        if hex(bytes[i]).is_none() { return false; }
+        i += 1;
+    }
+    true
+}
+
 pub open spec fn nibble(b: u8) -> int {
     if b <= 57 { b as int - 48 } else { b as int - 87 }
 }
