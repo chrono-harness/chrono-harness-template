@@ -97,7 +97,7 @@
         "id": "installed-routes",
         "location": ".chrono-harness/bin/chrono-judge-routes",
         "presence": "present",
-        "sha256": "f3eca226e436bcff3ae2db6ae71f8fa118c982f86ba6389488ce48713d43fd3a"
+        "sha256": "e107cda828aff9b483bbc68d1bdebb45a8b5fc278f89e7ac621dddc7e0cef5f8"
       },
       {
         "id": "installed-cost",
@@ -139,7 +139,7 @@
         "id": "installed-ci",
         "location": ".chrono-harness/bin/chrono-ci",
         "presence": "present",
-        "sha256": "c30767e319f974c1eaed5febb2fc7fbe110556c658049a18630abcb649e18396"
+        "sha256": "d5df3dbc5d144979e0ac147edf8c1d8bbbf50ea3b988a475a8215a12f56b63bb"
       },
       {
         "id": "installed-judge-ci",
@@ -363,7 +363,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-routes 0.1.14"
+      "expected_version": "chrono-judge-routes 0.1.15"
     },
     {
       "id": "chrono-judge-ci",
@@ -399,7 +399,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-ci 0.1.29"
+      "expected_version": "chrono-ci 0.1.31"
     },
     {
       "id": "chrono-judge-cost",

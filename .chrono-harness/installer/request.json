@@ -8,7 +8,7 @@
     {
       "command": "chrono-ci",
       "repository": "chrono-harness/chrono-harness-ci",
-      "selector": "v0.1.29"
+      "selector": "v0.1.31"
     },
     {
       "command": "chrono-diagnostics",
@@ -28,12 +28,12 @@
     {
       "command": "chrono-host-bootstrap",
       "repository": "chrono-harness/chrono-harness-host-bootstrap",
-      "selector": "v0.1.21"
+      "selector": "v0.1.23"
     },
     {
       "command": "chrono-host-release",
       "repository": "chrono-harness/chrono-harness-host-release",
-      "selector": "v0.1.20"
+      "selector": "v0.1.21"
     },
     {
       "command": "chrono-inputs",
@@ -78,7 +78,7 @@
     {
       "command": "chrono-judge-routes",
       "repository": "chrono-harness/chrono-harness-judge-routes",
-      "selector": "v0.1.14"
+      "selector": "v0.1.15"
     },
     {
       "command": "chrono-judge-workflow",
