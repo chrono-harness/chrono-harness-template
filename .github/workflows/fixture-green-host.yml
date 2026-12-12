@@ -1,7 +1,7 @@
 name: Compare the generated template host command
 on:
   push:
-    branches: [fixture/220-template-host]
+    branches: [fixture/220-green-setup]
 permissions:
   contents: read
 jobs:
@@ -40,6 +40,13 @@ jobs:
           rustc +1.95.0 --edition 2021 fixture/220/replay.rs -o "$RUNNER_TEMP/replay"
           "$RUNNER_TEMP/replay" "$RUNNER_TEMP/original.sh" .chrono-harness/check-template-host.sh \
             "$RUNNER_TEMP/template-host" "$RUNNER_TEMP/replay-root" > "$RUNNER_TEMP/result.txt" 2> "$RUNNER_TEMP/differences.txt"
+      - name: Compare the setup command, cleanup, child interfaces and signals
+        shell: bash
+        run: |
+          git show 3b28e21bf32c009ece7adadff69f4d5adf100a79:.chrono-harness/setup.sh > "$RUNNER_TEMP/original-setup.sh"
+          rustc +1.95.0 --edition 2021 fixture/220/setup-replay.rs -o "$RUNNER_TEMP/setup-replay"
+          "$RUNNER_TEMP/setup-replay" "$RUNNER_TEMP/original-setup.sh" .chrono-harness/setup.sh \
+            "$RUNNER_TEMP/template-host" "$RUNNER_TEMP/setup-root" > "$RUNNER_TEMP/setup-result.txt" 2> "$RUNNER_TEMP/setup-differences.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
@@ -49,5 +56,7 @@ jobs:
             ${{ runner.temp }}/result.txt
             ${{ runner.temp }}/differences.txt
             ${{ runner.temp }}/host-proof.json
+            ${{ runner.temp }}/setup-result.txt
+            ${{ runner.temp }}/setup-differences.txt
           retention-days: 2
           if-no-files-found: error
