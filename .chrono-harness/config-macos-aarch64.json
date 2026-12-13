@@ -79,7 +79,7 @@
         "id": "installed-registration",
         "location": ".chrono-harness/bin/chrono-judge-registration",
         "presence": "present",
-        "sha256": "946b610143f9810bbaeb656da5de005565264b806ce976f7a6d3eacf833b9500"
+        "sha256": "72d3d37b6ca1b2826d566204057a67a3e92b1b2de0d493e199e93dd437da2951"
       },
       {
         "id": "installed-filemap",
@@ -121,7 +121,7 @@
         "id": "installed-inputs",
         "location": ".chrono-harness/bin/chrono-inputs",
         "presence": "present",
-        "sha256": "f38cef9d7a66fe8b3a7287261200f2b119f79e7b9e43bbfaaa66a060cef7eadc"
+        "sha256": "c83f4e207581ae9b158fa1f101ad293277abc4bcbf4b70c0ffa7a7de7cc51473"
       },
       {
         "id": "installed-harness",
@@ -336,7 +336,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-registration 0.1.49"
+      "expected_version": "chrono-judge-registration 0.1.50"
     },
     {
       "id": "chrono-judge-mixed",
@@ -426,7 +426,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-inputs 0.1.22"
+      "expected_version": "chrono-inputs 0.1.23"
     },
     {
       "id": "verus",
