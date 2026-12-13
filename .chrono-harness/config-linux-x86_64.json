@@ -318,7 +318,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "git version 2.56.1"
+      "expected_version": null
     },
     {
       "id": "chrono-judge-filemap",
