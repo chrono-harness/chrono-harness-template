@@ -3,7 +3,7 @@
     {
       "command": "chrono-cache",
       "repository": "chrono-harness/chrono-harness-cache",
-      "selector": "v0.1.13"
+      "selector": "v0.1.14"
     },
     {
       "command": "chrono-ci",

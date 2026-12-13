@@ -59,7 +59,7 @@ roadmap_actions_lock: false
 strict_host_adapters: {}
 tool_install_channels: stable
 tool_versions:
-    chrono-cache: v0.1.13
+    chrono-cache: v0.1.14
     chrono-ci: v0.1.40
     chrono-diagnostics: v0.1.9
     chrono-distribution: v0.1.15
