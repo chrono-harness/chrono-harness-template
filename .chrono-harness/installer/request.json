@@ -48,7 +48,7 @@
     {
       "command": "chrono-judge-ci",
       "repository": "chrono-harness/chrono-harness-judge-ci",
-      "selector": "v0.1.21-alpha.2"
+      "selector": "v0.1.28-alpha.1"
     },
     {
       "command": "chrono-judge-cost",

@@ -145,7 +145,7 @@
         "id": "installed-judge-ci",
         "location": ".chrono-harness/bin/chrono-judge-ci",
         "presence": "present",
-        "sha256": "59a2fca0f1a099a4c825e842072391f691de192e5e86a171c26ad3b1d9793a0a"
+        "sha256": "08c2179f93d9f2a9a7ea4f77ed2c1ee1ef49f0d5ebc656e2ad5386b847367790"
       },
       {
         "id": "proof-verus-launcher",
