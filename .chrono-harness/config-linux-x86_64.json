@@ -4,8 +4,8 @@
   "enforcement": "enabled",
   "runner": {
     "path": ".chrono-harness/bin/chrono-harness",
-    "version": "0.1.48",
-    "sha256": "b144f2063bc9c20b814b496072ab3c0387cc93aa0b168d44bcdc3c4ba4c80122"
+    "version": "0.1.49",
+    "sha256": "2e57893fbcd646d57017d3ee68e5214584573944681ba6ebab7bc762bc32c7ac"
   },
   "registries": {
     "judges": ".chrono-harness/judges-linux-x86_64.json",
@@ -121,19 +121,19 @@
         "id": "installed-inputs",
         "location": ".chrono-harness/bin/chrono-inputs",
         "presence": "present",
-        "sha256": "e7659e4459060d98e135e58104575cbcb6a5002f8a64ff90d172b1daddce6c2f"
+        "sha256": "09242f2c78f7ec578de0bfd7f551af8ac20c0ad58ec76877df67e958db6334c0"
       },
       {
         "id": "installed-harness",
         "location": ".chrono-harness/bin/chrono-harness",
         "presence": "present",
-        "sha256": "b144f2063bc9c20b814b496072ab3c0387cc93aa0b168d44bcdc3c4ba4c80122"
+        "sha256": "2e57893fbcd646d57017d3ee68e5214584573944681ba6ebab7bc762bc32c7ac"
       },
       {
         "id": "installed-worktree",
         "location": ".chrono-harness/bin/chrono-worktree",
         "presence": "present",
-        "sha256": "5cdca6251c567bfad790fea8683e2fec9c3a5b7dee4708df62fe3e0fc9a5b2a9"
+        "sha256": "b3d187ee3b06daafc1316c387223b4ba3f0d88775bb7ab4aa0e8e48ebc4b0e2c"
       },
       {
         "id": "installed-ci",
@@ -381,7 +381,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-harness 0.1.48"
+      "expected_version": "chrono-harness 0.1.49"
     },
     {
       "id": "chrono-worktree",
@@ -390,7 +390,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-worktree 0.1.32"
+      "expected_version": "chrono-worktree 0.1.33"
     },
     {
       "id": "chrono-ci",
@@ -426,7 +426,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-inputs 0.1.23"
+      "expected_version": "chrono-inputs 0.1.24"
     },
     {
       "id": "verus",
