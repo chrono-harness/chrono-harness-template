@@ -78,7 +78,7 @@
     {
       "command": "chrono-judge-routes",
       "repository": "chrono-harness/chrono-harness-judge-routes",
-      "selector": "v0.1.19-alpha.1"
+      "selector": "v0.1.20"
     },
     {
       "command": "chrono-judge-workflow",
