@@ -79,13 +79,13 @@
         "id": "installed-registration",
         "location": ".chrono-harness/bin/chrono-judge-registration",
         "presence": "present",
-        "sha256": "946b610143f9810bbaeb656da5de005565264b806ce976f7a6d3eacf833b9500"
+        "sha256": "72d3d37b6ca1b2826d566204057a67a3e92b1b2de0d493e199e93dd437da2951"
       },
       {
         "id": "installed-filemap",
         "location": ".chrono-harness/bin/chrono-judge-filemap",
         "presence": "present",
-        "sha256": "7cadda0278d6feab893718316995d836d6cd716c3c8346fbd95eb79e914b0e12"
+        "sha256": "0bdea65bbd853cdfbabf624b235a91e968dbb482a4c4f9897ce68df22bd3d81e"
       },
       {
         "id": "installed-projects",
@@ -103,25 +103,25 @@
         "id": "installed-cost",
         "location": ".chrono-harness/bin/chrono-judge-cost",
         "presence": "present",
-        "sha256": "d3d32451b1241b1fdc2f8ff22f79988f3920e7de0f3918acdf7d0e0770912309"
+        "sha256": "a91d2db8aedb29874c32b639493657b1a1c6e402b50b04ad4719a8b66ce578bb"
       },
       {
         "id": "installed-mixed",
         "location": ".chrono-harness/bin/chrono-judge-mixed",
         "presence": "present",
-        "sha256": "e633be8b6aa15f7750ddaa99d12499617cb887729a6012cfb61fe2c44cb986e9"
+        "sha256": "e5310fc3eb2e893aa00352cb57957c8ca75e812eea3acf3b70696a754cab8db4"
       },
       {
         "id": "installed-workflow",
         "location": ".chrono-harness/bin/chrono-judge-workflow",
         "presence": "present",
-        "sha256": "fe70031fc55d156e019575c331807ef1620f74546e248178e44ec0ef4387bfc8"
+        "sha256": "086b6cb4e90567a0a53810e66cb4c23c6684ae4cb365d5261e67b316e7341cda"
       },
       {
         "id": "installed-inputs",
         "location": ".chrono-harness/bin/chrono-inputs",
         "presence": "present",
-        "sha256": "d5f8274ef622fded3c342368204b5e36641ac6e3a655c1e8d66f04899fb1cd63"
+        "sha256": "c83f4e207581ae9b158fa1f101ad293277abc4bcbf4b70c0ffa7a7de7cc51473"
       },
       {
         "id": "installed-harness",
@@ -139,7 +139,7 @@
         "id": "installed-ci",
         "location": ".chrono-harness/bin/chrono-ci",
         "presence": "present",
-        "sha256": "389c3e2f3daf8b99a2e8ef4964cce553d1ffa2bbd33f76576b5f719272f306c9"
+        "sha256": "1362d0968b972f7e731ad95169736e10a21311e0286f4e30bfdcd81fa02a9408"
       },
       {
         "id": "installed-judge-ci",
