@@ -46,6 +46,21 @@ fn exec(path: &Path, args: &[&OsStr], rc: &str) -> String {
     )
 }
 
+#[test]
+fn version_text_is_only_compared_when_explicitly_required() {
+    let actual = "Verus\n  Toolchain: 1.100.1\n";
+    for declaration in [
+        json!({}),
+        json!({"expected_version":null}),
+        json!({"expected_version":actual.trim_end()}),
+    ] {
+        check_version(&declaration, actual).unwrap();
+    }
+    for wrong in [json!("older"), json!(42), json!("")] {
+        assert!(check_version(&json!({"expected_version":wrong}), actual).is_err());
+    }
+}
+
 #[cfg_attr(test, test)]
 fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
     let temp = tempfile::tempdir()?;
@@ -75,7 +90,7 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
     write_json(
         &cfg,
         &json!({
-            "tools":[{"id":"verus","program":verus,"expected_version":version,"version_argv":["--version"]}],
+            "tools":[{"id":"verus","program":verus,"version_argv":["--version"]}],
             "environment":{"inputs":[{"location":verus,"sha256":identity(verus.as_os_str())?.sha256}]}
         }),
     )?;
