@@ -63,10 +63,10 @@ tool_versions:
     chrono-ci: v0.1.40
     chrono-diagnostics: v0.1.9
     chrono-distribution: v0.1.15
-    chrono-harness: v0.1.48
-    chrono-host-bootstrap: v0.1.28
+    chrono-harness: v0.1.49
+    chrono-host-bootstrap: v0.1.29
     chrono-host-release: v0.1.28
-    chrono-inputs: v0.1.23
+    chrono-inputs: v0.1.24
     chrono-instructions: v0.1.20
     chrono-judge-ci: v0.1.28
     chrono-judge-cost: v0.1.11
@@ -79,6 +79,6 @@ tool_versions:
     chrono-pr: v0.1.35
     chrono-test-git: v0.1.9
     chrono-test-git-profile: v0.1.9
-    chrono-worktree: v0.1.32
+    chrono-worktree: v0.1.33
 host_release_artifact: {"version": "0.1.28", "linux_sha256": "66c70241fd8b1ec92fca782dd54c09743fbb6c7bcae685c08767ba724e15434f", "macos_sha256": "9f083d92d3dbd76056047739951344c196fe2b48b7a66024bdb38f21b52bfabd"}
 install_resolver_artifact: {"version": "0.1.16-alpha.5", "linux_sha256": "2b32a729835f7818d836343e029c9e7830031655796c4280b7cf1d1b869fc46a", "macos_sha256": "aa7457098c87345b5f66a5b44c09a2cf2ae55755f8d5b8087ac935c8f9e508a6"}
