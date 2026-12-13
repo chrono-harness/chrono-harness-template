@@ -63,10 +63,10 @@ tool_versions:
     chrono-ci: v0.1.40
     chrono-diagnostics: v0.1.9
     chrono-distribution: v0.1.15
-    chrono-harness: v0.1.48
-    chrono-host-bootstrap: v0.1.28
+    chrono-harness: v0.1.49
+    chrono-host-bootstrap: v0.1.29
     chrono-host-release: v0.1.28
-    chrono-inputs: v0.1.23
+    chrono-inputs: v0.1.24
     chrono-instructions: v0.1.20
     chrono-judge-ci: v0.1.28
     chrono-judge-cost: v0.1.11
@@ -79,4 +79,4 @@ tool_versions:
     chrono-pr: v0.1.35
     chrono-test-git: v0.1.9
     chrono-test-git-profile: v0.1.9
-    chrono-worktree: v0.1.32
+    chrono-worktree: v0.1.33
