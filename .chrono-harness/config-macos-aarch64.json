@@ -133,7 +133,7 @@
         "id": "installed-worktree",
         "location": ".chrono-harness/bin/chrono-worktree",
         "presence": "present",
-        "sha256": "9fe2f596811d1f6974e9edf0cbaafc894ae5a07edeab20992b397468919063d2"
+        "sha256": "5349f84486e422f87e4bc09195d1d7e231e567e11fe4ba044c89d508b90ccd05"
       },
       {
         "id": "installed-ci",
