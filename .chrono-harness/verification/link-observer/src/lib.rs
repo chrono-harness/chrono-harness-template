@@ -128,6 +128,18 @@ fn observe(
     )
 }
 
+fn check_version(tool: &Value, version: &str) -> Result<()> {
+    match &tool["expected_version"] {
+        Value::Null => Ok(()),
+        Value::String(expected)
+            if !expected.trim().is_empty() && expected == version.trim_end() =>
+        {
+            Ok(())
+        }
+        _ => Err("selected Verus version differs from the Linux registration".into()),
+    }
+}
+
 fn collect(
     cmd: &mut Commands,
     stage: &Path,
@@ -141,9 +153,7 @@ fn collect(
 ) -> Result<()> {
     let output = cmd.output;
     let version = String::from_utf8(cmd.run("verus-version", version_args, None, false)?)?;
-    if tool["expected_version"] != version.trim_end() {
-        return Err("selected Verus version differs from the Linux registration".into());
-    }
+    check_version(tool, &version)?;
     let toolchain = version
         .lines()
         .find_map(|l| l.strip_prefix("  Toolchain: "))
