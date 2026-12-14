@@ -81,4 +81,4 @@ tool_versions:
     chrono-test-git-profile: v0.1.9
     chrono-worktree: v0.1.33
 host_release_artifact: {"version": "0.1.28", "linux_sha256": "66c70241fd8b1ec92fca782dd54c09743fbb6c7bcae685c08767ba724e15434f", "macos_sha256": "9f083d92d3dbd76056047739951344c196fe2b48b7a66024bdb38f21b52bfabd"}
-install_resolver_artifact: {"version": "0.1.16-alpha.5", "linux_sha256": "2b32a729835f7818d836343e029c9e7830031655796c4280b7cf1d1b869fc46a", "macos_sha256": "aa7457098c87345b5f66a5b44c09a2cf2ae55755f8d5b8087ac935c8f9e508a6"}
+install_resolver_artifact: {"version": "0.1.28", "linux_sha256": "66c70241fd8b1ec92fca782dd54c09743fbb6c7bcae685c08767ba724e15434f", "macos_sha256": "9f083d92d3dbd76056047739951344c196fe2b48b7a66024bdb38f21b52bfabd"}
