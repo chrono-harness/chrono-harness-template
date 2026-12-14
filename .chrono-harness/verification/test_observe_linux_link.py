@@ -1,14 +1,13 @@
 """Keep the original unittest selectors for the native observer checks."""
 import subprocess
-import sys
 import unittest
 from pathlib import Path
 
 
 class ObserveLinuxLinkTests(unittest.TestCase):
     def _run_native(self):
-        executable = Path(__file__).with_name("link-observer") / "bin" / sys.platform / "observe-linux-link"
-        subprocess.run([executable, "--unittest", self._testMethodName], check=True)
+        launcher = Path(__file__).with_name("launch.sh")
+        subprocess.run(["/bin/sh", launcher, "observe-linux-link", "--unittest", self._testMethodName], check=True)
 
     def test_observes_executed_linker_and_preserves_raw_outputs(self):
         self._run_native()

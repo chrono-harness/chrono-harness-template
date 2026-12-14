@@ -4,6 +4,8 @@
 
 在仓库根目录运行 `mise trust` 和 `mise run harness-setup`。本仓的 `main` 分支使用已发布的正式组件，供创建新仓时使用。`dev` 分支使用组件开发线发布的预览版。各分支将通道写入安装配置，检出对应提交即可复现该通道。安装器按公开发布时间选择该通道的最新发行，并校验当前平台的 SHA-256。Rust 和 Verus 使用模板登记的配套版本。安装成功后取得的版本和 Linux、macOS SHA-256 存在 `.chrono-harness/state/tool-selection/versions.toml`。检出中的 `.config/mise/conf.d/selected-chrono-harness.toml` 为 mise 提供对应的下载地址。读取 GitHub 分页失败时，安装器退出并保留上次成功的选版。
 
+安装、CI 和验证时需要能访问 GitHub Releases。启动器用 `curl` 下载 Linux x86_64 或 macOS arm64 对应的程序，使用 `shasum` 核对固定的 SHA-256，通过后才运行，退出时清理临时文件。编译生成的程序和库不得提交到 Git。
+
 ### 保存各工具的版本选择
 
 首次准备完成后，在干净的 Git 工作区运行 Copier 更新。下面的命令把仓库默认值设为最新测试版，让 `chrono-pr` 跟随最新正式版，并把 `chrono-diagnostics` 固定到 `v0.1.0`。其余已选工具跟随仓库默认值。
