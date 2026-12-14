@@ -141,8 +141,8 @@
   "mise_settings_line": 103,
   "resolver": {
     "output": "mise-tool-with-sed",
-    "version": "0.1.15",
-    "linux_sha256": "13cc8a4f0992f04c5f02da11933b433ad2772895cd161efc90b90be583bb32ac",
-    "macos_sha256": "705cf0996404485bd53c6d9622f0903a010c3e555c58852b1949c48d5a43b21a"
+    "version": "0.1.28",
+    "linux_sha256": "66c70241fd8b1ec92fca782dd54c09743fbb6c7bcae685c08767ba724e15434f",
+    "macos_sha256": "9f083d92d3dbd76056047739951344c196fe2b48b7a66024bdb38f21b52bfabd"
   }
 }
