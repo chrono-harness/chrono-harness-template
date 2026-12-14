@@ -1,17 +1,19 @@
 # 绿色模板首次设置登记
 
-绿色模板新仓的维护者执行 `mise run harness-setup`。通用安装器由 Copier 生成。模板自己的任务调用同一次安装所选的 bootstrap，完成当前 origin 的仓库绑定，并处理宿主选用的检查保留策略。
+绿色模板新仓的维护者执行 `mise run harness-setup`。安装入口沿用 Copier 的下载与校验方式。模板自己的任务调用同一次安装所选的 bootstrap，完成当前 origin 的仓库绑定，并处理宿主选用的检查保留策略。
+
+Git 只跟踪源码、启动器和下载配方。安装器来自 [Distribution v0.1.15](https://github.com/chrono-harness/chrono-harness-distribution/releases/tag/v0.1.15)。`launch.sh` 按系统和架构从 [模板 v0.1.34](https://github.com/chrono-harness/chrono-harness-template/releases/tag/v0.1.34) 取得 `template-host`、`ci-bootstrap`、原有观察器程序或 Python 扩展。每次调用都需要访问 GitHub Releases。共用的 `../installer/fetch.sh` 用 curl 下载到临时文件，shasum 核对 SHA-256。下载失败或摘要不符时退出，不执行或加载文件。调用者负责移除临时文件。更新程序时先发布对应平台的附件，再更新版本和摘要，保留旧版本供已有项目使用。
 
 | 路径 | 负责方与输入 | 使用方与操作 | 成本 |
 | --- | --- | --- | --- |
 | `template_setup.rs` | 绿色模板。此整 crate 包含生产判定、独立边界预期及投影器 | `check.sh` 证明及编译，投影供正常首次设置执行 | 未测 |
 | `../setup.sh`、`setup_io.rs` | 绿色模板。启动器转交同一平台 Rust 程序；它读取 mise 设置、配置与实际工具文件，也接收 CI 的固定安装 Action 输出 | `harness-setup` 和 Harness setup 工作流执行 `prepare-template` 并处理可选的宿主保留脚本 | CI 增加一次已安装程序的摘要核对 |
 | `../../.config/mise/conf.d/template-bootstrap.toml` | 绿色模板。从同一根投影，读取 mise 平台及安装器选择回执或固定配方 | mise 注册 `harness-setup` 并提供实际平台摘要 | 未测 |
-| `../check-template-host.sh`、`host/{linux,darwin}/template-host`、`host_io.rs` | 绿色模板。启动器选择平台程序，Rust 读取首次设置后的链接、mise 工具请求和 PR 配置 | Harness setup 工作流在真实模板仓与派生仓核对当前 GitHub 宿主并读取提醒 | 未测 |
-| `../ci/bootstrap.sh`、`host/{linux,darwin}/ci-bootstrap`、`ci_bootstrap.rs`、`ci_bootstrap_io.rs` | 绿色模板。Rust 读取平台配置、standalone profile、mise 已安装项及目标路径类型 | 工作流无参安装全部登记工具。本地 `--installed` 链接已选项，按实际链接结果调用生成器 | 两个平台程序随模板检出，各自运行时无需编译 |
-| `../install-tools.sh`、`../installer/request.json`、`../installer/{darwin,linux}/chrono-distribution` | 绿色模板维护两个平台的启动路径与 21 项工具清单。Distribution 发行提供 Rust 安装器 | `harness-setup` 选择通道、校验安装文件，再提交选版收据 | 未测 |
+| `../check-template-host.sh`、`launch.sh`、`host_io.rs` | 绿色模板。启动器选择平台程序，Rust 读取首次设置后的链接、mise 工具请求和 PR 配置 | Harness setup 工作流在真实模板仓与派生仓核对当前 GitHub 宿主并读取提醒 | 未测 |
+| `../ci/bootstrap.sh`、`launch.sh`、`ci_bootstrap.rs`、`ci_bootstrap_io.rs` | 绿色模板。Rust 读取平台配置、standalone profile、mise 已安装项及目标路径类型 | 工作流无参安装全部登记工具。本地 `--installed` 链接已选项，按实际链接结果调用生成器 | 按平台下载，无需本地编译 |
+| `../install-tools.sh`、`../installer/request.json`、`../installer/fetch.sh` | 绿色模板维护两个平台的启动路径与 21 项工具清单。Distribution 发行提供 Rust 安装器 | `harness-setup` 选择通道、校验安装文件，再提交选版收据 | 未测 |
 | `../../.config/mise/conf.d/chrono-harness.toml` 与 `../../.config/mise/conf.d/selected-chrono-harness.toml` | 固定工具、摘要及 Copier 投影的动态覆盖 | mise 安装工具，`template-bootstrap.toml` 读取对应平台摘要 | 未测 |
-| `check.sh`、`proof_driver.rs`、`proof_io.rs` | 绿色模板。启动器选择模板自带的平台程序，Rust 调度固定工具、证明根及三份跟踪的投影 | 专用验收仓的 Harness setup 作业在实际首次设置与宿主绑定检查成功后，执行整 crate 证明及逐字比较 | 未测 |
+| `check.sh`、`proof_driver.rs`、`proof_io.rs` | 绿色模板。启动器核对平台发行程序，Rust 调度固定工具、证明根及三份跟踪的投影 | 专用验收仓的 Harness setup 作业在实际首次设置与宿主绑定检查成功后，执行整 crate 证明及逐字比较 | 未测 |
 | `link-observer/Cargo.toml`、`Cargo.lock` 和 `src/main.rs` | 绿色模板。固定 Rust 构建输入并读取 Linux 的 Verus 登记和证明参数 | 专用验收仓用 `check.sh --observe-linux DIR` 启动观察器并生成报告 | 未测 |
 | `link-observer/src/trace.rs`、`files.rs`、`process.rs`、`origin.rs` | 绿色模板。处理 strace、依赖文件、逐跳路径、子进程原件和编译器来源查询 | 观察器写出相同名称的 trace、依赖文件、stdout、stderr、退出状态及报告 | 未测 |
 | `link-observer/src/policy.rs`、`tests.rs` | 绿色模板。生产代码与 Verus 共用转义字节解码和选择规则，Rust 测试模拟外部程序 | `template_setup.rs` 验证同源函数，Ubuntu 验收先运行 Rust 契约测试再采集 | 未测 |
@@ -25,9 +27,9 @@
 
 mise 提供平台、禁用工具的引号列表、安装路径与固定配置。动态回执由安装器按 Linux、macOS 顺序写入。平台合同为 Linux x64 和 macOS arm64。系统 SHA-256 工具报告文件摘要，`cmp` 比较含前缀及换行的完整值。执行期间 mise 位置的可执行文件需保持稳定，临时可执行文件位于本次私有目录。Rust 设置入口传递系统命令、mise、`prepare-template` 以及保留策略脚本的实际失败。成功后的宿主输出与失败时未绑定仓库，由运行真实入口的绿仓验收。
 
-工作流在检出根运行 `sh .chrono-harness/check-template-host.sh "$GITHUB_REPOSITORY" "$HOST_BRANCH" "$CHRONO_PR"`。前两个参数来自当前 GitHub 事件，第三个是按工作流固定 Action 核对 SHA-256 后的程序路径。系统 `readlink -n` 返回链接的目标字节，命令替换使用后缀保留目标内的末尾换行。mise 的 `ls --current --json http:chrono-pr` 返回有效配置所请求的版本，包含已选但缺失的版本，关闭或未选装时返回空数组。jq 解码数组和宿主配置，并用同一种紧凑 JSON 编码比较仓库与分支。固定 Verus 在上述编译参数中加入 `--cfg template_host`，从同一证明根构建两个平台的宿主检查程序。Rust 比较实际链接、选装结果和宿主绑定字节。链接或宿主绑定不符时退出 1。成功时退出 0。读取选择、定位工具、解析 JSON 或读取提醒失败时，保留对应命令的诊断及退出值。派生仓的两个启动器使用随源码分发的平台可执行文件。模板维护者在专用验收仓对固定模板提交运行安装与证明。
+工作流在检出根运行 `sh .chrono-harness/check-template-host.sh "$GITHUB_REPOSITORY" "$HOST_BRANCH" "$CHRONO_PR"`。前两个参数来自当前 GitHub 事件，第三个是按工作流固定 Action 核对 SHA-256 后的程序路径。系统 `readlink -n` 返回链接的目标字节，命令替换使用后缀保留目标内的末尾换行。mise 的 `ls --current --json http:chrono-pr` 返回有效配置所请求的版本，包含已选但缺失的版本，关闭或未选装时返回空数组。jq 解码数组和宿主配置，并用同一种紧凑 JSON 编码比较仓库与分支。固定 Verus 在上述编译参数中加入 `--cfg template_host`，从同一证明根构建两个平台的宿主检查程序。Rust 比较实际链接、选装结果和宿主绑定字节。链接或宿主绑定不符时退出 1。成功时退出 0。读取选择、定位工具、解析 JSON 或读取提醒失败时，保留对应命令的诊断及退出值。派生仓沿用相同的发行地址和固定摘要。模板维护者在专用验收仓对固定模板提交运行安装与证明。
 
-分发登记将两个平台程序列为产品。生成设置入口和宿主检查的证明策略在 `template_setup.rs`。随证明根一起编译的 `setup_io.rs` 执行 mise 读取、固定程序的摘要判定及其后的准备、可选保留和清理。构建时以 `--cfg template_host` 选择这条实际运行路径，原参数和子进程行为通过两平台实测。
+生成设置入口和宿主检查的证明策略在 `template_setup.rs`。随证明根一起编译的 `setup_io.rs` 执行 mise 读取、固定程序的摘要判定及其后的准备、可选保留和清理。构建时以 `--cfg template_host` 选择这条实际运行路径，原参数和子进程行为通过两平台实测。
 
 发布人先核对稳定 PR 最后一个提交的项目检查与来源制品。合并后核对该提交所在的 main 推送检查成功，再在落地提交上发布正式标签。专用仓输入标签解析出的完整提交，Linux 观测器从实际检出读取 HEAD 并核对请求；本地运行时直接读取当前检出。
 

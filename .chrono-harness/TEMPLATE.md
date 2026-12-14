@@ -4,6 +4,8 @@
 
 Run `mise trust` and `mise run harness-setup` at the repository root. New repositories created from `main` install stable tools. The template's `dev` branch uses previews. Setup resolves the newest public release in the configured channel and verifies its SHA-256 for your platform. Rust and Verus use the paired versions in the recipe. See `.chrono-harness/state/tool-selection/versions.toml` for the installed versions and digests. If a GitHub page cannot be read, setup reports the error and preserves the last successful selection.
 
+The launchers use `curl` and `shasum` to download verified tools for Linux x86_64 or macOS arm64 from GitHub Releases. Allow access to release downloads during setup, CI and verification. Each launcher checks its pinned SHA-256 before use and removes its temporary file on exit. Keep compiled tools and libraries out of Git.
+
 The first setup uses Git, mise and system commands. It identifies the GitHub repository and default branch from origin, verifies `chrono-host-bootstrap` and runs `prepare-template`. If that tool is disabled, setup installs a verified temporary copy from the recipe and removes it afterwards.
 
 <a id="language"></a>
