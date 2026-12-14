@@ -180,7 +180,7 @@
       ]
     },
     {
-      "path": ".chrono-harness/installer/darwin/chrono-distribution",
+      "path": ".chrono-harness/installer/fetch.sh",
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
@@ -188,18 +188,10 @@
         {
           "kind": "runtime-input",
           "to": "file:.chrono-harness/install-tools.sh"
-        }
-      ]
-    },
-    {
-      "path": ".chrono-harness/installer/linux/chrono-distribution",
-      "owner": "host",
-      "surface": "product",
-      "cost": "unmeasured",
-      "edges": [
+        },
         {
           "kind": "runtime-input",
-          "to": "file:.chrono-harness/install-tools.sh"
+          "to": "file:.chrono-harness/verification/launch.sh"
         }
       ]
     },
@@ -324,18 +316,36 @@
       "edges": []
     },
     {
-      "path": ".chrono-harness/verification/link-observer/bin/darwin/observe-linux-link",
+      "path": ".chrono-harness/verification/launch.sh",
       "owner": "host",
-      "surface": "test",
+      "surface": "product",
       "cost": "unmeasured",
-      "edges": []
-    },
-    {
-      "path": ".chrono-harness/verification/link-observer/bin/linux/observe-linux-link",
-      "owner": "host",
-      "surface": "test",
-      "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/ci/bootstrap.sh"
+        },
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/setup.sh"
+        },
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/check-template-host.sh"
+        },
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/verification/check.sh"
+        },
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/verification/test_observe_linux_link.py"
+        },
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/verification/observe_linux_link.py"
+        }
+      ]
     },
     {
       "path": ".chrono-harness/verification/link-observer/src/files.rs",
@@ -381,20 +391,6 @@
     },
     {
       "path": ".chrono-harness/verification/link-observer/src/python_trace.rs",
-      "owner": "host",
-      "surface": "test",
-      "cost": "unmeasured",
-      "edges": []
-    },
-    {
-      "path": ".chrono-harness/verification/link-observer/python/darwin/link_observer.abi3.so",
-      "owner": "host",
-      "surface": "test",
-      "cost": "unmeasured",
-      "edges": []
-    },
-    {
-      "path": ".chrono-harness/verification/link-observer/python/linux/link_observer.abi3.so",
       "owner": "host",
       "surface": "test",
       "cost": "unmeasured",
@@ -464,20 +460,6 @@
       "edges": []
     },
     {
-      "path": ".chrono-harness/verification/host/darwin/ci-bootstrap",
-      "owner": "host",
-      "surface": "product",
-      "cost": "unmeasured",
-      "edges": []
-    },
-    {
-      "path": ".chrono-harness/verification/host/linux/ci-bootstrap",
-      "owner": "host",
-      "surface": "product",
-      "cost": "unmeasured",
-      "edges": []
-    },
-    {
       "path": ".chrono-harness/verification/host_io.rs",
       "owner": "host",
       "surface": "test",
@@ -502,20 +484,6 @@
       "path": ".chrono-harness/verification/setup_io.rs",
       "owner": "host",
       "surface": "judge-implementation",
-      "cost": "unmeasured",
-      "edges": []
-    },
-    {
-      "path": ".chrono-harness/verification/host/darwin/template-host",
-      "owner": "host",
-      "surface": "product",
-      "cost": "unmeasured",
-      "edges": []
-    },
-    {
-      "path": ".chrono-harness/verification/host/linux/template-host",
-      "owner": "host",
-      "surface": "product",
       "cost": "unmeasured",
       "edges": []
     },
