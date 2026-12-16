@@ -80,6 +80,6 @@ tool_versions:
     chrono-pr: v0.1.35
     chrono-test-git: v0.1.9
     chrono-test-git-profile: v0.1.9
-    chrono-worktree: v0.1.36-alpha.1
+    chrono-worktree: v0.1.36
 host_release_artifact: {"version": "0.1.28", "linux_sha256": "66c70241fd8b1ec92fca782dd54c09743fbb6c7bcae685c08767ba724e15434f", "macos_sha256": "9f083d92d3dbd76056047739951344c196fe2b48b7a66024bdb38f21b52bfabd"}
 install_resolver_artifact: {"version": "0.1.28", "linux_sha256": "66c70241fd8b1ec92fca782dd54c09743fbb6c7bcae685c08767ba724e15434f", "macos_sha256": "9f083d92d3dbd76056047739951344c196fe2b48b7a66024bdb38f21b52bfabd"}
