@@ -9,6 +9,10 @@ mise trust
 mise run harness-setup
 ```
 
+Setup installs a user timer on local primary checkouts. Every two hours, Worktree checks managed checkouts. Once a checkout has been idle for six hours and meets the other safety conditions, Worktree preserves changes on a local `retained/` branch before removing it. CI and linked checkouts skip installation.
+
+Use `CHRONO_WORKTREE_TIMER=off mise run harness-setup` to skip timer installation. To stop an existing timer, run `mise exec -- chrono-worktree host-maintenance-uninstall --host-root . --label-prefix chrono.worktree` from the primary checkout. Keep the variable set on subsequent setup runs.
+
 When setup needs GitHub release metadata, it uses the supplied CI credentials or your existing `gh` login for github.com. Check it with `gh auth status --hostname github.com`. Without credentials, public queries share GitHub's anonymous rate limit. Keep tokens out of template answers and version files.
 
 Setup reads the GitHub repository and default branch from `origin`. Run `mise current` to see the installed tools. Open `AGENTS.md` or `CLAUDE.md` for this project's working instructions. The project starts in English. You can [switch the generated guides and GitHub forms to Simplified Chinese](.chrono-harness/TEMPLATE.md#language).
