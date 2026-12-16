@@ -555,13 +555,9 @@
     {
       "path": ".chrono-harness/setup-maintenance.sh",
       "owner": "host",
-      "surface": "judge-policy",
+      "surface": "product",
       "cost": "unmeasured",
-      "edges": [],
-      "verification": {
-        "role": "data",
-        "roots": []
-      }
+      "edges": []
     },
     {
       "path": ".chrono-harness/worktree.json",
