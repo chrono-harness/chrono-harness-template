@@ -5,6 +5,7 @@
   "registration_program": "chrono-judge-registration",
   "remote": "origin",
   "initial_remote_default": true,
+  "automatic_cleanup": ".chrono-harness/cleanup.json",
   "git": {
     "program": "git",
     "expected_version": null,

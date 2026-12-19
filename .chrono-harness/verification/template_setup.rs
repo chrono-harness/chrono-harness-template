@@ -254,7 +254,12 @@ template_bootstrap_checksum = """
     print!(r##"
 [tasks.harness-setup]
 description = "Install selected tools and prepare this checkout"
-run = ["sh .chrono-harness/install-tools.sh", "sh .chrono-harness/setup.sh {{{{ os() }}}}-{{{{ arch() }}}}", "sh .chrono-harness/ci/bootstrap.sh --installed"]
+run = [
+    "sh .chrono-harness/install-tools.sh",
+    "sh .chrono-harness/setup.sh {{{{ os() }}}}-{{{{ arch() }}}}",
+    "sh .chrono-harness/ci/bootstrap.sh --installed",
+    "if [ -f .chrono-harness/setup-maintenance.sh ]; then sh .chrono-harness/setup-maintenance.sh; fi",
+]
 "##);
 }
 
