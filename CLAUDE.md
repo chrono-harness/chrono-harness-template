@@ -1,6 +1,6 @@
 # Project guide
 
-[简体中文](.chrono-harness/USAGE.zh-CN.md) · [中文规则原文](https://github.com/chrono-harness/chrono-harness-instructions/blob/8ca5c8c09a47aeececce1a963678d4263520e0eb/rules.json)
+[简体中文](AGENTS.zh-CN.md) · [中文规则原文](https://github.com/chrono-harness/chrono-harness-instructions/blob/8ca5c8c09a47aeececce1a963678d4263520e0eb/rules.json)
 
 Start with the [README](README.md), [tool guide](.chrono-harness/USAGE.md) and [Chrono Harness project index](https://github.com/chrono-harness/chrono-harness-main). For project registration, proof roots and compiler evidence, see [Rust and Verus](.chrono-harness/TEMPLATE.md#rust-verus).
 
