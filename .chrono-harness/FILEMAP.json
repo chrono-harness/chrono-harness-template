@@ -794,6 +794,17 @@
       "symlink": "CLAUDE.md"
     },
     {
+      "path": "AGENTS.zh-CN.md",
+      "owner": "host",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": "CLAUDE.md",
       "owner": "host",
       "surface": "instruction-policy",
