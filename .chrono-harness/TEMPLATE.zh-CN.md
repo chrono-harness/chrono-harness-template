@@ -1,12 +1,16 @@
 # 使用说明
 
-[English](TEMPLATE.md)
+[English](TEMPLATE.md) · [工具入口](USAGE.zh-CN.md) · [返回首页](../README.zh-CN.md)
+
+## 准备宿主
 
 在仓库根目录运行 `mise trust` 和 `mise run harness-setup`。本仓的 `main` 分支使用已发布的正式组件，供创建新仓时使用。`dev` 分支使用组件开发线发布的预览版。各分支将通道写入安装配置，检出对应提交即可复现该通道。安装器按公开发布时间选择该通道的最新发行，并校验当前平台的 SHA-256。Rust 和 Verus 使用模板登记的配套版本。安装成功后取得的版本和 Linux、macOS SHA-256 存在 `.chrono-harness/state/tool-selection/versions.toml`。检出中的 `.config/mise/conf.d/selected-chrono-harness.toml` 为 mise 提供对应的下载地址。读取 GitHub 分页失败时，安装器退出并保留上次成功的选版。
 
 安装、CI 和验证时需要能访问 GitHub Releases。启动器用 `curl` 下载 Linux x86_64 或 macOS arm64 对应的程序，使用 `shasum` 核对固定的 SHA-256，通过后才运行，退出时清理临时文件。编译生成的程序和库不得提交到 Git。
 
-### 保存各工具的版本选择
+<a id="tool-versions"></a>
+
+## 保存各工具的版本选择
 
 首次准备完成后，在干净的 Git 工作区运行 Copier 更新。下面的命令把仓库默认值设为最新测试版，让 `chrono-pr` 跟随最新正式版，并把 `chrono-diagnostics` 固定到 `v0.1.0`。其余已选工具跟随仓库默认值。
 
@@ -26,6 +30,8 @@ mise run harness-setup
 
 首次准备宿主使用 Git、mise 和系统命令。模板会从 origin 识别 GitHub 仓库及其默认分支，再用本次核验过的 `chrono-host-bootstrap` 执行 `prepare-template`。若用户禁用该工具，首次准备仍会从随附配方临时安装一份，校验摘要并在用完后删除。
 
+## 规则、拉取请求和本地报告
+
 本仓默认接纳全部上游规则，可在 `.chrono-harness/rules.json` 按 ID 选择。安装后即可从根 [CLAUDE.md](../CLAUDE.md) 阅读本仓选中的规则与追加说明。
 
 用 `mise exec -- chrono-pr pr-reminders` 查看本地提醒，再运行 `mise exec -- chrono-pr pr-status --pr NUMBER --head-sha SHA` 查询 GitHub。
@@ -41,6 +47,8 @@ uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: --answers
 ```
 
 若最后一次成功的本地完整检查报告也应到期，在同一条命令加上 `-d 'expire_local_check_slots=[".chrono-harness/state/collection/check.json"]'`，将示例路径换成本仓登记的实际报告路径。默认列表为空。需要长期使用的结果应在窗口内转入持久存储。
+
+<a id="project-files"></a>
 
 ## 添加业务文件
 
@@ -65,7 +73,7 @@ jq -n --arg base "$(git rev-parse HEAD^1)" --arg candidate "$(git rev-parse HEAD
   mise exec -- chrono-judge-filemap endpoint-tests
 ```
 
-输出的 `tests` 是本次选中的测试。查看 `findings` 中每个 `level: error` 的路径并修正登记。首次设置的现有文件及其使用方见[验证说明](verification/README.md)。
+输出的 `tests` 是本次选中的测试。查看 `findings` 中每个 `level: error` 的路径并修正登记。首次设置的现有文件及其使用方见[验证说明](verification/README.zh-CN.md)。
 
 <a id="rust-verus"></a>
 
@@ -78,7 +86,9 @@ jq -n --arg base "$(git rev-parse HEAD^1)" --arg candidate "$(git rev-parse HEAD
 3. 在该单元新增操作，工具为 `chrono-judge-registration`，参数为 `["rust-contracts", ".chrono-harness/config.json", "UNIT"]`，其中 `UNIT` 填写项目或脚本 ID。将操作纳入所属测试计划，并从每个生产源码登记 test-execution 边到该计划。新增登记分片时，把分片连到模板的 `test:rust-proof-policy-tests` 计划，使登记变化时核对全仓。
 4. 提交候选后运行 `mise exec -- chrono-harness check`。漏写契约会报告文件、行号、函数，漏调度证明会报告单元和证明操作。查看 Verus 原始结果及编译器的源码绑定，并用行为测试验收真实 I/O 边界。
 
-模板维护者在专用双平台验收作业中，对固定的模板提交验证 setup 生成器及安装使用的 shell 和 mise 投影。[模板维护验证](verification/README.md)
+模板维护者在专用双平台验收作业中，对固定的模板提交验证 setup 生成器及安装使用的 shell 和 mise 投影。[模板维护验证](verification/README.zh-CN.md)
+
+<a id="dependency-updates"></a>
 
 ## 依赖更新
 
