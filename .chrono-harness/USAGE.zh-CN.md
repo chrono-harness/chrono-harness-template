@@ -24,6 +24,10 @@
 
 安装时设置 `CHRONO_WORKTREE_TIMER=off` 可跳过定时安装。停用已有服务时，在主检出运行 `mise exec -- chrono-worktree host-maintenance-uninstall --host-root . --label-prefix chrono.worktree`，以后安装时继续设置该变量。
 
+自管检查的宿主保留已有工作树配置和清理策略。启用定时器前，提交宿主配置 `.chrono-harness/config.json`。将 [worktree.json](worktree.json) 的 `automatic_cleanup` 指向 `.chrono-harness/cleanup.json`，登记策略和安装文件，按本仓产物声明核对 [cleanup.json](cleanup.json) 中的路径。保留已有的恢复和保管规则。
+
+如需同时移除受管策略和安装文件，先交接未完成工作，再用 `-d worktree_maintenance=false` 更新 Copier。
+
 ## 拉取请求与语言
 
 需要查询指定 PR 时，运行 `mise exec -- chrono-pr pr-status --pr NUMBER --head-sha SHA`。有相关本地提醒时，PR 命令会在标准错误流中附上一行提示。

@@ -24,6 +24,10 @@ On the primary checkout, setup installs user maintenance every 7200 seconds from
 
 Set `CHRONO_WORKTREE_TIMER=off` on setup to skip timer installation. To stop an existing timer, run `mise exec -- chrono-worktree host-maintenance-uninstall --host-root . --label-prefix chrono.worktree` in the primary checkout. Keep the variable set on future setup runs.
 
+Copier keeps existing Worktree and cleanup policies when you manage your own checks. Before enabling the timer, commit your host config at `.chrono-harness/config.json`. Set `automatic_cleanup` in [worktree.json](worktree.json) to `.chrono-harness/cleanup.json`, register the policy and installation files, and check the paths in [cleanup.json](cleanup.json) against your artifact declarations. Preserve existing recovery and retention rules.
+
+To remove the managed policy and installation files as well, finish outstanding work and update Copier with `-d worktree_maintenance=false`.
+
 ## Pull requests and language
 
 To check a specific PR on GitHub, run `mise exec -- chrono-pr pr-status --pr NUMBER --head-sha SHA`. PR commands include a short local reminder on stderr when relevant.
