@@ -1,40 +1,56 @@
-# 绿色模板首次设置登记
+<a id="绿色模板首次设置登记"></a>
 
-绿色模板新仓的维护者执行 `mise run harness-setup`。安装入口沿用 Copier 的下载与校验方式。模板自己的任务调用同一次安装所选的 bootstrap，完成当前 origin 的仓库绑定，并处理宿主选用的检查保留策略。
+# Verify first setup in a template repository
 
-Git 只跟踪源码、启动器和下载配方。安装器来自 [Distribution v0.1.15](https://github.com/chrono-harness/chrono-harness-distribution/releases/tag/v0.1.15)。`launch.sh` 按系统和架构从 [模板 v0.1.34](https://github.com/chrono-harness/chrono-harness-template/releases/tag/v0.1.34) 取得 `template-host`、`ci-bootstrap`、原有观察器程序或 Python 扩展。每次调用都需要访问 GitHub Releases。共用的 `../installer/fetch.sh` 用 curl 下载到临时文件，shasum 核对 SHA-256。下载失败或摘要不符时退出，不执行或加载文件。调用者负责移除临时文件。更新程序时先发布对应平台的附件，再更新版本和摘要，保留旧版本供已有项目使用。
+[简体中文](README.zh-CN.md) · [Template guide](../TEMPLATE.md)
 
-| 路径 | 负责方与输入 | 使用方与操作 | 成本 |
-| --- | --- | --- | --- |
-| `template_setup.rs` | 绿色模板。此整 crate 包含生产判定、独立边界预期及投影器 | `check.sh` 证明及编译，投影供正常首次设置执行 | 未测 |
-| `../setup.sh`、`setup_io.rs` | 绿色模板。启动器转交同一平台 Rust 程序；它读取 mise 设置、配置与实际工具文件，也接收 CI 的固定安装 Action 输出 | `harness-setup` 和 Harness setup 工作流执行 `prepare-template` 并处理可选的宿主保留脚本 | CI 增加一次已安装程序的摘要核对 |
-| `../../.config/mise/conf.d/template-bootstrap.toml` | 绿色模板。从同一根投影，读取 mise 平台及安装器选择回执或固定配方 | mise 注册 `harness-setup` 并提供实际平台摘要 | 未测 |
-| `../check-template-host.sh`、`launch.sh`、`host_io.rs` | 绿色模板。启动器选择平台程序，Rust 读取首次设置后的链接、mise 工具请求和 PR 配置 | Harness setup 工作流在真实模板仓与派生仓核对当前 GitHub 宿主并读取提醒 | 未测 |
-| `../ci/bootstrap.sh`、`launch.sh`、`ci_bootstrap.rs`、`ci_bootstrap_io.rs` | 绿色模板。Rust 读取平台配置、standalone profile、mise 已安装项及目标路径类型 | 工作流无参安装全部登记工具。本地 `--installed` 链接已选项，按实际链接结果调用生成器 | 按平台下载，无需本地编译 |
-| `../install-tools.sh`、`../installer/request.json`、`../installer/fetch.sh` | 绿色模板维护两个平台的启动路径与 21 项工具清单。Distribution 发行提供 Rust 安装器 | `harness-setup` 选择通道、校验安装文件，再提交选版收据 | 未测 |
-| `../../.config/mise/conf.d/chrono-harness.toml` 与 `../../.config/mise/conf.d/selected-chrono-harness.toml` | 固定工具、摘要及 Copier 投影的动态覆盖 | mise 安装工具，`template-bootstrap.toml` 读取对应平台摘要 | 未测 |
-| `check.sh`、`proof_driver.rs`、`proof_io.rs` | 绿色模板。启动器核对平台发行程序，Rust 调度固定工具、证明根及三份跟踪的投影 | 专用验收仓的 Harness setup 作业在实际首次设置与宿主绑定检查成功后，执行整 crate 证明及逐字比较 | 未测 |
-| `link-observer/Cargo.toml`、`Cargo.lock` 和 `src/main.rs` | 绿色模板。固定 Rust 构建输入并读取 Linux 的 Verus 登记和证明参数 | 专用验收仓用 `check.sh --observe-linux DIR` 启动观察器并生成报告 | 未测 |
-| `link-observer/src/trace.rs`、`files.rs`、`process.rs`、`origin.rs` | 绿色模板。处理 strace、依赖文件、逐跳路径、子进程原件和编译器来源查询 | 观察器写出相同名称的 trace、依赖文件、stdout、stderr、退出状态及报告 | 未测 |
-| `link-observer/src/policy.rs`、`tests.rs` | 绿色模板。生产代码与 Verus 共用转义字节解码和选择规则，Rust 测试模拟外部程序 | `template_setup.rs` 验证同源函数，Ubuntu 验收先运行 Rust 契约测试再采集 | 未测 |
-| [专用仓验收工作流](https://github.com/chrono-harness/chrono-harness-green-dependency-acceptance/blob/dev/.github/workflows/check.yml) | 绿色模板专用验收仓。固定模板提交、GitHub origin 和默认分支 | 执行两平台首次设置，在 Ubuntu 上采集证明链接输入 | 未测 |
+## First install and downloads
 
-模板检出完成 `mise run harness-setup` 后，用 `sh .chrono-harness/verification/check.sh` 运行首次设置的证明和投影核对。证明根在编译时读入检出中的三份投影，投影器将这些字节与新生成的文件逐一比较。修改证明定义后给该命令加 `--write` 刷新三份投影。证明使用固定配方中的 Verus `0.2026.12.06.d8ac11a`、同发行 vstd 与 Rust `1.100.1`，参数为 `--no-cheating --no-external-by-default --compile --edition=2021`，证明根为 `template_setup.rs`。运行输出由 Verus 和比较命令直接提供。临时编译物由命令退出时清理。
+Run `mise run harness-setup` at the root. The installer follows Copier's download and verification procedure. The template task uses the bootstrap selected in that installation to bind the host to its current origin and apply any local check retention policy.
 
-专用验收仓的 Ubuntu 作业在同一次证明编译中请求链接依赖文件，并用镜像提供的 strace 记录进程执行和 Rust 编译器库的实际打开路径。`observation.json` 保存经检出核对的模板提交、工具链、目标、各文件的原路径、逐跳符号链接、摘要和长度。作业在 `chrono-setup-linux-link` 制品中保留原始 trace、依赖文件、命令、退出状态和 stdout／stderr 一天，供 #151 核对 Linux 输入。报告的 `observer.version` 与 `observer.executable` 记录正在运行的 Rust 观察器。旧报告的 `python` 字段记录其解释器。观测失败会使该步骤失败，并保留已有输出。维护者可直接运行无参数的 `check.sh` 核对投影。
+Git tracks the sources, launchers and download recipes. The installer comes from [Distribution v0.1.15](https://github.com/chrono-harness/chrono-harness-distribution/releases/tag/v0.1.15). Each invocation of `launch.sh` needs access to GitHub Releases. It selects `template-host`, `ci-bootstrap`, the original observer or the Python extension for the platform from [template v0.1.34](https://github.com/chrono-harness/chrono-harness-template/releases/tag/v0.1.34). The shared `../installer/fetch.sh` uses curl to download a temporary file and shasum to check its SHA-256. A download or digest failure stops execution before the file can run or load. The caller removes the temporary file. Publish new platform assets before updating versions and digests. Keep old releases available to existing hosts.
 
-工作流使用安装 Action 的可执行文件和配方路径运行 `sh .chrono-harness/setup.sh "$platform" "$BOOTSTRAP" "$BOOTSTRAP_PIN"`。本地任务只传入平台。脚本在执行前核对实际二进制的 SHA-256。
+## Files and responsibilities
 
-mise 提供平台、禁用工具的引号列表、安装路径与固定配置。动态回执由安装器按 Linux、macOS 顺序写入。平台合同为 Linux x64 和 macOS arm64。系统 SHA-256 工具报告文件摘要，`cmp` 比较含前缀及换行的完整值。执行期间 mise 位置的可执行文件需保持稳定，临时可执行文件位于本次私有目录。Rust 设置入口传递系统命令、mise、`prepare-template` 以及保留策略脚本的实际失败。成功后的宿主输出与失败时未绑定仓库，由运行真实入口的绿仓验收。
+The template owns the following inputs unless the table names another owner. Costs are unmeasured except where stated.
 
-工作流在检出根运行 `sh .chrono-harness/check-template-host.sh "$GITHUB_REPOSITORY" "$HOST_BRANCH" "$CHRONO_PR"`。前两个参数来自当前 GitHub 事件，第三个是按工作流固定 Action 核对 SHA-256 后的程序路径。系统 `readlink -n` 返回链接的目标字节，命令替换使用后缀保留目标内的末尾换行。mise 的 `ls --current --json http:chrono-pr` 返回有效配置所请求的版本，包含已选但缺失的版本，关闭或未选装时返回空数组。jq 解码数组和宿主配置，并用同一种紧凑 JSON 编码比较仓库与分支。固定 Verus 在上述编译参数中加入 `--cfg template_host`，从同一证明根构建两个平台的宿主检查程序。Rust 比较实际链接、选装结果和宿主绑定字节。链接或宿主绑定不符时退出 1。成功时退出 0。读取选择、定位工具、解析 JSON 或读取提醒失败时，保留对应命令的诊断及退出值。派生仓沿用相同的发行地址和固定摘要。模板维护者在专用验收仓对固定模板提交运行安装与证明。
+| Input | Producer and consumer | Operation |
+| --- | --- | --- |
+| `template_setup.rs` | One crate contains production decisions, independent boundary expectations and the generator | `check.sh` proves and compiles the crate. First setup uses the generated files. |
+| `../setup.sh`, `setup_io.rs` | The launcher calls the platform Rust program. It reads mise, configuration, actual tools and pinned CI action outputs. | The setup task and acceptance workflow run `prepare-template` and optional retention. CI adds one installed-program digest check. |
+| `../../.config/mise/conf.d/template-bootstrap.toml` | Generated from the same root using the mise platform and installer receipt or fixed recipe | Registers the setup task and supplies the selected digest. |
+| `../check-template-host.sh`, `launch.sh`, `host_io.rs` | Rust reads the links, mise requests and PR config after setup | The acceptance workflow checks the template and derived hosts against GitHub and reads reminders. |
+| `../ci/bootstrap.sh`, `launch.sh`, `ci_bootstrap.rs`, `ci_bootstrap_io.rs` | Rust reads the platform configuration, standalone profile, installed tools and target path types | CI installs the registered tools with no arguments. Local `--installed` links selected tools and runs generation when the links allow it. Platform downloads avoid a local build. |
+| `../install-tools.sh`, `../installer/request.json`, `../installer/fetch.sh` | Two platform launch paths and a list of 21 tools use the Rust installer from Distribution | Setup selects a channel, verifies installed files and commits a version receipt. |
+| `../../.config/mise/conf.d/chrono-harness.toml`, `selected-chrono-harness.toml` in that directory | Fixed tool versions and digests plus Copier's dynamic overrides | mise installs them and `template-bootstrap.toml` reads the platform digest. |
+| `check.sh`, `proof_driver.rs`, `proof_io.rs` | The launcher verifies a platform release. Rust schedules the pinned tools, proof root and three tracked outputs. | The acceptance workflow proves the crate and compares bytes after first setup and host verification. |
+| `link-observer/Cargo.toml`, `Cargo.lock`, `src/main.rs` | Pinned Rust inputs and Linux Verus registration and proof arguments | The acceptance job runs `check.sh --observe-linux DIR` to generate a report. |
+| `link-observer/src/trace.rs`, `files.rs`, `process.rs`, `origin.rs` | The observer processes strace output, dependency files, link hops, child results and compiler provenance | It records the trace, dependency files, stdout, stderr, exit status and report under their established names. |
+| `link-observer/src/policy.rs`, `tests.rs` | Production and Verus share escape decoding and selection rules. Rust tests mock external commands. | `template_setup.rs` verifies those functions. Ubuntu runs the contract tests before collection. |
+| [Acceptance workflow](https://github.com/chrono-harness/chrono-harness-green-dependency-acceptance/blob/dev/.github/workflows/check.yml) | The dedicated acceptance repository pins the template commit, GitHub origin and default branch | Both platforms exercise first setup. Ubuntu collects link inputs for the proof. |
 
-生成设置入口和宿主检查的证明策略在 `template_setup.rs`。随证明根一起编译的 `setup_io.rs` 执行 mise 读取、固定程序的摘要判定及其后的准备、可选保留和清理。构建时以 `--cfg template_host` 选择这条实际运行路径，原参数和子进程行为通过两平台实测。
+## Check the proof and generated files
 
-发布人先核对稳定 PR 最后一个提交的项目检查与来源制品。合并后核对该提交所在的 main 推送检查成功，再在落地提交上发布正式标签。专用仓输入标签解析出的完整提交，Linux 观测器从实际检出读取 HEAD 并核对请求；本地运行时直接读取当前检出。
+After setup in the template checkout, run `sh .chrono-harness/verification/check.sh`. The proof root embeds three tracked files at compile time. The generator compares their bytes with fresh output. After changing the proof definition, use `--write` to regenerate the setup script, mise task and host check in that order.
 
+The proof uses `template_setup.rs`, Verus `0.2026.12.06.d8ac11a`, vstd from that release and Rust `1.100.1`. The flags are `--no-cheating --no-external-by-default --compile --edition=2021`. Inspect Verus and comparison output directly. The two-platform `template-host` includes the proof driver. Verus checks the mode, first operation, stop on failure and subsequent ordering. The default mode proves then compares. The Linux observation mode runs Cargo tests and a build before starting the observer. All modes clean up their private directory on exit. Command replays on Ubuntu and macOS check arguments, working directory, streams, exit status, cleanup and partial output after interruption.
 
-CI 启动器随同模板交付，以便从尚未安装 mise 的干净宿主运行。它将原脚本路径和参数交给本机程序。Rust 保留固定 mise 的下载、SHA-256 校验、工具链接的声明顺序和错误退出。独立运行时只要已链接 `chrono-ci` 和 `chrono-harness`，本地 `--installed` 就会通过该链接生成工作流。Verus 的 `--cfg template_ci_bootstrap` 从同一证明根构建 Linux x86-64 和 macOS arm64 原生程序，验证平台、模式、工具名、已有目标保护、选装和生成条件。下载、命令退出及真实文件变化通过原启动器和两平台程序对照。
+Ubuntu requests linker dependencies in the same compilation and uses strace from the runner image to record process launches and actual Rust compiler library opens. `observation.json` records the verified checkout, toolchain, target, original paths, symlink hops, digests and lengths. Inspect `observer.version` and `observer.executable` for the Rust observer. Older reports identify the interpreter in `python`. For [#151](https://github.com/chrono-harness/chrono-harness-template/issues/151), the `chrono-setup-linux-link` artifact keeps the raw trace, dependency files, commands, exits and streams for one day. A failed observation fails the step and preserves available output. Run the default check to verify generated files separately.
 
+## Check installation and host identity
 
-证明驱动随已有两平台 `template-host` 分发，从 `sh .chrono-harness/verification/check.sh` 进入。Verus 验证模式、首个操作、失败停止及后续操作顺序。无参模式先证明再比较，`--write` 按 setup、mise、宿主检查的顺序写入，`--observe-linux DIR` 在 Cargo test 和 build 成功后交给链接观察器。三个模式都使用同一私有目录并在退出时清理。Ubuntu 和 macOS 的原命令回放核对参数、工作目录、输出流、退出码、清理与中途失败留下的投影。
+The acceptance workflow runs `sh .chrono-harness/setup.sh "$platform" "$BOOTSTRAP" "$BOOTSTRAP_PIN"` with the executable and recipe paths from the install action. Local setup passes only the platform. Both verify the actual executable before running it.
+
+mise supplies the platform, quoted list of disabled tools, installation paths and fixed configuration. Receipts list Linux x64 then macOS arm64. The system SHA-256 tool computes the digest and `cmp` compares the full value including prefix and newline. Installed executables must stay stable during use. Temporary executables live in the private run directory. The Rust entry passes through failures from system commands, mise, `prepare-template` and retention scripts. Acceptance checks the bound result on success and the absence of a binding on failure.
+
+From the checkout root the workflow runs `sh .chrono-harness/check-template-host.sh "$GITHUB_REPOSITORY" "$HOST_BRANCH" "$CHRONO_PR"`. The first two arguments come from the GitHub event. The third points to the program verified against the pinned action. `readlink -n` supplies target bytes. A suffix protects trailing newlines during command substitution. `mise ls --current --json http:chrono-pr` reports requested versions including missing installs, or an empty array when disabled or absent. jq decodes this and the host config and compares the repository and branch in the same compact JSON encoding.
+
+The host build adds `--cfg template_host` to the same Verus root and flags. Rust compares the actual links, tool selection and host binding. Success exits 0. A link or binding mismatch exits 1. Failures reading selections or reminders, locating tools or parsing JSON preserve the command's diagnostics and exit value. Derived repositories use the same release URLs and digests. The template's dedicated acceptance job installs and proves a pinned commit.
+
+`template_setup.rs` defines the generation and verification policy. The compiled `setup_io.rs` reads mise, checks the pinned program digest, prepares the host and handles optional retention and cleanup. The host build selects this execution path. Both platforms exercise argument and child-process behavior.
+
+## Release and CI bootstrap
+
+Check the project results and source artifact for the last commit of the stable PR. After merge, confirm the main push covering that commit passed. Tag the actual landing commit. The acceptance repository takes the full commit resolved from the tag. The Linux observer compares the request against the checkout's HEAD. A local invocation reads its current checkout.
+
+The packaged CI launcher works in a fresh host without mise. It passes the original script path and arguments to the native program. Rust preserves the pinned mise download, SHA-256 check, declared link order and error exits. Local standalone `--installed` uses the linked `chrono-ci` and `chrono-harness` to generate workflows when both exist. Verus builds Linux x86_64 and macOS arm64 programs with `--cfg template_ci_bootstrap` on the same root. It verifies platform, mode, tool names, existing-target protection, selection and generation conditions. Compare downloads, command exits and actual file changes through the original launcher on both platforms.

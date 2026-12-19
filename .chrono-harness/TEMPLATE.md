@@ -1,8 +1,10 @@
 # Using the repository template
 
-[简体中文](TEMPLATE.zh-CN.md)
+[简体中文](TEMPLATE.zh-CN.md) · [Tool guide](USAGE.md) · [Return to the README](../README.md)
 
-Run `mise trust` and `mise run harness-setup` at the repository root. New repositories created from `main` install stable tools. The template's `dev` branch uses previews. Setup resolves the newest public release in the configured channel and verifies its SHA-256 for your platform. Rust and Verus use the paired versions in the recipe. See `.chrono-harness/state/tool-selection/versions.toml` for the installed versions and digests. If a GitHub page cannot be read, setup reports the error and preserves the last successful selection.
+## Prepare the host
+
+Run `mise trust` and `mise run harness-setup` at the repository root. New repositories created from `main` install stable tools. The template's `dev` branch uses previews. Setup resolves the newest public release in the configured channel and verifies its SHA-256 for your platform. Rust and Verus use the paired versions in the recipe. See `.chrono-harness/state/tool-selection/versions.toml` for the installed versions and digests. The [mise selection file](../.config/mise/conf.d/selected-chrono-harness.toml) provides download URLs. If a GitHub page cannot be read, setup reports the error and preserves the last successful selection.
 
 The launchers use `curl` and `shasum` to download verified tools for Linux x86_64 or macOS arm64 from GitHub Releases. Allow access to release downloads during setup, CI and verification. Each launcher checks its pinned SHA-256 before use and removes its temporary file on exit. Keep compiled tools and libraries out of Git.
 
@@ -12,7 +14,7 @@ The first setup uses Git, mise and system commands. It identifies the GitHub rep
 
 ## Project language
 
-The GitHub template opens in English. Read the [Chinese guide](TEMPLATE.zh-CN.md) at any time. After the first setup, commit your host configuration. In a clean working tree, switch the generated working guide, inherited rules and GitHub forms with:
+The GitHub template opens in English. Read the [Chinese guide](TEMPLATE.zh-CN.md) at any time. After the first setup, commit your host configuration. In a clean working tree, use Copier to switch the generated working guide, inherited rules and GitHub forms.
 
 ```sh
 uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: --answers-file .chrono-harness/template-answers.yml -d language=zh-CN
@@ -23,9 +25,11 @@ Use `-d language=en` to switch back. Commit the generated files and answers toge
 
 <a id="tool-versions"></a>
 
+<a id="保存各工具的版本选择"></a>
+
 ## Save tool versions
 
-To use preview versions by default, follow stable releases of `chrono-pr` and pin `chrono-diagnostics`, run:
+To use preview versions by default, follow stable releases of `chrono-pr` and pin `chrono-diagnostics`, update the saved choices in a clean checkout.
 
 ```sh
 uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: \
@@ -39,13 +43,23 @@ Commit the answers and generated files for other checkouts and CI. Each selected
 
 ## Rules, pull requests and local reports
 
+This host selects all rules by default.
+
 Select upstream rules by ID in `.chrono-harness/rules.json`. Read them and the host additions in [CLAUDE.md](../CLAUDE.md). Use `mise exec -- chrono-pr pr-reminders` for local reminders and `mise exec -- chrono-pr pr-status --pr NUMBER --head-sha SHA` to query GitHub. The repository and default branch come from origin and the platform event or remote HEAD. Configure required checks and deadlines in `.chrono-harness/pr-policy.json`.
 
 Create a GitHub issue to use the roadmap. The milestone workflow follows the default branch. Set a version in `.chrono-harness/release.json` to group issues by release.
 
-If your project uses the runner to retain local reports, run the same Copier update with `-d local_check_retention=true`, run setup and commit the generated retention policy. To expire a successful full report, add e.g. `-d 'expire_local_check_slots=[".chrono-harness/state/collection/check.json"]'` with the registered report path. The default list is empty. Copy reports you need to keep to durable storage within the configured window.
+If your project uses the runner to retain local reports, run the same Copier update with `-d local_check_retention=true`, run setup and commit the generated retention policy. To expire a successful full report, add e.g. `-d 'expire_local_check_slots=[".chrono-harness/state/collection/check.json"]'` with the registered report path. For example, enable retention after committing first setup.
+
+```sh
+uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: --answers-file .chrono-harness/template-answers.yml -d local_check_retention=true
+```
+
+The default list is empty. Copy reports you need to keep to durable storage within the configured window.
 
 <a id="project-files"></a>
+
+<a id="添加业务文件"></a>
 
 ## Register project files
 
@@ -61,7 +75,7 @@ Run `mise exec -- chrono-harness check` from the repository root. GitHub checks 
 
 The dedicated green-template acceptance repository verifies installation on Ubuntu and macOS. Existing hosts that adopted the template installation workflow can remove it and its required setup check from their PR policy and branch protection. [Installation acceptance](https://github.com/chrono-harness/chrono-harness-green-dependency-acceptance)
 
-To see which tests two registered commits select:
+Compare the current commit to its first parent to see which tests the two registrations select.
 
 ```bash
 set -o pipefail
@@ -87,11 +101,13 @@ The template maintainers verify the setup generator and its installed shell and 
 
 <a id="dependency-updates"></a>
 
+<a id="依赖更新"></a>
+
 ## Dependency updates
 
 The template checks GitHub Actions daily against the repository's default branch. Enable **Allow auto-merge** on GitHub and require the PR checks for that branch to merge green Dependabot updates automatically. The roadmap uses the release verifier pinned on that branch.
 
-After committing the first setup, supply a YAML data file with a `dependabot_updates` list using native v2 fields such as `package-ecosystem`, `directory` or `directories` and `schedule`. To check weekly, set `schedule.interval` to `weekly`. Apply the complete list with:
+After committing the first setup, supply a YAML data file with a `dependabot_updates` list using native v2 fields such as `package-ecosystem`, `directory` or `directories` and `schedule`. To check weekly, set `schedule.interval` to `weekly`. Save the complete list in `updates.yml` and apply it.
 
 ```sh
 uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: --answers-file .chrono-harness/template-answers.yml --data-file updates.yml
