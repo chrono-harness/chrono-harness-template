@@ -9,6 +9,10 @@ mise trust
 mise run harness-setup
 ```
 
+首次安装会为本地主检出登记用户定时服务。Worktree 每两小时检查一次受管工作树。连续空闲满六小时且满足其他安全条件后，先把改动保存到本地 `retained/` 分支，再移除工作树。CI 和关联工作树跳过安装。
+
+运行 `CHRONO_WORKTREE_TIMER=off mise run harness-setup` 可跳过定时安装。停用现有服务时，在主检出运行 `mise exec -- chrono-worktree host-maintenance-uninstall --host-root . --label-prefix chrono.worktree`，之后每次安装都保留这个环境变量。
+
 安装器查询 GitHub 发行时沿用显式 CI 凭据或本机 `gh` 的 github.com 登录。可运行 `gh auth status --hostname github.com` 核对。没有凭据时，公开查询共用 GitHub 的匿名配额。请勿把令牌写入模板答案或版本文件。
 
 从 `main` 创建的仓库按模板记录的精确版本安装各正式组件。`dev` 分支使用组件预览版。安装时校验当前平台的 SHA-256。可用 Copier 为各工具分别保存正式版、测试版或精确标签，也可在单次安装时覆盖这些选择。[混合选版与单次覆盖示例](.chrono-harness/TEMPLATE.zh-CN.md#保存各工具的版本选择) · [默认工具发行进度](https://github.com/chrono-harness/chrono-harness-main/issues/15)
