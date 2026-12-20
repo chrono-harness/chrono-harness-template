@@ -142,6 +142,12 @@
         "sha256": "e9dbd25cf57a86a7567076d8c6872bfacab925c362ae3e9c032bbd63ca1b6fce"
       },
       {
+        "id": "installed-diagnostics",
+        "location": ".chrono-harness/bin/chrono-diagnostics",
+        "presence": "present",
+        "sha256": "ea85af8c761de0424eb2fe186ddaca28ec77615849eae37bb56cab4c9d7835ed"
+      },
+      {
         "id": "installed-judge-ci",
         "location": ".chrono-harness/bin/chrono-judge-ci",
         "presence": "present",
@@ -263,6 +269,8 @@
           "input:installed-ci",
           "tool:chrono-judge-ci",
           "input:installed-judge-ci",
+          "tool:chrono-diagnostics",
+          "input:installed-diagnostics",
           "tool:chrono-inputs",
           "input:installed-inputs",
           "tool:git",
@@ -403,6 +411,14 @@
     {
       "id": "chrono-judge-workflow",
       "program": ".chrono-harness/bin/chrono-judge-workflow",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ]
+    },
+    {
+      "id": "chrono-diagnostics",
+      "program": ".chrono-harness/bin/chrono-diagnostics",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
