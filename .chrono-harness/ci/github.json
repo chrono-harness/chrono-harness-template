@@ -13,6 +13,7 @@
     "push_branches": [
       "dev",
       "main",
+      "integration/template-stable",
       ":default"
     ],
     "pull_request_branches": [
