@@ -1,8 +1,8 @@
 # 绿色模板首次设置登记
 
-模板维护者从当前 `main` 快进专用的 `integration/template-stable`，再把稳定候选快进到该分支。在同一提交上核对 `check / push` 和指向 `main` 的 PR 检查。新建分支的首次推送单独处理，不能替代前后提交检查。
+模板维护者向 `integration/template-stable` 提交稳定候选 PR。合并后，在同一落地提交上核对 `check / push` 和指向 `main` 的 PR 检查。推送检查会读取原 PR 的检测凭据，直接推送候选缺少该凭据。
 
-首次安装先绑定宿主，再由 `ci/bootstrap.sh --installed` 核对原始模板身份、当前绑定与远端。派生仓只移除原样继承的模板推送选择，再交给 `chrono-ci generate`。已有绑定的自选列表不变，默认分支同名时仍由 `:default` 选中。在提交首次绑定前，不要向派生仓的同名分支推送，旧工作流会拒绝未绑定的执行。
+首次安装先绑定宿主，再由 `ci/bootstrap.sh --installed` 核对原始模板身份、当前绑定与远端。派生仓只移除原样继承的模板推送与 PR 目标选择，再交给 `chrono-ci generate`。已有绑定的自选列表不变，默认分支同名时仍由 `:default` 选中。在提交首次绑定前，不要向派生仓的同名分支推送，旧工作流会拒绝未绑定的执行。
 
 绿色模板新仓的维护者执行 `mise run harness-setup`。安装入口沿用 Copier 的下载与校验方式。模板自己的任务调用同一次安装所选的 bootstrap，完成当前 origin 的仓库绑定，并处理宿主选用的检查保留策略。
 

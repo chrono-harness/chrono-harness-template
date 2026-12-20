@@ -5,8 +5,12 @@ branch=integration/template-stable
 template=chrono-harness/chrono-harness-template
 
 # A copied workflow can receive a push before the first local setup.
-if [ "${GITHUB_ACTIONS:-}" = true ] && [ "${GITHUB_EVENT_NAME:-}" = push ] &&
-    [ "${GITHUB_REF:-}" = "refs/heads/$branch" ]; then
+case ${GITHUB_EVENT_NAME:-} in
+    push) destination=${GITHUB_REF:-} ;;
+    pull_request) destination=refs/heads/${GITHUB_BASE_REF:-} ;;
+    *) destination= ;;
+esac
+if [ "${GITHUB_ACTIONS:-}" = true ] && [ "$destination" = "refs/heads/$branch" ]; then
     grep -Fxq "repository: \"${GITHUB_REPOSITORY:?missing repository}\"" "$answers" || {
         echo 'Run harness-setup and commit the host binding before using this branch.' >&2
         exit 1
@@ -15,7 +19,7 @@ fi
 
 # prepare-template binds the new host before --installed generates its workflow.
 # Only the template's own initial registration transfers to the new owner.
-bind_template_push() {
+bind_template_branches() {
     config=.chrono-harness/ci/github.json
     # An already bound checkout owns every branch it selects, including a namesake.
     git grep -q "^repository: \"$template\"$" HEAD -- "$answers" || {
@@ -35,27 +39,28 @@ bind_template_push() {
     }
     [ "$owner" != "$template" ] || return 0
     [ ! -L "$config" ] && [ -f "$config" ] || return 1
-    jq -e --arg template "$template" --arg branch "$branch" '
+    staged=$(mktemp "$config.XXXXXXXX") || return $?
+    if jq -e --arg template "$template" --arg branch "$branch" '
+        def bind: if . == ["dev", "main", $branch, ":default"] then . - [$branch] else . end;
         if .template_branch_binding.template_repository != $template then
             error("unexpected template repository")
-        else .collection.push_branches == ["dev", "main", $branch, ":default"] end
-    ' "$config" >/dev/null || {
-        result=$?
-        [ "$result" = 1 ] && return 0
-        return "$result"
-    }
-    git diff --quiet HEAD -- "$config" || return 1
-    staged=$(mktemp "$config.XXXXXXXX") || return $?
-    if jq --arg branch "$branch" '.collection.push_branches -= [$branch]' "$config" >"$staged" &&
-        mv "$staged" "$config"; then
-        return 0
+        else (.collection.push_branches, .collection.pull_request_branches) |= bind end
+    ' "$config" >"$staged"; then
+        if cmp -s "$staged" "$config"; then
+            rm -f "$staged"
+            return 0
+        fi
+        if git diff --quiet HEAD -- "$config" && mv "$staged" "$config"; then
+            return 0
+        fi
+        echo 'Preserve local CI edits before binding the template.' >&2
     fi
     rm -f "$staged"
     return 1
 }
 
 if [ "$#" -eq 1 ] && [ "$1" = --installed ]; then
-    bind_template_push || exit $?
+    bind_template_branches || exit $?
 fi
 if [ "${GITHUB_ACTIONS:-}" != true ] || [ "$#" -ne 0 ]; then
     exec /bin/sh "$launcher" ci-bootstrap "$0" "$@"
