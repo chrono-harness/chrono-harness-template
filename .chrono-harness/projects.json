@@ -33,7 +33,6 @@
             "2",
             "--output-json",
             "--compile",
-            "--edition=2021",
             "--emit=link={operation_state}/template.rlib,dep-info={operation_state}/template.rlib.d",
             ".chrono-harness/verification/template_setup.rs",
             "-o",
