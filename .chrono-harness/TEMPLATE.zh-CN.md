@@ -81,6 +81,8 @@ jq -n --arg base "$(git rev-parse HEAD^1)" --arg candidate "$(git rev-parse HEAD
 
 绿色模板启用 Copier 的 `rust_contracts` 选项。项目或源码登记发生变化时，正常检查用已安装的登记判官执行 `rust-contracts .chrono-harness/config.json`，核对全部已登记的生产单元，包含混合语言项目和脚本使用的 Rust 源码。运行 `mise exec -- chrono-judge-registration filemap .chrono-harness/FILEMAP.json` 可查看合并分片后的文件登记。
 
+模板自己的[证明根](verification/template_setup.rs) 使用已有的 `rust-proof-policy` 单元。计划先运行 `validate.rust-proofs`，再运行 `verify.template-setup`。修改 Rust 模块或三个编译时嵌入的投影文件之一，都会选中该计划。可在编译依赖回执里核对这些输入。[安装验收](verification/README.zh-CN.md) 还会重新生成投影并逐字节比较。
+
 1. 从产品规范中选定可观察结果和边界条件。在实际判断的生产函数上用 `verus! { ... }` 或 `#[cfg_attr(verus_keep_ghost, verus_spec(...))]` 写后置条件。函数只负责外部 I/O 或协议转换时，在声明紧邻的上一行写 `// verus-boundary <sha256> <理由>`，说明实际边界。诊断提供函数的 token 摘要。摘要变化时重新核对该函数的行为。
 2. 在所属单元中登记 Verus 操作，使用 `--no-cheating`、`--no-external-by-default`、完整证明根和编译输出合同。在 FILEMAP 为生产源码登记 `product` 表面、所属单元或 runtime-input 边，以及相应的 `verification.roots`。让所属测试计划调度每个根。
 3. 在该单元新增操作，工具为 `chrono-judge-registration`，参数为 `["rust-contracts", ".chrono-harness/config.json", "UNIT"]`，其中 `UNIT` 填写项目或脚本 ID。将操作纳入所属测试计划，并从每个生产源码登记 test-execution 边到该计划。新增登记分片时，把分片连到模板的 `test:rust-proof-policy-tests` 计划，使登记变化时核对全仓。
