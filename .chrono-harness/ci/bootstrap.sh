@@ -1,7 +1,7 @@
 #!/bin/sh
 launcher="$(/usr/bin/dirname "$0")/../verification/launch.sh"
 answers=.chrono-harness/template-answers.yml
-branch=integration/template-stable
+branch=integration/template-promotion
 template=chrono-harness/chrono-harness-template
 
 # A copied workflow can receive a push before the first local setup.

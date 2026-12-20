@@ -19,7 +19,7 @@ dependabot_updates:
     package-ecosystem: github-actions
     schedule:
         interval: daily
-dev_branch: "integration/template-stable"
+dev_branch: "integration/template-promotion"
 features:
 - cache
 - ci

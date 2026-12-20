@@ -13,13 +13,13 @@
     "push_branches": [
       "dev",
       "main",
-      "integration/template-stable",
+      "integration/template-promotion",
       ":default"
     ],
     "pull_request_branches": [
       "dev",
       "main",
-      "integration/template-stable",
+      "integration/template-promotion",
       ":default"
     ],
     "branch_creation_base_ref": ":default",
@@ -94,7 +94,7 @@
     },
     "worktree_origin": {
       "promotions": {
-        "main": "integration/template-stable"
+        "main": "integration/template-promotion"
       },
       "retained_inputs": ".chrono-harness/state/inputs/retained.json",
       "baseline_tool_recipe": ".config/mise/conf.d/chrono-harness.toml",
