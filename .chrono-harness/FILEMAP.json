@@ -78,7 +78,12 @@
       "owner": "host",
       "surface": "test",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ]
     },
     {
       "path": ".chrono-harness/ci/bootstrap.sh",
@@ -307,7 +312,12 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ]
     },
     {
       "path": ".chrono-harness/template-answers.yml",
@@ -699,7 +709,12 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ]
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug.yml",
