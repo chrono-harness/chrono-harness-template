@@ -1,5 +1,9 @@
 # Chrono Harness 仓库起点
 
+跨库维护需要选用支持 `--scope` 的 Worktree 安装器和定时程序。在可信主检出运行 `CHRONO_WORKTREE_SCOPE=/absolute/scope.json mise run harness-setup`。范围文件由本机维护人员保管。首次安装未指定范围时只维护当前克隆。
+
+先用 `{"schema":"chrono-worktree-scope/v1","roots":["/work/projects"],"owners":[]}` 替换示例路径做只读盘点。要授权维护，请[逐一登记可信主检出](https://github.com/chrono-harness/chrono-harness-worktree#readme)，并将关联树所在位置纳入范围。核对 `maintenance_scope`、错误和各仓原始回执。更改范围或退回单仓前先卸载已有服务。
+
 [English](README.md)
 
 点击 GitHub 的 **Use this template → Create a new repository**，创建并克隆你的仓库。安装 mise 后，在仓库根目录执行以下命令。

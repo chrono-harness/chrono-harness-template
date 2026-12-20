@@ -1,5 +1,9 @@
 # 绿色模板首次设置登记
 
+模板稳定线以 `integration/template-promotion` 为工作流目标。维护者先向它提交 PR，合并并等到 `check / push` 成功。推送检查读取原 PR 的检测凭据。避免同时从同一工作分支打开指向其他目标的 PR，以免 GitHub 改变检测凭据的关联。再用同一落地提交完成指向 `main` 的 PR 检查，并按登记的 `promotions` 快进。默认分支仍为 `main`。
+
+首次安装先绑定宿主，再由 `ci/bootstrap.sh --installed` 核对原始模板身份、当前绑定与远端。派生仓只移除原样继承的模板推送与 PR 目标选择，再交给 `chrono-ci generate`。已有绑定的自选列表不变，默认分支同名时仍由 `:default` 选中。在提交首次绑定前，不要向派生仓的同名分支推送，旧工作流会拒绝未绑定的执行。
+
 绿色模板新仓的维护者执行 `mise run harness-setup`。安装入口沿用 Copier 的下载与校验方式。模板自己的任务调用同一次安装所选的 bootstrap，完成当前 origin 的仓库绑定，并处理宿主选用的检查保留策略。
 
 Git 只跟踪源码、启动器和下载配方。安装器来自 [Distribution v0.1.15](https://github.com/chrono-harness/chrono-harness-distribution/releases/tag/v0.1.15)。`launch.sh` 按系统和架构从 [模板 v0.1.34](https://github.com/chrono-harness/chrono-harness-template/releases/tag/v0.1.34) 取得 `template-host`、`ci-bootstrap`、原有观察器程序或 Python 扩展。每次调用都需要访问 GitHub Releases。共用的 `../installer/fetch.sh` 用 curl 下载到临时文件，shasum 核对 SHA-256。下载失败或摘要不符时退出，不执行或加载文件。调用者负责移除临时文件。更新程序时先发布对应平台的附件，再更新版本和摘要，保留旧版本供已有项目使用。
