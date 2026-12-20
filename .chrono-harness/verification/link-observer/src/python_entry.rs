@@ -118,19 +118,13 @@ const FILE_ID: Frame = Frame {
 const SAME_FILE: Frame = Frame {
     line: 154,
     function: "observe",
-    source: "    if not launcher.samefile(tool[\"program\"]) or verus[\"sha256\"] != pin[\"sha256\"]:",
+    source: "    if not launcher.samefile(tool[\"program\"]):",
     expression: "launcher.samefile(tool[\"program\"])",
 };
 const WRONG_VERUS: Frame = Frame {
     line: 155,
     function: "observe",
     source: "        raise ValueError(\"mise selected a Verus executable different from the Linux registration\")",
-    expression: "",
-};
-const WRONG_VERSION: Frame = Frame {
-    line: 158,
-    function: "observe",
-    source: "        raise ValueError(\"selected Verus version differs from the Linux registration\")",
     expression: "",
 };
 
@@ -313,12 +307,7 @@ fn execute(py: Python<'_>, args: &[OsString]) -> Result<i32, Failure> {
         .call_method1("samefile", (registered,))
         .and_then(|v| v.extract())
         .at(&[OBSERVE, SAME_FILE])?;
-    if !same
-        || !pin
-            .get_item("sha256")
-            .and_then(|v| v.eq(&verus.sha256))
-            .at(&[OBSERVE, SAME_FILE])?
-    {
+    if !same {
         return Err(reject(
             "mise selected a Verus executable different from the Linux registration",
             &[OBSERVE, WRONG_VERUS],
@@ -330,12 +319,15 @@ fn execute(py: Python<'_>, args: &[OsString]) -> Result<i32, Failure> {
             .and_then(|v| v.extract::<Vec<OsString>>())
             .at(&[OBSERVE])?,
     );
-    let tool_json: String = json
-        .call_method1("dumps", (tool,))
-        .and_then(|v| v.extract())
-        .at(&[OBSERVE])?;
-    let tool: Value =
-        serde_json::from_str(&tool_json).map_err(|e| reject(e.to_string(), &[OBSERVE]))?;
+    let decode = |row: &Bound<'_, PyAny>| {
+        let text: String = json
+            .call_method1("dumps", (row,))
+            .and_then(|v| v.extract())
+            .at(&[OBSERVE])?;
+        serde_json::from_str::<Value>(&text).map_err(|e| reject(e.to_string(), &[OBSERVE]))
+    };
+    super::check_declaration(&decode(&tool)?, &decode(&pin)?)
+        .map_err(|e| reject(e.to_string(), &[OBSERVE]))?;
     let version: String = py
         .import("platform")
         .and_then(|m| m.call_method0("python_version"))
@@ -362,7 +354,6 @@ fn execute(py: Python<'_>, args: &[OsString]) -> Result<i32, Failure> {
         launcher,
         verus,
         &argv,
-        &tool,
         Some((&version, &executable)),
     ) {
         if let Some(ChildFailure(code)) = error.downcast_ref() {
@@ -376,12 +367,7 @@ fn execute(py: Python<'_>, args: &[OsString]) -> Result<i32, Failure> {
             return Err(failure);
         }
         let message = error.to_string();
-        let frames = if message == "selected Verus version differs from the Linux registration" {
-            vec![OBSERVE, WRONG_VERSION]
-        } else {
-            vec![OBSERVE]
-        };
-        return Err(reject(message, &frames));
+        return Err(reject(message, &[OBSERVE]));
     }
     let endpoint = origin::snapshot(&runner, &commit).map_err(origin_error)?;
     origin::check(&runner, output, endpoint).map_err(origin_error)?;
