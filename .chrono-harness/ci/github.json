@@ -19,6 +19,7 @@
     "pull_request_branches": [
       "dev",
       "main",
+      "integration/template-stable",
       ":default"
     ],
     "branch_creation_base_ref": ":default",
