@@ -21,6 +21,28 @@
             "filemap",
             ".chrono-harness/FILEMAP.json"
           ]
+        },
+        "verify": {
+          "operation": "verify.template-setup",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link={operation_state}/verify.template-setup.rlib,dep-info={operation_state}/verify.template-setup.rlib.d",
+            ".chrono-harness/verification/template_setup.rs",
+            "-o",
+            "{operation_state}/verify.template-setup.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.12.06.d8ac11a",
+            "commit": "d8ac11accc6e2977d3f2b528d81cca437b47f18f"
+          }
         }
       }
     },
