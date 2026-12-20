@@ -61,7 +61,7 @@ strict_host_adapters: {}
 tool_install_channels: preview
 tool_versions:
     chrono-cache: v0.1.14
-    chrono-ci: v0.2.1
+    chrono-ci: v0.2.2
     chrono-diagnostics: v0.1.9
     chrono-distribution: v0.1.15
     chrono-harness: v0.2.0
