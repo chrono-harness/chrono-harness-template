@@ -67,7 +67,12 @@
       "owner": "host",
       "surface": "test",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ]
     },
     {
       "path": ".chrono-harness/ci/bootstrap.sh",
@@ -274,7 +279,12 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ]
     },
     {
       "path": ".chrono-harness/template-answers.yml",
@@ -412,10 +422,24 @@
     },
     {
       "path": ".chrono-harness/verification/link-observer/src/policy.rs",
-      "owner": "host",
-      "surface": "test",
+      "owner": "host-registrations",
+      "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": ".chrono-harness/verification/template_setup.rs",
+            "operation": "verify.template-setup"
+          }
+        ]
+      }
     },
     {
       "path": ".chrono-harness/verification/link-observer/src/process.rs",
@@ -426,10 +450,24 @@
     },
     {
       "path": ".chrono-harness/verification/link-observer/src/public_case.rs",
-      "owner": "host",
-      "surface": "test",
+      "owner": "host-registrations",
+      "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": ".chrono-harness/verification/template_setup.rs",
+            "operation": "verify.template-setup"
+          }
+        ]
+      }
     },
     {
       "path": ".chrono-harness/verification/link-observer/src/tests.rs",
@@ -447,10 +485,24 @@
     },
     {
       "path": ".chrono-harness/verification/ci_bootstrap.rs",
-      "owner": "host",
-      "surface": "judge-policy",
+      "owner": "host-registrations",
+      "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": ".chrono-harness/verification/template_setup.rs",
+            "operation": "verify.template-setup"
+          }
+        ]
+      }
     },
     {
       "path": ".chrono-harness/verification/ci_bootstrap_io.rs",
@@ -468,10 +520,24 @@
     },
     {
       "path": ".chrono-harness/verification/proof_driver.rs",
-      "owner": "host",
-      "surface": "judge-policy",
+      "owner": "host-registrations",
+      "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": ".chrono-harness/verification/template_setup.rs",
+            "operation": "verify.template-setup"
+          }
+        ]
+      }
     },
     {
       "path": ".chrono-harness/verification/proof_io.rs",
@@ -489,10 +555,24 @@
     },
     {
       "path": ".chrono-harness/verification/template_setup.rs",
-      "owner": "host",
-      "surface": "judge-policy",
+      "owner": "host-registrations",
+      "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": ".chrono-harness/verification/template_setup.rs",
+            "operation": "verify.template-setup"
+          }
+        ]
+      }
     },
     {
       "path": ".chrono-harness/verification/observe_linux_link.py",
@@ -585,7 +665,12 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:rust-proof-policy-tests"
+        }
+      ]
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug.yml",
@@ -1015,12 +1100,23 @@
       "from": "project:rust-proof-policy-tests",
       "kind": "test-execution",
       "to": "test:rust-proof-policy-tests"
+    },
+    {
+      "from": "tool:verus",
+      "kind": "runtime-input",
+      "to": "project:host-registrations"
+    },
+    {
+      "from": "input:proof-verus-launcher",
+      "kind": "runtime-input",
+      "to": "project:host-registrations"
     }
   ],
   "execution_plans": {
     "test:rust-proof-policy-tests": {
       "operations": [
-        "validate.rust-proofs"
+        "validate.rust-proofs",
+        "verify.template-setup"
       ],
       "timeout_seconds": 30,
       "output_limit_bytes": 65536
