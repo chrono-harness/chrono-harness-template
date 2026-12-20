@@ -33,6 +33,19 @@ bind_template_branches() {
         "https://github.com/$owner"|"git@github.com:$owner"|"ssh://git@github.com/$owner") ;;
         *) echo 'Template binding differs from origin. Run harness-setup.' >&2; return 1 ;;
     esac
+    # Actions binds pr.json only. Local setup also migrates the tracked answers.
+    if [ "${GITHUB_ACTIONS:-}" = true ]; then
+        [ "$owner" = "${GITHUB_REPOSITORY:-}" ] || {
+            echo 'Template binding differs from the Actions repository.' >&2
+            return 1
+        }
+        git diff --quiet HEAD -- "$answers" || {
+            result=$?
+            echo 'Could not verify unchanged template answers in Actions.' >&2
+            return "$result"
+        }
+        return 0
+    fi
     grep -Fxq "repository: \"$owner\"" "$answers" || {
         echo 'Template answers differ from the bound host.' >&2
         return 1
