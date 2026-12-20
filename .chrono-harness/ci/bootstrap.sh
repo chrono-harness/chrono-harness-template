@@ -44,7 +44,15 @@ bind_template_branches() {
         def bind: if . == ["dev", "main", $branch, ":default"] then . - [$branch] else . end;
         if .template_branch_binding.template_repository != $template then
             error("unexpected template repository")
-        else (.collection.push_branches, .collection.pull_request_branches) |= bind end
+        else
+            (.collection.push_branches, .collection.pull_request_branches) |= bind |
+            if .full_contexts.worktree_origin.promotions.main == $branch then
+                del(.full_contexts.worktree_origin.promotions.main) |
+                if .full_contexts.worktree_origin.promotions == {} then
+                    del(.full_contexts.worktree_origin.promotions)
+                else . end
+            else . end
+        end
     ' "$config" >"$staged"; then
         if cmp -s "$staged" "$config"; then
             rm -f "$staged"

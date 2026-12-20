@@ -93,6 +93,9 @@
       "rust-proof-policy": ".chrono-harness/state/rust-proof-policy/full-context.json"
     },
     "worktree_origin": {
+      "promotions": {
+        "main": "integration/template-stable"
+      },
       "retained_inputs": ".chrono-harness/state/inputs/retained.json",
       "baseline_tool_recipe": ".config/mise/conf.d/chrono-harness.toml",
       "baseline_unit_originals": {

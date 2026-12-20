@@ -1,6 +1,6 @@
 # 绿色模板首次设置登记
 
-模板维护者向 `integration/template-stable` 提交稳定候选 PR。合并后，在同一落地提交上核对 `check / push` 和指向 `main` 的 PR 检查。推送检查会读取原 PR 的检测凭据，直接推送候选缺少该凭据。
+模板稳定线以 `integration/template-stable` 为工作流目标。维护者先向它提交 PR，合并并等到 `check / push` 成功。推送检查读取原 PR 的检测凭据。避免同时从同一工作分支打开指向其他目标的 PR，以免 GitHub 改变检测凭据的关联。再用同一落地提交完成指向 `main` 的 PR 检查，并按登记的 `promotions` 快进。默认分支仍为 `main`。
 
 首次安装先绑定宿主，再由 `ci/bootstrap.sh --installed` 核对原始模板身份、当前绑定与远端。派生仓只移除原样继承的模板推送与 PR 目标选择，再交给 `chrono-ci generate`。已有绑定的自选列表不变，默认分支同名时仍由 `:default` 选中。在提交首次绑定前，不要向派生仓的同名分支推送，旧工作流会拒绝未绑定的执行。
 
