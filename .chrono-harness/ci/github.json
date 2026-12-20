@@ -97,7 +97,6 @@
         "main": "integration/template-promotion"
       },
       "retained_inputs": ".chrono-harness/state/inputs/retained.json",
-      "baseline_tool_recipe": ".config/mise/conf.d/chrono-harness.toml",
       "baseline_unit_originals": {
         "rust-proof-policy": {
           "branch": "main",

@@ -47,22 +47,45 @@ fn exec(path: &Path, args: &[&OsStr], rc: &str) -> String {
 }
 
 #[test]
-fn version_text_is_only_compared_when_explicitly_required() {
-    let actual = "Verus\n  Toolchain: 1.100.1\n";
-    for declaration in [
-        json!({}),
-        json!({"expected_version":null}),
-        json!({"expected_version":actual.trim_end()}),
-    ] {
-        check_version(&declaration, actual).unwrap();
+fn no_exact_probe_output_or_null_override_can_be_declared() {
+    let input = json!({"presence":"present"});
+    let tool = json!({"id":"verus","program":"verus","version_argv":["--version"]});
+    check_declaration(&tool, &input).unwrap();
+    for field in ["expected_version", "sha256", "binary_id"] {
+        for wrong in [json!(null), json!("Verus 1.100.1"), json!(42)] {
+            let mut pinned = tool.clone();
+            pinned[field] = wrong;
+            assert!(check_declaration(&pinned, &input).is_err());
+        }
     }
-    for wrong in [json!("older"), json!(42), json!("")] {
-        assert!(check_version(&json!({"expected_version":wrong}), actual).is_err());
+    for wrong in [
+        json!({"presence":"absent"}),
+        json!({"presence":"present","sha256":null}),
+        json!({"presence":"present","length":1}),
+    ] {
+        assert!(check_declaration(&tool, &wrong).is_err());
     }
 }
 
 #[cfg_attr(test, test)]
 fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
+    let original = observe_build(b"verus", false)?;
+    let rebuilt = observe_build(b"rebuilt", false)?;
+    assert_ne!(original, rebuilt);
+    Ok(())
+}
+
+#[test]
+fn refuses_to_publish_when_verus_changes_during_link_observation() {
+    let error = observe_build(b"verus", true).unwrap_err();
+    assert!(
+        error
+            .to_string()
+            .contains("Verus changed during link observation")
+    );
+}
+
+fn observe_build(image: &[u8], replace: bool) -> Result<String> {
     let temp = tempfile::tempdir()?;
     let root = temp.path().canonicalize()?;
     let output = root.join("result");
@@ -85,13 +108,14 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
     fs::write(tools.join("gcc-ld/ld"), b"wrapper")?;
     symlink("gcc", tools.join("cc"))?;
     let verus = tools.join("verus");
+    fs::write(&verus, image)?;
     let version = "Verus\n  Toolchain: 1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)";
     let cfg = root.join("cfg");
     write_json(
         &cfg,
         &json!({
             "tools":[{"id":"verus","program":verus,"version_argv":["--version"]}],
-            "environment":{"inputs":[{"location":verus,"sha256":identity(verus.as_os_str())?.sha256}]}
+            "environment":{"inputs":[{"id":"verus","location":verus,"presence":"present"}]}
         }),
     )?;
     let linker = tools.join("lld");
@@ -192,6 +216,9 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
                     ),
                     _ => panic!("extra command"),
                 };
+            if replace && count.get() == 2 {
+                fs::write(&verus, b"changed while running")?;
+            }
             assert_eq!(args, wanted);
             assert_eq!(exe, executable);
             fs::write(stdout, data)?;
@@ -214,7 +241,7 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
         stdout: &mut stdout,
         stderr: &mut stderr,
     };
-    observe(
+    let result = observe(
         &mut cmd,
         &stage,
         &proof_args,
@@ -222,7 +249,11 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
         &cfg,
         || Ok(verus.clone()),
         None,
-    )?;
+    );
+    if replace {
+        assert!(!output.join("observation.json").exists());
+    }
+    result?;
     assert_eq!(count.get(), 6);
     assert_eq!(stdout, b"3 verified\n");
     assert_eq!(stderr, fs::read(output.join("proof.stderr"))?);
@@ -256,7 +287,9 @@ fn observes_link_trace_and_forwards_proof_streams() -> Result<()> {
         report["linker_inputs"][1]["state"],
         "temporary input removed after compilation"
     );
-    Ok(())
+    let digest = report["verus"]["sha256"].as_str().unwrap();
+    assert_eq!(digest, identity(verus.as_os_str())?.sha256);
+    Ok(digest.to_owned())
 }
 
 #[cfg_attr(test, test)]
@@ -271,7 +304,7 @@ fn rejects_a_different_selection() -> Result<()> {
         &cfg,
         &json!({
             "tools":[{"id":"verus","program":registered}],
-            "environment":{"inputs":[{"location":registered,"sha256":identity(registered.as_os_str())?.sha256}]}
+            "environment":{"inputs":[{"id":"verus","location":registered,"presence":"present"}]}
         }),
     )?;
     let output = root.path().join("result");
@@ -368,7 +401,7 @@ fn missing_compiler_alias() -> Result<()> {
 #[cfg_attr(test, test)]
 fn snapshot_and_compiler_alias_queries() -> Result<()> {
     let root = tempfile::tempdir()?;
-    let rows = json!({"id":"proof-link-cc","location":"/usr/bin/cc","sha256":"a".repeat(64),"length":50,"system_alias":{"platform":"linux-x86_64"}});
+    let rows = json!({"id":"proof-link-cc","location":"/usr/bin/cc","presence":"present","system_alias":{"platform":"linux-x86_64"}});
     let commit = "b".repeat(40);
     let endpoint =
         json!({"effective_path":"linux","values":{"linux":{"environment":{"inputs":[rows]}}}});
@@ -412,14 +445,14 @@ fn snapshot_and_compiler_alias_queries() -> Result<()> {
                 assert_eq!(row, &rows);
                 write_json(
                     out,
-                    &json!({"system_aliases":{"proof-link-cc":{"alias":rows["system_alias"],"sha256":rows["sha256"],"length":50}}}),
+                    &json!({"system_aliases":{"proof-link-cc":{"alias":rows["system_alias"],"sha256":"a".repeat(64),"length":50}}}),
                 )?;
                 Ok((0, vec![]))
             } else {
-                assert_eq!(row["sha256"], format!("0{}", "a".repeat(63)));
+                assert_eq!(row["sha256"], "a".repeat(64));
                 fs::write(
                     err,
-                    b"/usr/bin/cc: system alias endpoint digest or length changed",
+                    b"config: linux: #/environment/inputs/0: unknown field sha256",
                 )?;
                 Ok((2, vec![]))
             }
