@@ -1,5 +1,7 @@
 # Chrono Harness 仓库起点
 
+跨库维护可在主检出设置 `CHRONO_WORKTREE_SCOPE`。参见[范围登记与回退](.chrono-harness/USAGE.zh-CN.md)。
+
 [English](README.md) · [工具入口](.chrono-harness/USAGE.zh-CN.md) · [验证说明](.chrono-harness/verification/README.zh-CN.md)
 
 ## 创建并安装

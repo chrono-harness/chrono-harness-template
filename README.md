@@ -1,5 +1,7 @@
 # Start a Chrono Harness repository
 
+To cover several repositories, set `CHRONO_WORKTREE_SCOPE` in the primary checkout. See [scope selection and rollback](.chrono-harness/USAGE.md).
+
 [简体中文](README.zh-CN.md) · [Tool guide](.chrono-harness/USAGE.md) · [Verification](.chrono-harness/verification/README.md)
 
 ## Create and install

@@ -1,4 +1,7 @@
 [
+  {"requirement":"template/install-new-template-host","criterion":"8ca23c444585ec8d1c64babe3acc059b9b30b0f7","kind":"source","path":".chrono-harness/setup-maintenance.sh","owner":"host"},
+  {"requirement":"template/install-new-template-host","criterion":"8ca23c444585ec8d1c64babe3acc059b9b30b0f7","kind":"host","path":".chrono-harness/maintenance-worker.toml","owner":"host"},
+  {"requirement":"template/install-new-template-host","criterion":"8ca23c444585ec8d1c64babe3acc059b9b30b0f7","kind":"document","path":".chrono-harness/USAGE.md","owner":"host"},
   {"requirement":"template/install-new-template-host","criterion":"4be95b90853065804bc77ceb8a1655bcfffdcc63","kind":"source","path":".chrono-harness/setup.sh","owner":"host"},
   {"requirement":"template/install-new-template-host","criterion":"4be95b90853065804bc77ceb8a1655bcfffdcc63","kind":"source","path":".chrono-harness/verification/setup_io.rs","owner":"host"},
   {"requirement":"template/install-new-template-host","criterion":"4be95b90853065804bc77ceb8a1655bcfffdcc63","kind":"source","path":".chrono-harness/install-tools.sh","owner":"host"},
