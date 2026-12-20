@@ -93,17 +93,16 @@ fn observe(
         .and_then(|items| items.iter().find(|t| t["id"] == "verus"))
         .ok_or("missing Verus registration")?;
     let registered = tool["program"].as_str().ok_or("missing Verus program")?;
-    let pin = config["environment"]["inputs"]
+    let input = config["environment"]["inputs"]
         .as_array()
         .and_then(|inputs| inputs.iter().find(|i| i["location"] == registered))
-        .ok_or("missing Verus pin")?;
+        .ok_or("missing Verus input")?;
+    check_declaration(tool, input)?;
     let launcher = find_verus()?;
     let verus = identity(launcher.as_os_str())?;
     let selected = fs::metadata(&launcher)?;
     let required = fs::metadata(registered)?;
-    if (selected.dev(), selected.ino()) != (required.dev(), required.ino())
-        || pin["sha256"] != verus.sha256
-    {
+    if (selected.dev(), selected.ino()) != (required.dev(), required.ino()) {
         return Err(
             "mise selected a Verus executable different from the Linux registration".into(),
         );
@@ -123,21 +122,25 @@ fn observe(
         launcher,
         verus,
         &version_args,
-        tool,
         python,
     )
 }
 
-fn check_version(tool: &Value, version: &str) -> Result<()> {
-    match &tool["expected_version"] {
-        Value::Null => Ok(()),
-        Value::String(expected)
-            if !expected.trim().is_empty() && expected == version.trim_end() =>
-        {
-            Ok(())
-        }
-        _ => Err("selected Verus version differs from the Linux registration".into()),
+fn check_declaration(tool: &Value, input: &Value) -> Result<()> {
+    let fields = tool.as_object().ok_or("missing Verus tool")?;
+    if fields
+        .keys()
+        .any(|name| !policy::declaration_key(name, true))
+    {
+        return Err("unsupported Verus tool declaration".into());
     }
+    let allowed = input
+        .as_object()
+        .is_some_and(|row| row.keys().all(|name| policy::declaration_key(name, false)));
+    if !policy::declared_input(input["presence"] == "present", allowed) {
+        return Err("expected a present Verus input without file identity".into());
+    }
+    Ok(())
 }
 
 fn collect(
@@ -148,12 +151,10 @@ fn collect(
     launcher: PathBuf,
     verus: Identity,
     version_args: &[OsString],
-    tool: &Value,
     python: Option<(&str, &OsStr)>,
 ) -> Result<()> {
     let output = cmd.output;
     let version = String::from_utf8(cmd.run("verus-version", version_args, None, false)?)?;
-    check_version(tool, &version)?;
     let toolchain = version
         .lines()
         .find_map(|l| l.strip_prefix("  Toolchain: "))
@@ -182,7 +183,7 @@ fn collect(
     args.extend([
         output.join("trace").into_os_string(),
         "--".into(),
-        launcher.into(),
+        launcher.as_os_str().to_owned(),
     ]);
     args.extend_from_slice(proof);
     args.push("-C".into());
@@ -238,6 +239,9 @@ fn collect(
     }
     args.push("--version".into());
     cmd.run("linker-version", &args, Some(&linker), false)?;
+    if identity(launcher.as_os_str())?.sha256 != verus.sha256 {
+        return Err("Verus changed during link observation".into());
+    }
     process::write_record(
         cmd.runner,
         &output.join("observation.json"),
