@@ -887,6 +887,16 @@
       "to": "operation:prepare.check.ci"
     },
     {
+      "from": "tool:chrono-diagnostics",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
+      "from": "input:installed-diagnostics",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
       "from": "tool:chrono-inputs",
       "kind": "runtime-input",
       "to": "operation:prepare.check.ci"
