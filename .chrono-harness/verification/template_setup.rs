@@ -207,6 +207,14 @@ fn projection(argument: &str) -> (result: Projection)
 
 #[cfg(verus_keep_ghost)]
 fn boundary_expectations() {
+    let version = link_observation_policy::declaration_key("expected_version", true);
+    let digest = link_observation_policy::declaration_key("sha256", false);
+    let length = link_observation_policy::declaration_key("length", false);
+    let location = link_observation_policy::declaration_key("location", false);
+    let existing = link_observation_policy::declared_input(true, location);
+    let missing = link_observation_policy::declared_input(false, location);
+    let pinned = link_observation_policy::declared_input(true, digest);
+    assert(!version && !digest && !length && existing && !missing && !pinned);
     let projection_case = projection("--compare");
     let other = projection("--compare-extra");
     let failed = proof_driver::next(proof_driver::Mode::Write, proof_driver::Step::Compile, false);

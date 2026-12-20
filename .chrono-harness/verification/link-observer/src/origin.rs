@@ -70,14 +70,11 @@ pub fn check(runner: &dyn Runner, output: &Path, mut endpoint: Value) -> Result<
             &json!({"registered":false}),
         );
     };
+    let mut observed = Value::Null;
     for (name, expected) in [("compiler-origin", 0), ("compiler-changed-digest", 2)] {
         let row = &mut docs[&effective]["environment"]["inputs"][index];
         if expected == 2 {
-            let digest = row["sha256"].as_str().ok_or("invalid compiler digest")?;
-            let first = *digest.as_bytes().first().ok_or("empty compiler digest")?;
-            let suffix = digest.get(1..).ok_or("invalid compiler digest")?;
-            row["sha256"] =
-                format!("{}{suffix}", char::from(policy::replacement_digit(first))).into();
+            row["sha256"] = observed.take();
         }
         write_record(runner, &output.join(format!("{name}.input.json")), row)?;
         let request = json!({"config":entry,"documents":docs,"required":["proof-link-cc"]});
@@ -100,22 +97,24 @@ pub fn check(runner: &dyn Runner, output: &Path, mut endpoint: Value) -> Result<
         }
         let compiler = &docs[&effective]["environment"]["inputs"][index];
         if expected == 2 {
-            let location = compiler["location"]
-                .as_str()
-                .ok_or("missing compiler location")?;
-            if !diagnostic.contains(location) || !diagnostic.contains("digest or length changed") {
-                return Err(
-                    format!("{name}: missing compiler digest diagnostic: {diagnostic}").into(),
-                );
+            if !diagnostic.contains(&format!("#/environment/inputs/{index}"))
+                || !diagnostic.contains("unknown field sha256")
+            {
+                return Err(format!("{name}: missing identity rejection: {diagnostic}").into());
             }
         } else {
             let reply: Value = serde_json::from_slice(&fs::read(stdout)?)?;
-            if reply["system_aliases"]["proof-link-cc"]
-                != json!({
-                "alias":compiler["system_alias"],"sha256":compiler["sha256"],"length":compiler["length"]})
+            let observation = &reply["system_aliases"]["proof-link-cc"];
+            if !compiler["system_alias"].is_object()
+                || observation["alias"] != compiler["system_alias"]
+                || observation["length"].as_u64().is_none()
+                || !observation["sha256"]
+                    .as_str()
+                    .is_some_and(|s| s.len() == 64 && s.bytes().all(|c| c.is_ascii_hexdigit()))
             {
                 return Err(format!("{name}: registered compiler observation differs").into());
             }
+            observed = observation["sha256"].clone();
         }
     }
     Ok(())

@@ -122,16 +122,33 @@ pub fn exactly_one(observed: usize) -> (accepted: bool)
     observed == 1
 }
 
+pub fn declaration_key(key: &str, tool: bool) -> (allowed: bool)
+    ensures allowed == if tool {
+        key@ == "id"@ || key@ == "program"@ || key@ == "resolution"@ ||
+            key@ == "version_argv"@ || key@ == "version_requirements"@
+    } else {
+        key@ == "id"@ || key@ == "location"@ || key@ == "presence"@
+    },
+{
+    if tool {
+        str::eq(key, "id") || str::eq(key, "program") || str::eq(key, "resolution") ||
+            str::eq(key, "version_argv") || str::eq(key, "version_requirements")
+    } else {
+        str::eq(key, "id") || str::eq(key, "location") || str::eq(key, "presence")
+    }
+}
+
+pub fn declared_input(present: bool, fields_allowed: bool) -> (ok: bool)
+    ensures ok == (present && fields_allowed),
+{
+    present && fields_allowed
+}
+
 pub fn retained_missing(not_found: bool, in_stage: bool) -> (ok: bool)
     ensures ok == (not_found && in_stage),
 {
     not_found && in_stage
 }
 
-pub fn replacement_digit(first: u8) -> (other: u8)
-    ensures other != first, other == if first == 48 { 49int } else { 48int },
-{
-    if first == 48 { 49 } else { 48 }
-}
 
 }
