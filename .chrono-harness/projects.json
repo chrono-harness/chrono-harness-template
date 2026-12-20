@@ -33,10 +33,10 @@
             "2",
             "--output-json",
             "--compile",
-            "--emit=link={operation_state}/template.rlib,dep-info={operation_state}/template.rlib.d",
+            "--emit=link={operation_state}/verify.template-setup.rlib,dep-info={operation_state}/verify.template-setup.rlib.d",
             ".chrono-harness/verification/template_setup.rs",
             "-o",
-            "{operation_state}/template.rlib",
+            "{operation_state}/verify.template-setup.rlib",
             "-Zchecksum-hash-algorithm=sha256"
           ],
           "output_contract": {
