@@ -7,7 +7,9 @@ Setup binds the repository and default branch from origin. Selected components: 
 [Contribution guidelines](https://github.com/chrono-harness/chrono-harness-instructions/blob/dev/docs/contributing.md)
 
 
-On first checkout, run `mise trust` and `mise run harness-setup`. The default installation policy is `stable`. The [pinned recipe](../.config/mise/conf.d/chrono-harness.toml) lists the fixed versions. Set individual commands to stable, preview or an exact tag in the Copier answer `tool_versions`. To override the selection once, run `CHRONO_TOOL_CHANNEL=preview mise run harness-setup`. You can also use `stable` or an exact `v` tag. Run setup without the override to restore your saved choices. CI uses the same settings via `sh .chrono-harness/install-tools.sh` on branches, tags and detached commits.
+On first checkout, run `mise trust` and `mise run harness-setup`. Ordinary setup selects the latest public stable release for each chosen Chrono command. Use [Copier answers](template-answers.yml) to set individual channels or exact tags in `tool_versions`. For a single run use `CHRONO_TOOL_CHANNEL=preview mise run harness-setup`, substituting `stable` or an exact `v` tag as needed. Run ordinary setup to restore saved choices.
+
+Local setup checks the selected Host Bootstrap, binds the repository and links installed tools with `ci/bootstrap.sh --installed`. The [GitHub check](../.github/workflows/file-checks.yml) runs [ci/bootstrap.sh](ci/bootstrap.sh) without arguments. In a fresh CI checkout, mise uses the [fixed recipe](../.config/mise/conf.d/chrono-harness.toml). Action updates follow separate dependency PRs.
 
 
 Refresh the root guide with `mise run harness-setup`. In `.chrono-harness/rules.json`, select `all` with optional `exclude`, `only` with `include`, or `off` to disable inheritance.
