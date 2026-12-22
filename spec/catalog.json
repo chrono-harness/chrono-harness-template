@@ -9,7 +9,7 @@
       "acceptance": [
         "Running the registered harness-setup task in a fresh checkout without Python makes the selected release tools runnable from an installation directory outside the worktree.",
         "Developers already signed in with gh can resolve versions in harness-setup without exporting another token. First installs and reinstalls respect explicit CI credentials and allow public installation without a login. Neither the template nor the selection receipt contains credentials.",
-        "First installation and CI use stable Chrono releases on main and previews published from component development branches on dev.",
+        "On first setup and reinstall, each selected Chrono command defaults to the latest public stable release. Per-command choices and one-run overrides remain available. Fresh GitHub checks use the committed tool recipe.",
         "A primary checkout can select a local CHRONO_WORKTREE_SCOPE for its existing two-hour timer. A fresh installation defaults to this clone. Only listed trusted owners may act. Unknown checkouts stay protected. Uninstall before changing or removing the scope.",
         "The distributed template includes no installation workflow or host opt-in for one. The dedicated acceptance repository tests first installation on Ubuntu and macOS at a fixed stable commit and verifies the actual host binding."
       ],
@@ -19,6 +19,7 @@
       ],
       "evidence": [
         "https://github.com/chrono-harness/chrono-harness-template/issues/65",
+        "https://github.com/chrono-harness/chrono-harness-template/issues/349",
         "https://github.com/chrono-harness/chrono-harness-template/issues/243",
         "https://github.com/chrono-harness/chrono-harness-template/issues/164"
       ]
