@@ -1,6 +1,6 @@
 # 本仓工具入口
 
-[模板设置](TEMPLATE.zh-CN.md) · [中文规则原文](https://github.com/chrono-harness/chrono-harness-instructions/blob/8ca5c8c09a47aeececce1a963678d4263520e0eb/rules.json) · [来源说明](licenses/methodology-attribution.zh-CN.md) · [中文规范](../spec/catalog.zh-CN.json)
+[模板设置](TEMPLATE.zh-CN.md) · [中文规则原文](https://github.com/chrono-harness/chrono-harness-instructions/blob/c614b7dd001c307d78724ae830887942d8ea1264/rules.json) · [来源说明](licenses/methodology-attribution.zh-CN.md) · [中文规范](../spec/catalog.zh-CN.json)
 
 [English](USAGE.md)
 
@@ -12,7 +12,9 @@
 
 ## 安装与选版
 
-首次检出运行 `mise trust` 和 `mise run harness-setup`。本仓默认安装策略为 `preview`。固定配方读取 [.config/mise/conf.d/chrono-harness.toml](../.config/mise/conf.d/chrono-harness.toml)。模板答案 `tool_versions` 可以为每个工具选择 stable、preview 或精确标签。临时运行 `CHRONO_TOOL_CHANNEL=preview mise run harness-setup` 会为已选组织工具安装各自最新测试版，也可以把 `preview` 换成 `stable` 或精确的 `v` 标签。再次运行普通安装即可恢复本仓选择。CI 使用 `sh .chrono-harness/install-tools.sh`，支持相同设置。各分支、标签和 detached HEAD 使用相同规则。
+首次检出运行 `mise trust` 和 `mise run harness-setup`。普通安装默认选择各个已选 Chrono 命令的最新公开正式版。在[模板答案](template-answers.yml)的 `tool_versions` 中可为每项指定通道或精确标签。单次覆盖用 `CHRONO_TOOL_CHANNEL=preview mise run harness-setup`，也可将 `preview` 换成 `stable` 或完整的 `v` 标签。再次运行普通安装即可恢复保存的选择。
+
+本地安装校验所选 Host Bootstrap，绑定仓库，再由 `ci/bootstrap.sh --installed` 链接已安装工具。[GitHub 检查](../.github/workflows/file-checks.yml) 无参调用 [ci/bootstrap.sh](ci/bootstrap.sh)，在全新检出中由 mise 使用[固定配方](../.config/mise/conf.d/chrono-harness.toml)。Action 单独通过依赖更新 PR 升级。
 
 安装器查询 GitHub 发行时沿用显式 CI 凭据或本机 `gh` 的 github.com 登录。可运行 `gh auth status --hostname github.com` 核对。没有凭据时，公开查询共用 GitHub 的匿名配额。请勿把令牌写入模板答案或版本文件。
 

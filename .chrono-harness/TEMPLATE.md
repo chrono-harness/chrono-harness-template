@@ -4,7 +4,7 @@
 
 ## Prepare the host
 
-Run `mise trust` and `mise run harness-setup` at the repository root. New repositories created from `main` install stable tools. The template's `dev` branch uses previews. Setup resolves the newest public release in the configured channel and verifies its SHA-256 for your platform. Rust and Verus use the paired versions in the recipe. See `.chrono-harness/state/tool-selection/versions.toml` for the installed versions and digests. The [mise selection file](../.config/mise/conf.d/selected-chrono-harness.toml) provides download URLs. If a GitHub page cannot be read, setup reports the error and preserves the last successful selection.
+Run `mise trust` and `mise run harness-setup` at the repository root. First setup and subsequent runs select the latest public stable release for each chosen Chrono command by default. The [installation request](installer/request.json) records the selectors. Setup verifies the SHA-256 for your platform. Rust and Verus use the paired versions in the recipe. See `.chrono-harness/state/tool-selection/versions.toml` for the installed versions and digests. The [mise selection file](../.config/mise/conf.d/selected-chrono-harness.toml) provides download URLs. If a GitHub page cannot be read, setup reports the error and preserves the last successful selection.
 
 The launchers use `curl` and `shasum` to download verified tools for Linux x86_64 or macOS arm64 from GitHub Releases. Allow access to release downloads during setup, CI and verification. Each launcher checks its pinned SHA-256 before use and removes its temporary file on exit. Keep compiled tools and libraries out of Git.
 
@@ -39,7 +39,7 @@ uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: \
 mise run harness-setup
 ```
 
-Commit the answers and generated files for other checkouts and CI. Each selected command accepts `stable`, `preview` or an exact release tag. A default of `pinned` uses the [fixed recipe](../.config/mise/conf.d/chrono-harness.toml). For a single install, run `CHRONO_TOOL_CHANNEL=preview mise run harness-setup`, substituting `stable` or an exact tag as needed. All selected tools must have a matching release. Run setup without the override to restore the saved policy. See installed versions with `mise current`. To disable a tool, set e.g. `disable_tools = ["http:chrono-cache"]` in mise's `[settings]` and run setup again.
+Commit the answers and generated files together so other checkouts use the same selection policy. Each selected command accepts `stable`, `preview` or an exact release tag. A default of `pinned` uses the [fixed recipe](../.config/mise/conf.d/chrono-harness.toml). For a single install, run `CHRONO_TOOL_CHANNEL=preview mise run harness-setup`, substituting `stable` or an exact tag as needed. All selected tools must have a matching release. Run setup without the override to restore the saved policy. See installed versions with `mise current`. To disable a tool, set e.g. `disable_tools = ["http:chrono-cache"]` in mise's `[settings]` and run setup again.
 
 ## Rules, pull requests and local reports
 
