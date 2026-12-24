@@ -18,7 +18,11 @@ uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: \
 
 检查答案、[清理策略](cleanup.json)、两平台配置和[生成的说明](USAGE.md)，保留已有检查、工具选择和分支绑定。提交后在可信主检出运行 `mise run harness-setup`。Worktree 命令和[维护程序](maintenance-worker.toml) 均需 v0.2.2 或更高版本。
 
-按生成说明运行 `chrono-worktree use`，不要给动作传入凭据。仅当 `CHRONO_ARTIFACT_DIRECTORY` 非空且与 `TMPDIR` 一致时写入临时副本。等待读者退出，另存结果，核对进程退出和交接状态。原定时服务对成功目录至少保留六小时，失败或中断后保留 24 小时。关闭前先停止新任务，确认维护已处理完分配目录和元数据，再用 `-d 'worktree_operations=[]'` 重新更新。
+如果 Worktree 报告 `enrolled policy changed`，核对已提交的变动，确认新目录尚未使用。在主检出运行 `mise exec -- chrono-worktree migrate --path "$PWD"`，采用本检出自己的策略。
+
+按生成说明运行 `chrono-worktree use`，不要给动作传入凭据。仅当 `CHRONO_ARTIFACT_DIRECTORY` 非空且与 `TMPDIR` 一致时写入临时副本。等待读者退出，另存结果，核对进程退出码并确认 use 报告中的 `artifact_directory.handoff.status` 为 `finished`。
+
+原定时服务对成功目录至少保留六小时，失败或中断后保留 24 小时。关闭前先停止新任务，确认维护已处理完分配目录和元数据，再用 `-d 'worktree_operations=[]'` 重新更新。
 
 ### 保存各工具的版本选择
 
