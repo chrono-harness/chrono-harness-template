@@ -35,7 +35,11 @@ uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: \
 
 Review the answers, [cleanup policy](cleanup.json), both platform configurations and the [generated instructions](USAGE.md). Keep your existing check, tool selections and branch bindings. Commit the changes and run `mise run harness-setup` on the trusted primary. Use Worktree v0.2.2 or later for both the command and [worker](maintenance-worker.toml).
 
-Follow the generated `chrono-worktree use` command. Keep credentials out of the action. Write temporary copies only when `CHRONO_ARTIFACT_DIRECTORY` is nonempty and matches `TMPDIR`. Wait for readers and save results separately. Check the process exit and handoff. The existing timer protects successful allocations for at least six hours and failed or interrupted allocations for 24 hours. To opt out, stop new runs, verify that maintenance has drained the allocations and metadata, then repeat the update with `-d 'worktree_operations=[]'`.
+If Worktree reports `enrolled policy changed`, check the committed changes and confirm that the new directory is unused. On the primary, run `mise exec -- chrono-worktree migrate --path "$PWD"` to use that checkout's own policy.
+
+Follow the generated `chrono-worktree use` command. Keep credentials out of the action. Write temporary copies only when `CHRONO_ARTIFACT_DIRECTORY` is nonempty and matches `TMPDIR`. Wait for readers and save results separately. Check the process exit and confirm `artifact_directory.handoff.status` is `finished` in the use report.
+
+The existing timer protects successful allocations for at least six hours and failed or interrupted allocations for 24 hours. To opt out, stop new runs, verify that maintenance has drained the allocations and metadata, then repeat the update with `-d 'worktree_operations=[]'`.
 
 <a id="tool-versions"></a>
 
