@@ -5,7 +5,7 @@
     {
       "id": "template/install-new-template-host",
       "title": "Install tools in a new repository created from the template",
-      "behavior": "After creating and cloning a repository from the GitHub template, a user can install mise and run the first installation with the generated host configuration.",
+      "behavior": "After creating and cloning a repository from the GitHub template, a user can install mise and run the first installation with the generated host configuration. Maintainers can select registered operations for private temporary directories through Copier. The default selection is empty. Selected operations share the existing maintenance timer.",
       "acceptance": [
         "Running the registered harness-setup task in a fresh checkout without Python makes the selected release tools runnable from an installation directory outside the worktree.",
         "Developers already signed in with gh can resolve versions in harness-setup without exporting another token. First installs and reinstalls respect explicit CI credentials and allow public installation without a login. Neither the template nor the selection receipt contains credentials.",
@@ -20,6 +20,7 @@
       "evidence": [
         "https://github.com/chrono-harness/chrono-harness-template/issues/65",
         "https://github.com/chrono-harness/chrono-harness-template/issues/349",
+        "https://github.com/chrono-harness/chrono-harness-template/issues/354",
         "https://github.com/chrono-harness/chrono-harness-template/issues/243",
         "https://github.com/chrono-harness/chrono-harness-template/issues/164"
       ]

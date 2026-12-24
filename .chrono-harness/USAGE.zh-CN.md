@@ -30,8 +30,6 @@
 
 先用 `{"schema":"chrono-worktree-scope/v1","roots":["/work/projects"],"owners":[]}` 替换示例路径做只读盘点。要授权维护，请[逐一登记可信主检出](https://github.com/chrono-harness/chrono-harness-worktree#readme)，并将关联树所在位置纳入范围。核对 `maintenance_scope`、错误和各仓原始回执。更改范围或退回单仓前先卸载已有服务。
 
-自管检查的宿主保留已有工作树配置和清理策略。启用定时器前，提交宿主配置 `.chrono-harness/config.json`。将 [worktree.json](worktree.json) 的 `automatic_cleanup` 指向 `.chrono-harness/cleanup.json`，登记策略和安装文件，按本仓产物声明核对 [cleanup.json](cleanup.json) 中的路径。保留已有的恢复和保管规则。
-
 如需同时移除受管策略和安装文件，先交接未完成工作，再用 `-d worktree_maintenance=false` 更新 Copier。
 
 ## 拉取请求与语言
