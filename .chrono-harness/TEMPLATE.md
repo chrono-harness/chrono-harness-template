@@ -23,6 +23,20 @@ mise run harness-setup
 
 Use `-d language=en` to switch back. Commit the generated files and answers together. Future updates read the saved language. Text you write for your project stays in the language you wrote it in.
 
+## Give a local operation a temporary directory
+
+New projects select no operations. To opt in, commit first setup and register one trusted action in [projects.json](projects.json). In a clean checkout, replace `audit.download` with its operation ID.
+
+```sh
+uvx --from copier==9.19.1 copier update --defaults --vcs-ref :current: \
+  --answers-file .chrono-harness/template-answers.yml \
+  -d 'worktree_operations=["audit.download"]'
+```
+
+Review the answers, [cleanup policy](cleanup.json), both platform configurations and the [generated instructions](USAGE.md). Keep your existing check, tool selections and branch bindings. Commit the changes and run `mise run harness-setup` on the trusted primary. Use Worktree v0.2.2 or later for both the command and [worker](maintenance-worker.toml).
+
+Follow the generated `chrono-worktree use` command. Keep credentials out of the action. Write temporary copies only when `CHRONO_ARTIFACT_DIRECTORY` is nonempty and matches `TMPDIR`. Wait for readers and save results separately. Check the process exit and handoff. The existing timer protects successful allocations for at least six hours and failed or interrupted allocations for 24 hours. To opt out, stop new runs, verify that maintenance has drained the allocations and metadata, then repeat the update with `-d 'worktree_operations=[]'`.
+
 <a id="tool-versions"></a>
 
 <a id="保存各工具的版本选择"></a>

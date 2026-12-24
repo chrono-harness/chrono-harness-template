@@ -5,7 +5,7 @@
     {
       "id": "template/install-new-template-host",
       "title": "从绿色模板首次安装",
-      "behavior": "用户通过 GitHub 模板创建新仓并克隆，安装 mise 后即可从已生成的宿主配置完成首次安装。",
+      "behavior": "用户通过 GitHub 模板创建新仓并克隆，安装 mise 后即可从已生成的宿主配置完成首次安装。维护者可通过 Copier 为已登记操作选择独立临时目录，默认不选。选中的操作沿用已有维护定时器。",
       "acceptance": [
         "在未安装 Python 的新检出执行登记的 harness-setup，可从工作树外的安装目录运行所选发行工具。",
         "运行 harness-setup 选版时，已有 gh 登录的开发者无需另行导出令牌。首装和重装均沿用显式 CI 身份，无登录时保留公开安装入口。模板和选版收据不含凭据。",
@@ -20,6 +20,7 @@
       "evidence": [
         "https://github.com/chrono-harness/chrono-harness-template/issues/65",
         "https://github.com/chrono-harness/chrono-harness-template/issues/349",
+        "https://github.com/chrono-harness/chrono-harness-template/issues/354",
         "https://github.com/chrono-harness/chrono-harness-template/issues/243",
         "https://github.com/chrono-harness/chrono-harness-template/issues/164"
       ]

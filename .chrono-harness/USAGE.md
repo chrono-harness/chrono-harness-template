@@ -30,8 +30,6 @@ For several repositories, choose a Worktree installer and pinned worker that sup
 
 Start with `{"schema":"chrono-worktree-scope/v1","roots":["/work/projects"],"owners":[]}` and replace the example directory. This records inventory only. To authorize maintenance, [register trusted primary checkouts](https://github.com/chrono-harness/chrono-harness-worktree#readme) and include their linked checkout locations. Review `maintenance_scope`, errors and each owner's original receipt. Uninstall before changing the scope or returning to single-clone maintenance.
 
-Copier keeps existing Worktree and cleanup policies when you manage your own checks. Before enabling the timer, commit your host config at `.chrono-harness/config.json`. Set `automatic_cleanup` in [worktree.json](worktree.json) to `.chrono-harness/cleanup.json`, register the policy and installation files, and check the paths in [cleanup.json](cleanup.json) against your artifact declarations. Preserve existing recovery and retention rules.
-
 To remove the managed policy and installation files as well, finish outstanding work and update Copier with `-d worktree_maintenance=false`.
 
 ## Pull requests and language
