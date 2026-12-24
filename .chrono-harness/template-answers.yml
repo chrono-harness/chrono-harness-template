@@ -1,4 +1,4 @@
-_commit: v0.2.3
+_commit: v0.2.10
 _src_path: gh:chrono-harness/chrono-harness-copier
 dependabot_auto_merge: true
 dependabot_updates:
@@ -43,7 +43,10 @@ features:
 - worktree
 - verus
 rust_contracts: true
-generate_check: false
+check_command: chrono-harness check
+check_os: ubuntu-24.04
+generate_check: true
+worktree_operations: []
 worktree_maintenance: true
 github_templates: true
 language: en
