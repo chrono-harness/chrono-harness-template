@@ -1,6 +1,6 @@
 # 本仓工具入口
 
-[模板设置](TEMPLATE.zh-CN.md) · [中文规则原文](https://github.com/chrono-harness/chrono-harness-instructions/blob/8dcd13aca90e4ec070799c7b94e22cfcf90b0835/rules.json) · [来源说明](licenses/methodology-attribution.zh-CN.md) · [中文规范](../spec/catalog.zh-CN.json)
+[模板设置](TEMPLATE.zh-CN.md) · [中文规则原文](https://github.com/chrono-harness/chrono-harness-instructions/blob/10b40e850e5d03cd2de01e202207dc07edcaee6a/rules.json) · [来源说明](licenses/methodology-attribution.zh-CN.md) · [中文规范](../spec/catalog.zh-CN.json)
 
 [English](USAGE.md)
 
