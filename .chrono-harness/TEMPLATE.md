@@ -21,6 +21,31 @@ mise run harness-setup
 
 Use `-d language=en` to switch back. Commit the generated files and answers together. Future updates read the saved language. Text you write for your project stays in the language you wrote it in.
 
+<a id="skills"></a>
+
+## Generate and check a skill
+
+New projects select `skills` with Rust contracts, Verus and the registration tools. Setup installs the commands. It creates no policy and leaves existing skills and the guide subscription alone.
+
+Run `mise exec -- chrono-skills --version` to check availability. For a trusted skill directory, supply `policy.rs` and `SKILL.in.md` as in the [authoring example](https://github.com/chrono-harness/chrono-harness-skills/tree/v0.1.0/examples/review). Replace `path/to/skill` below. Generate only where this tool owns `SKILL.md`.
+
+```sh
+mise exec -- chrono-skills generate path/to/skill
+mise exec -- chrono-skills check path/to/skill
+```
+
+Both commands run a fresh Verus check. Generation replaces the destination on success. The read-only check returns 0 for matching bytes, 1 for a missing or different file and 2 for an error. The proof checks the encoded decisions. A separate review or replay is needed to assess wording, actual consent and what an agent does.
+
+To opt out, commit first setup. In a clean checkout, open the saved feature selection and deselect only `skills`. Keep your other choices. To enable it again, select `skills` with Rust contracts enabled.
+
+```sh
+uvx --from copier==9.19.1 copier update --vcs-ref :current: \
+  --answers-file .chrono-harness/template-answers.yml --skip-answered --ask features
+mise run harness-setup
+```
+
+Commit the updated answers and generated files. This removes the project selection. Other projects can continue to use their shared installation.
+
 ## Give a local operation a temporary directory
 
 New projects select no operations. To opt in, commit first setup and register one trusted action in [projects.json](projects.json). In a clean checkout, replace `audit.download` with its operation ID.

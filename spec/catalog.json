@@ -10,6 +10,8 @@
         "在未安装 Python 的新检出执行登记的 harness-setup，可从工作树外的安装目录运行所选发行工具。",
         "运行 harness-setup 选版时，已有 gh 登录的开发者无需另行导出令牌。首装和重装均沿用显式 CI 身份，无登录时保留公开安装入口。模板和选版收据不含凭据。",
         "首装和重装时，各个已选 Chrono 命令默认跟随最新公开正式版。保留逐项选择和单次覆盖。GitHub 检查在全新检出中使用已提交的工具配方。",
+        "新仓默认选用 chrono-skills 及其 Rust、Verus 和登记工具。首次安装和重装后均可从本仓运行该命令。安装不创建技能策略，不改写 SKILL.md，不改变指南订阅。",
+        "保存取消选择 skills 的答案后，重装不再选用该命令，保留其他选择和现有检查。启用 skills 且明确关闭 Rust 契约时，生成器须拒绝该选择。",
         "模板的稳定候选须在同一提交完成专用分支推送检查和 main 的 PR 检查。派生仓首次绑定不继承模板专用推送选择，保留自身默认分支与定制。",
         "本地主检出执行 harness-setup 后，每个克隆只有一个每两小时运行的受管维护服务。重复安装更新同一服务。工作树需空闲满六小时并通过保全检查才可回收。",
         "CI、关联工作树或设置 CHRONO_WORKTREE_TIMER=off 时跳过服务安装，保留已有服务。主检出可按原安装标识卸载。",
@@ -18,12 +20,15 @@
       ],
       "requires": [
         "main/component-ownership",
-        "distribution/verified-tool-install"
+        "distribution/verified-tool-install",
+        "copier/rust-contracts",
+        "skills/check"
       ],
       "evidence": [
         "https://github.com/chrono-harness/chrono-harness-template/issues/65",
         "https://github.com/chrono-harness/chrono-harness-template/issues/349",
         "https://github.com/chrono-harness/chrono-harness-template/issues/354",
+        "https://github.com/chrono-harness/chrono-harness-template/issues/363",
         "https://github.com/chrono-harness/chrono-harness-template/issues/319",
         "https://github.com/chrono-harness/chrono-harness-template/issues/243",
         "https://github.com/chrono-harness/chrono-harness-template/issues/164"
@@ -147,6 +152,15 @@
         "https://github.com/chrono-harness/chrono-harness-template/issues/189",
         "https://github.com/chrono-harness/chrono-harness-template/pull/190",
         "https://github.com/chrono-harness/chrono-harness-template/pull/191"
+      ]
+    },
+    {
+      "requirement": "template/install-new-template-host",
+      "tag": "v0.1.38",
+      "change": "changed",
+      "state": "planned",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/363"
       ]
     }
   ]

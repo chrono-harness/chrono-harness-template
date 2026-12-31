@@ -13,6 +13,8 @@ mise trust
 mise run harness-setup
 ```
 
+Setup includes [Chrono Skills](.chrono-harness/TEMPLATE.md#skills), Rust and Verus. You can generate a `SKILL.md` from a trusted Rust policy and check it for drift. Setup leaves skill files untouched.
+
 Setup installs a user timer on local primary checkouts. Every two hours, Worktree checks managed checkouts. Once a checkout has been idle for six hours and meets the other safety conditions, Worktree preserves changes on a local `retained/` branch before removing it. CI and linked checkouts skip installation.
 
 Use `CHRONO_WORKTREE_TIMER=off mise run harness-setup` to skip timer installation. To stop an existing timer, run `mise exec -- chrono-worktree host-maintenance-uninstall --host-root . --label-prefix chrono.worktree` from the primary checkout. Keep the variable set on subsequent setup runs.
