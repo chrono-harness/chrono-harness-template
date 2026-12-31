@@ -12,7 +12,7 @@
 
 新仓默认选择 `skills`，同时启用 Rust 契约、Verus 和登记工具。安装时只准备工具，不创建策略，也不接管已有技能或更改指南订阅。
 
-用 `mise exec -- chrono-skills --version` 核对工具是否可用。按[编写示例](https://github.com/chrono-harness/chrono-harness-skills/tree/v0.1.0/examples/review)准备可信的 `policy.rs` 和 `SKILL.in.md`。将下面的 `path/to/skill` 换成它们所在的目录。只有在 `SKILL.md` 由该工具维护时才执行生成。
+用 `mise exec -- chrono-skills --version` 核对工具是否可用。按[编写示例](https://github.com/chrono-harness/chrono-harness-skills/tree/v0.1.1/examples/review)准备可信的 `policy.rs` 和 `SKILL.in.md`。将下面的 `path/to/skill` 换成它们所在的目录。只有在 `SKILL.md` 由该工具维护时才执行生成。
 
 ```sh
 mise exec -- chrono-skills generate path/to/skill

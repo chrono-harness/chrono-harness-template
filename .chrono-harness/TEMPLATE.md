@@ -27,7 +27,7 @@ Use `-d language=en` to switch back. Commit the generated files and answers toge
 
 New projects select `skills` with Rust contracts, Verus and the registration tools. Setup installs the commands. It creates no policy and leaves existing skills and the guide subscription alone.
 
-Run `mise exec -- chrono-skills --version` to check availability. For a trusted skill directory, supply `policy.rs` and `SKILL.in.md` as in the [authoring example](https://github.com/chrono-harness/chrono-harness-skills/tree/v0.1.0/examples/review). Replace `path/to/skill` below. Generate only where this tool owns `SKILL.md`.
+Run `mise exec -- chrono-skills --version` to check availability. For a trusted skill directory, supply `policy.rs` and `SKILL.in.md` as in the [authoring example](https://github.com/chrono-harness/chrono-harness-skills/tree/v0.1.1/examples/review). Replace `path/to/skill` below. Generate only where this tool owns `SKILL.md`.
 
 ```sh
 mise exec -- chrono-skills generate path/to/skill
