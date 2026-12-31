@@ -21,15 +21,14 @@ mise exec -- chrono-skills check path/to/skill
 
 两个命令都会重新运行 Verus。生成成功时替换目标文件。核对命令只读，内容逐字节相同返回 0，文件缺失或不同返回 1，执行出错返回 2。证明覆盖写入策略的判断。提示词是否易懂、用户是否授权以及代理实际如何执行，需要另行核实。
 
-要停用工具，先提交首次安装结果。在干净的检出中运行下面的命令，打开已保存的组件选择，只取消 `skills`，保留其余选项。重新启用时，在 Rust 契约开启的情况下勾选 `skills`。
+要在本项目停用工具，在[项目配方](../.config/mise/conf.d/chrono-harness.toml)的 `[settings]` 下找到已有的 `disable_tools` 数组，追加 `"http:chrono-skills"`，保留其余选项。原来为空时，这一行为 `disable_tools = ["http:chrono-skills"]`。提交更改后重新安装。
 
 ```sh
-uvx --from copier==9.19.1 copier update --vcs-ref :current: \
-  --answers-file .chrono-harness/template-answers.yml --skip-answered --ask features
 mise run harness-setup
+mise ls --current --json http:chrono-skills
 ```
 
-提交更新后的答案和生成文件。取消选择只移除本项目对工具的选用，其他项目仍可使用共享安装。
+停用后查询返回 `[]`，其他项目仍可使用共享安装。重新启用时只移除这一项并重装。若原来保存的 Copier 组件列表未选 `skills`，更新时会保留该选择。在 Copier 中选择该组件须启用 `rust_contracts: true`。
 
 ## 为本地操作分配临时目录
 
