@@ -79,7 +79,12 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/verification/test-bootstrap-path.sh"
+        }
+      ]
     },
     {
       "path": ".chrono-harness/ci/check.json",
@@ -310,6 +315,18 @@
       "surface": "test",
       "cost": "unmeasured",
       "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/test-bootstrap-path.sh",
+      "owner": "host",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/verification/check.sh"
+        }
+      ]
     },
     {
       "path": ".chrono-harness/verification/link-observer/Cargo.lock",
