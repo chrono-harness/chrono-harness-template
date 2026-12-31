@@ -6,6 +6,30 @@
 
 安装、CI 和验证时需要能访问 GitHub Releases。启动器用 `curl` 下载 Linux x86_64 或 macOS arm64 对应的程序，使用 `shasum` 核对固定的 SHA-256，通过后才运行，退出时清理临时文件。编译生成的程序和库不得提交到 Git。
 
+<a id="skills"></a>
+
+## 生成和核对技能
+
+新仓默认选择 `skills`，同时启用 Rust 契约、Verus 和登记工具。安装时只准备工具，不创建策略，也不接管已有技能或更改指南订阅。
+
+用 `mise exec -- chrono-skills --version` 核对工具是否可用。按[编写示例](https://github.com/chrono-harness/chrono-harness-skills/tree/v0.1.1/examples/review)准备可信的 `policy.rs` 和 `SKILL.in.md`。将下面的 `path/to/skill` 换成它们所在的目录。只有在 `SKILL.md` 由该工具维护时才执行生成。
+
+```sh
+mise exec -- chrono-skills generate path/to/skill
+mise exec -- chrono-skills check path/to/skill
+```
+
+两个命令都会重新运行 Verus。生成成功时替换目标文件。核对命令只读，内容逐字节相同返回 0，文件缺失或不同返回 1，执行出错返回 2。证明覆盖写入策略的判断。提示词是否易懂、用户是否授权以及代理实际如何执行，需要另行核实。
+
+要在本项目停用工具，在[项目配方](../.config/mise/conf.d/chrono-harness.toml)的 `[settings]` 下找到已有的 `disable_tools` 数组，追加 `"http:chrono-skills"`，保留其余选项。原来为空时，这一行为 `disable_tools = ["http:chrono-skills"]`。提交更改后重新安装。
+
+```sh
+mise run harness-setup
+mise ls --current --json http:chrono-skills
+```
+
+停用后查询返回 `[]`，其他项目仍可使用共享安装。重新启用时只移除这一项并重装。若原来保存的 Copier 组件列表未选 `skills`，更新时会保留该选择。在 Copier 中选择该组件须启用 `rust_contracts: true`。
+
 ## 为本地操作分配临时目录
 
 新项目默认不选任何操作。要启用，先提交首次安装结果，在 [projects.json](projects.json) 中为一个可信动作登记唯一的操作 ID。在干净的检出中将下方的 `audit.download` 换成该 ID。

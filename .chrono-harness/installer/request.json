@@ -91,6 +91,11 @@
       "selector": "stable"
     },
     {
+      "command": "chrono-skills",
+      "repository": "chrono-harness/chrono-harness-skills",
+      "selector": "stable"
+    },
+    {
       "command": "chrono-test-git",
       "repository": "chrono-harness/chrono-harness-test-git",
       "selector": "stable"
